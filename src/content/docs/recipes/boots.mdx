@@ -1,0 +1,103 @@
+---
+title: Boots (movement speed + life + resistances)
+description: The most important armour craft. A league-start route, a mid-budget route, and a rescue for good boots without movement speed.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import Cost from '../../../components/Cost.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+**Target:** movement speed + life (both <Term t="prefix">prefixes</Term>) and 2–3 resistances (suffixes).
+
+<ItemCard
+	name="Goal"
+	base="Boots of your defence type"
+	ilvl={82}
+	prefixes={[{ text: '30–35% increased Movement Speed', tag: 'target' }, { text: '+# to maximum Life', tag: 'essence' }, 'flat/% defences or open']}
+	suffixes={[{ text: '+#% to Fire Resistance', tag: 'target' }, { text: '+#% to Cold Resistance', tag: 'target' }, 'another resistance or open']}
+	caption="35% movement speed needs an ilvl 82 base. 30% is fine for most of the league."
+/>
+
+<Tabs>
+<TabItem label="League start (cheap)">
+
+<Step n={1} title="Get magic boots with movement speed">
+	The cheapest route is to **buy** magic boots with movement speed (plus a resistance if you can). Otherwise use <Item id="transmute" /> + <Item id="aug" /> on boots you find.
+	<Branch if="you have movement speed" kind="hit">go to step 2.</Branch>
+	<Branch if="no movement speed" kind="miss">move on to the next base. Don't Annul magic boots: it's too expensive in 0.5.</Branch>
+	<Branch if="you've used 5+ bases" kind="stop">stop. Buy magic movement speed boots on trade. They're cheap.</Branch>
+</Step>
+
+<Step n={2} title="Essence for the second key mod">
+	If the boots are **movement speed + resistance**, use <Item id="greater-essence-of-the-body" /> (+85–99 life on boots) to make them rare.
+	If they're **movement speed + nothing useful**, the Body Essence still works.
+	If they're **movement speed + life** already, use a resistance Essence instead: <Item id="greater-essence-of-insulation" />, <Item id="greater-essence-of-thawing" /> or <Item id="greater-essence-of-grounding" />.
+</Step>
+
+<Step n={3} title="Exalt the open slots">
+	Use regular <Item id="exalted" /> orbs. You want resistances. If an Exalt lands a junk **prefix**, that fills your prefixes, so every later Exalt must be a suffix. That works in your favour.
+	<Branch if="you have 2+ resistances" kind="hit">nice boots. Go to step 4 or stop.</Branch>
+	<Branch if="the suffixes are full and you have fewer than 2 resistances" kind="stop">stop. Wear them or sell them. Don't Chaos them. Three failed boots of the same base can be recycled at the Reforging Bench.</Branch>
+</Step>
+
+<Step n={4} title="Optional: choose the last suffix">
+	If one suffix is still open: <Item id="omen-of-dextral-necromancy" /> + <Item id="preserved-rib" />, then pick the best of the 3 options at a Well of Souls.
+</Step>
+
+<Cost items={{ 'greater-essence-of-the-body': 1, exalted: '2-4', 'omen-of-dextral-necromancy': 1, 'preserved-rib': 1 }} note="Plus the magic base (cheap)." />
+
+</TabItem>
+<TabItem label="Mid budget (endgame)">
+
+<Step n={1} title="Buy the right magic base">
+	Buy **ilvl 82** magic boots with **35% movement speed** and a tier 1–2 resistance. Rolling this yourself costs more than buying it.
+</Step>
+
+<Step n={2} title="Life Essence">
+	<Item id="greater-essence-of-the-body" />: the boots are now rare with movement speed + life + resistance.
+</Step>
+
+<Step n={3} title="Two suffixes in one go">
+	Activate <Item id="omen-of-greater-exaltation" /> **and** <Item id="omen-of-dextral-exaltation" />, then use a <Item id="greater-exalted-orb" />.
+	<Branch if="you hit 2 resistances" kind="hit">excellent. Continue.</Branch>
+	<Branch if="you hit 1 resistance" kind="miss">still fine. Continue, with lower expectations.</Branch>
+	<Branch if="you hit 0 resistances" kind="stop">stop. Sell the boots (movement speed + life on ilvl 82 still sells) or recycle them.</Branch>
+</Step>
+
+<Step n={4} title="Last prefix: choose it">
+	<Item id="omen-of-sinistral-necromancy" /> + <Item id="preserved-rib" /> (or <Item id="ancient-rib" /> for better tiers). This is cheaper than Sinistral Exaltation + a Perfect Exalt.
+</Step>
+
+<Step n={5} title="Finish">
+	<Item id="scrap" /> to 20% quality, then <Item id="divine" /> last, if better rolls are worth it to you.
+</Step>
+
+<Cost items={{ 'greater-essence-of-the-body': 1, 'omen-of-greater-exaltation': 1, 'omen-of-dextral-exaltation': 1, 'greater-exalted-orb': 1, 'omen-of-sinistral-necromancy': 1, 'preserved-rib': 1, divine: 1 }} note="Plus the ilvl 82 magic base." />
+
+</TabItem>
+<TabItem label="Rescue: no movement speed">
+
+You have great rare boots (life + 3 resistances) but **no movement speed**, and the item has no Essence mod yet.
+
+<Step n={1} title="Swap a prefix for 30% movement speed">
+	Activate <Item id="omen-of-sinistral-crystallisation" />, then use <Item id="essence-of-hysteria" />. It removes a random **prefix** and adds **30% movement speed**.
+	<Branch if="it removed a junk prefix" kind="hit">perfect boots.</Branch>
+	<Branch if="it removed your life" kind="miss">you've traded life for movement speed. Usually still a big upgrade.</Branch>
+	<Branch if="life is your ONLY prefix" kind="stop">don't do it: you'd be certain to lose it. Exalt a junk prefix in first, or buy different boots.</Branch>
+</Step>
+
+<Cost items={{ 'omen-of-sinistral-crystallisation': 1, 'essence-of-hysteria': 1 }} />
+
+</TabItem>
+</Tabs>
+
+## Craft or buy?
+
+- **Buy:** boots with movement speed + life + 2 resistances are common on trade during the league. Check before you start.
+- **Craft:** ilvl 82 boots with **35%** movement speed and 3 good resistances, or an unusual resistance spread for your build.
+- Simulate the mid-budget route in [Craft of Exile](https://www.craftofexile.com/?game=poe2) before spending Divines.

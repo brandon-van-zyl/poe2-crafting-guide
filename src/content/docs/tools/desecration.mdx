@@ -1,0 +1,61 @@
+---
+title: Desecration (Abyss bones)
+description: The closest thing PoE2 has to choosing a mod. Pick 1 of 3. Which bone, which Omen, and when to use it.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import ItemList from '../../../components/ItemList.astro';
+
+Desecration adds a hidden mod that you **reveal later by picking 1 of 3 options**. It's the best way to fill a **last open slot**, because you choose instead of gamble.
+
+## Which bone for which item
+
+| Bone | Goes on | |
+| --- | --- | --- |
+| **Jawbone** | Weapons, quivers | <Item id="preserved-jawbone" iconOnly /> <Item id="ancient-jawbone" iconOnly /> |
+| **Rib** | Armour | <Item id="preserved-rib" iconOnly /> <Item id="ancient-rib" iconOnly /> |
+| **Collarbone** | Rings, amulets, belts | <Item id="preserved-collarbone" iconOnly /> <Item id="ancient-collarbone" iconOnly /> |
+| **Cranium** | Jewels | <Item id="preserved-cranium" iconOnly /> |
+| **Vertebrae** | Waystones | See [Waystones](../../endgame/waystones/) |
+
+**Grades:**
+- **Gnawed**: only for items of **item level 64 or lower**, so levelling only.
+- **Preserved**: any item level. The standard choice.
+- **Ancient**: the new mod is at least **modifier level 40**, so better tiers.
+
+## How it works
+
+<Step n={1} title="Use the bone on a rare">
+	The item gets an **unrevealed** mod. If there's an <Term t="open">open slot</Term>, it goes there. If the item already has 6 mods, a **random mod is removed** first, so make sure there's room.
+	Want to choose the side? Activate <Item id="omen-of-sinistral-necromancy" /> (prefix) or <Item id="omen-of-dextral-necromancy" /> (suffix) first.
+</Step>
+<Step n={2} title="Reveal it at a Well of Souls">
+	You're offered **3 options**. Pick one.
+	<Branch if="one of the 3 is what you want" kind="hit">take it. Done.</Branch>
+	<Branch if="none are good and you used Omen of Abyssal Echoes" kind="miss">re-roll the 3 options once.</Branch>
+	<Branch if="none are good and you have no Echoes" kind="miss">take the least-bad one. Later, <Item id="omen-of-light" /> + <Item id="annul" /> can remove only the desecrated mod so you can try again. Check the price first: Omen of Light is expensive.</Branch>
+</Step>
+
+:::note[One desecrated mod per item]
+An item can have only **one** desecrated mod. That's separate from the one crafted (Essence) mod, so an item can carry one of each.
+:::
+
+## Lich mods: special mods for weapons and jewellery
+
+On **weapons and jewellery**, these Omens guarantee one of that Abyssal Lich's special mods:
+
+<ItemList ids={['omen-of-the-blackblooded', 'omen-of-the-liege', 'omen-of-the-sovereign', 'omen-of-abyssal-echoes']} />
+
+Stack them for the best result: **Lich Omen + Necromancy Omen + Abyssal Echoes**. That gives the right Lich, the right side, and a re-roll of the options.
+
+## All the Desecration Omens
+
+<ItemList ids={['omen-of-sinistral-necromancy', 'omen-of-dextral-necromancy', 'omen-of-abyssal-echoes', 'omen-of-light', 'omen-of-putrefaction']} />
+
+:::caution[Abyss Omens and areas]
+In 0.5, Abyss Omens no longer drop in areas below level 65. Expect them to be scarce early in a new league.
+:::

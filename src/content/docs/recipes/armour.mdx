@@ -1,0 +1,84 @@
+---
+title: Resistance-capping armour
+description: Body armour, helmet and gloves with life or energy shield plus resistances. A budget route and a high-end body armour route.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import Cost from '../../../components/Cost.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+**Target:** your defence (life, or energy shield) as **prefixes**, and **resistances** as suffixes. This covers body armour, helmets and gloves. Boots have [their own page](../boots/).
+
+<ItemCard
+	name="Goal (life build)"
+	base="Body armour of your defence type"
+	ilvl={82}
+	prefixes={[{ text: '+# to maximum Life', tag: 'essence' }, { text: '#% increased Armour/Evasion/ES', tag: 'target' }, 'flat defence or desecrated']}
+	suffixes={[{ text: '+#% to Fire Resistance', tag: 'target' }, { text: '+#% to Cold Resistance', tag: 'target' }, { text: '+#% to Lightning Resistance', tag: 'target' }]}
+/>
+
+:::tip[Have a piece with 2 good mods already?]
+Skip to [Finish an item you already have](../finish-an-item/).
+:::
+
+<Tabs>
+<TabItem label="Standard route">
+
+<Step n={1} title="Magic base with one key prefix">
+	<Item id="transmute" /> + <Item id="aug" /> (or buy): you want **one good defence prefix** (% or flat armour/evasion/ES) and ideally a resistance suffix.
+	<Branch if="you have it" kind="hit">go to step 2.</Branch>
+	<Branch if="you've used 5 bases with no luck" kind="stop">buy a magic base on trade.</Branch>
+</Step>
+
+<Step n={2} title="Essence for the main stat">
+	**Life build:** <Item id="greater-essence-of-the-body" /> (+100–119 life on body armour and helmets, +85–99 on gloves).
+	**Energy shield build:** <Item id="greater-essence-of-enhancement" /> (68–79% increased defences).
+</Step>
+
+<Step n={3} title="Resistances: suffix-only Exalts">
+	<Item id="omen-of-dextral-exaltation" /> + <Item id="exalted" /> for each open suffix.
+	<Branch if="you got a resistance" kind="hit">repeat for the next suffix.</Branch>
+	<Branch if="no resistance after the first two suffix Exalts" kind="stop">stop. This piece won't cap your resistances cheaply. Sell it, or wear it and get resistances elsewhere.</Branch>
+</Step>
+
+<Step n={4} title="Last prefix: choose it">
+	<Item id="omen-of-sinistral-necromancy" /> + <Item id="preserved-rib" />, then pick 1 of 3 at a Well of Souls.
+</Step>
+
+<Step n={5} title="Fix the resistance spread (optional)">
+	Over-capped in one element and short in another? A **Flux Rune** in an augment socket converts resistances, e.g. Blazing turns cold and lightning into fire. See [sockets](../../tools/other/#sockets-runes-soul-cores-and-idols).
+</Step>
+
+<Cost items={{ 'greater-essence-of-the-body': 1, 'omen-of-dextral-exaltation': '2-3', exalted: '2-4', 'omen-of-sinistral-necromancy': 1, 'preserved-rib': 1 }} note="Assumes a cheap magic base." />
+
+</TabItem>
+<TabItem label="High-end body armour">
+
+For an ilvl 82 body armour where you want **% maximum life**, keep the <Term t="essence">crafted mod slot</Term> free for the end.
+
+<Step n={1} title="Build without an Essence">
+	Make the item rare with <Item id="regal" />, then fill it with side-Omen <Item id="greater-exalted-orb" />s: top defence prefixes and 2–3 resistances.
+</Step>
+
+<Step n={2} title="Swap the weakest prefix for % life">
+	Activate <Item id="omen-of-sinistral-crystallisation" />, then use <Item id="perfect-essence-of-the-body" /> (8–10% increased maximum life). It removes a random **prefix**.
+	<Branch if="it removed your weakest prefix" kind="hit">excellent body armour.</Branch>
+	<Branch if="it removed a good prefix" kind="miss">you still gained % life. Decide whether it's worth repairing.</Branch>
+	<Branch if="2 of your 3 prefixes are top tier" kind="stop">think twice: there's a 2 in 3 chance of losing one of them.</Branch>
+</Step>
+
+<Cost items={{ regal: 1, 'greater-exalted-orb': '4-6', 'omen-of-sinistral-exaltation': '1-2', 'omen-of-dextral-exaltation': '2-3', 'omen-of-sinistral-crystallisation': 1, 'perfect-essence-of-the-body': 1 }} />
+
+</TabItem>
+</Tabs>
+
+## Craft or buy?
+
+- **Helmets and gloves** with life + 2 resistances are usually **cheaper to buy**.
+- **Craft** body armour, energy shield pieces, and anything with a specific resistance spread your build needs.
+- **Resistance Essences** (<Item id="greater-essence-of-insulation" />, <Item id="greater-essence-of-thawing" />, <Item id="greater-essence-of-grounding" />, <Item id="greater-essence-of-ruin" />) are an alternative step 2 when your magic base already has a great defence prefix.

@@ -1,0 +1,40 @@
+---
+title: Tools and data sources
+description: The free tools and sites this guide links to, and what each is best for.
+checked: '0.5'
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+## Plan and simulate
+
+<CardGrid>
+	<LinkCard title="Craft of Exile (PoE2)" href="https://www.craftofexile.com/?game=poe2" description="Simulate a craft step by step, with estimated mod weights and cost totals. The best place to check odds before spending." />
+	<LinkCard title="POE2 How To Craft (POE2HTC)" href="https://poe2htc.com/" description="Finds a crafting route for a target item and estimates its cost with live prices. Open source." />
+	<LinkCard title="ExileDesk" href="https://exiledesk.com/" description="Step-by-step craft emulator showing the odds and cost of the next step." />
+</CardGrid>
+
+## Look things up
+
+<CardGrid>
+	<LinkCard title="poe2db" href="https://poe2db.tw/us/" description="Every base type, mod, tier and item level, datamined each patch. Our item pop-ups link here." />
+	<LinkCard title="poe2wiki" href="https://www.poe2wiki.net/" description="Community wiki: mechanics explanations and item history." />
+	<LinkCard title="Path of Building (PoE2)" href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" description="Test how much a mod actually improves your build before you craft for it." />
+</CardGrid>
+
+## Prices and trade
+
+<CardGrid>
+	<LinkCard title="Official trade site" href="https://www.pathofexile.com/trade2/search/poe2" description="Check what an item costs before crafting it." />
+	<LinkCard title="poe2scout" href="https://poe2scout.com/" description="Currency and unique prices. This site's price strip uses its data." />
+	<LinkCard title="poe.ninja (PoE2)" href="https://poe.ninja/poe2/economy" description="Currency prices and popular builds." />
+</CardGrid>
+
+## How this site gets its data
+
+- **Icons, item text and prices** come from the poe2scout API. The site rebuilds every few hours, so prices are never more than a few hours old.
+- **Mod tiers** aren't copied here. We link to poe2db, which is updated each patch.
+- **Odds** are estimates. PoE2 doesn't publish mod weights.
+- **Recipes** are written by us from community guides and checked against a patch (see the badge on each page).
+
+Found a mistake, or have a better recipe? Use the "Edit page" link at the bottom of any page.

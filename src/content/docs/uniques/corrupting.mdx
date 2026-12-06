@@ -1,0 +1,50 @@
+---
+title: Corrupting uniques
+description: Vaal Orbs on uniques and the currencies that only work on corrupted items. What to do first, and when to gamble.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import ItemList from '../../../components/ItemList.astro';
+
+## What corruption does
+
+<Item id="vaal" /> "modifies an item unpredictably and corrupts it". **Corrupted items can't be modified again** by normal currency: no more <Item id="divine" />, no quality, no crafting. The result can be better, worse or unchanged. The pool of corruption enchants is on [poe2db's Vaal Orb page](https://poe2db.tw/us/Vaal_Orb).
+
+:::caution[Vaal is always the last step]
+Anything you want to do to the item, do it **before** the Vaal Orb. After it, the item is locked.
+:::
+
+## The order on a unique
+
+<Step n={1} title="Finish everything else">
+	Quality, sockets and Runes if you want them. Then <Item id="divine" /> if the values matter enough to pay for.
+	<Branch if="the unique is cheap" kind="miss">skip the Divine. Its values won't change the price much.</Branch>
+</Step>
+<Step n={2} title="Decide if you can afford to lose it">
+	A Vaal Orb can make the item worse, and you can't undo it.
+	<Branch if="it's your only copy of a build-defining unique" kind="stop">don't Vaal it. Buy an already-corrupted copy with the result you want instead. Trade is full of them.</Branch>
+	<Branch if="you have spare copies, or it's cheap" kind="hit">go ahead. This is how people hunt great corrupted versions.</Branch>
+</Step>
+<Step n={3} title="Optional: preview the result first">
+	<Item id="hinekoras-lock" /> lets the item **foresee the result of the next currency** you use on it. The item shows what your Vaal Orb would do, so you only use it if the result is good. Modifying the item in any way removes the foresight. Only worth its huge price on very expensive items.
+</Step>
+
+## Currency that only works on corrupted items
+
+| Currency | What it does (in-game text) | Use it on |
+| --- | --- | --- |
+| [**Architect's Orb**](https://poe2db.tw/us/Architects_Orb) | "Modifies a Corrupted Equipment or Jewel item unpredictably or destroys it" | A corrupted item you're willing to lose. Pure gamble. |
+| [**Vaal Cultivation Orb**](https://poe2db.tw/us/Vaal_Cultivation_Orb) | Replaces up to 2 mods on a corrupted **Vaal** unique. On **other** uniques, replaces the item with a random corrupted unique of the same item class. | Vaal uniques you want to re-roll, or a cheap unique as a lottery ticket. |
+
+**Orbs of Sacrifice** are for corrupted **rares**, not uniques. Each upgrades the corruption enchant and **removes a random mod**, so only use them when the rest of the item can survive losing one:
+
+<ItemList ids={['kopecs-orb-of-sacrifice', 'yaomacs-orb-of-sacrifice', 'kamasas-orb-of-sacrifice', 'yuguls-orb-of-sacrifice']} />
+
+## Going over max quality
+
+Vaal Infusers raise quality **past the maximum, by up to 10%**, but each use **may corrupt** the item. The item must already be at max quality. Use them after everything else, like a Vaal Orb.
+
+<ItemList ids={['vaal-armourers-infuser', 'vaal-blacksmiths-infuser', 'vaal-arcanists-infuser', 'vaal-catalysing-infuser']} />

@@ -1,0 +1,119 @@
+---
+// "How many tries?" helper: odds per try + cost per try → average, 50% and 90% budgets.
+// Generic maths only (geometric distribution). The odds come from the user (e.g. read off Craft of Exile).
+import { prices, priceEx } from '../lib/data';
+
+const options = [
+	['transmute', 'Transmute + Aug (per base)'],
+	['exalted', 'Exalted Orb'],
+	['greater-exalted-orb', 'Greater Exalted Orb'],
+	['chaos', 'Chaos Orb'],
+	['annul', 'Orb of Annulment'],
+	['regal', 'Regal Orb'],
+]
+	.map(([id, label]) => [id, label, priceEx(id)] as const)
+	.filter(([, , p]) => p !== undefined);
+---
+
+<div class="calc" data-div={prices.divineInExalted}>
+	<div class="row">
+		<label>
+			Chance per try
+			<span class="input">1 in <input type="number" name="oneIn" min="1" step="1" value="10" /></span>
+		</label>
+		<label>
+			Cost per try
+			<select name="cost">
+				{options.map(([id, label, p]) => <option value={p}>{label} (≈ {p!.toFixed(p! < 10 ? 1 : 0)} ex)</option>)}
+				<option value="custom">Custom…</option>
+			</select>
+		</label>
+		<label class="custom" hidden>
+			Custom cost (ex)
+			<input type="number" name="custom" min="0" step="0.1" value="1" />
+		</label>
+	</div>
+	<output class="out" aria-live="polite"></output>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.calc')) {
+		const $ = (n: string) => root.querySelector(`[name="${n}"]`) as HTMLInputElement;
+		const out = root.querySelector('output')!;
+		const customRow = root.querySelector<HTMLElement>('.custom')!;
+		const div = Number(root.dataset.div) || 0;
+		const fmt = (ex: number) => (div && ex >= div * 0.8 ? `${(ex / div).toFixed(1)} div` : `${Math.round(ex)} ex`);
+
+		function update() {
+			const n = Math.max(1, Number($('oneIn').value) || 1);
+			const p = 1 / n;
+			customRow.hidden = $('cost').value !== 'custom';
+			const cost = $('cost').value === 'custom' ? Number($('custom').value) || 0 : Number($('cost').value);
+			// Tries needed for X% chance of at least one hit: ceil(log(1-X)/log(1-p)).
+			const tries = (x: number) => (p >= 1 ? 1 : Math.ceil(Math.log(1 - x) / Math.log(1 - p)));
+			const rows = [
+				['On average', n],
+				['50% of the time, done within', tries(0.5)],
+				['90% of the time, done within', tries(0.9)],
+			] as const;
+			out.innerHTML = rows
+				.map(([label, t]) => `<div><span>${label}</span><b>${t} tries</b><em>≈ ${fmt(t * cost)}</em></div>`)
+				.join('');
+		}
+		root.addEventListener('input', update);
+		update();
+	}
+</script>
+
+<style>
+	.calc {
+		margin: 1rem 0;
+		padding: 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+	label {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+	}
+	input,
+	select {
+		padding: 0.3rem 0.5rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.3rem;
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+		font: inherit;
+		font-weight: 400;
+	}
+	.input input {
+		width: 6rem;
+		margin-left: 0.25rem;
+	}
+	.out {
+		display: block;
+		margin-top: 0.75rem;
+	}
+	.out :global(div) {
+		display: grid;
+		grid-template-columns: 1fr auto 7rem;
+		gap: 1rem;
+		padding: 0.25rem 0;
+		border-top: 1px solid var(--sl-color-gray-6);
+		font-size: var(--sl-text-sm);
+	}
+	.out :global(em) {
+		font-style: normal;
+		text-align: right;
+		color: var(--sl-color-accent-high);
+	}
+</style>

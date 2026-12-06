@@ -1,0 +1,307 @@
+---
+// First-visit walkthrough. Rendered once per page from the Footer override.
+// - On "How to use this guide" (or any page with ?tour=1) it runs a spotlight tour over the real page.
+// - On other pages, first-time visitors get a small "New here? Take the tour" prompt.
+// - Anything with [data-start-tour] restarts it. Progress is remembered in localStorage.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const tourUrl = `${base}start/how-to-use/?tour=1`;
+---
+
+<div id="tour-root" data-tour-url={tourUrl} hidden>
+	<div class="tour-spot" aria-hidden="true"></div>
+	<div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+		<p class="tour-count"></p>
+		<h2 id="tour-title"></h2>
+		<p class="tour-body"></p>
+		<div class="tour-actions">
+			<button type="button" class="tour-skip">Skip tour</button>
+			<span>
+				<button type="button" class="tour-back">Back</button>
+				<button type="button" class="tour-next">Next</button>
+			</span>
+		</div>
+	</div>
+</div>
+
+<div id="tour-toast" hidden>
+	<span><b>New here?</b> Take the 1-minute tour of how this guide works.</span>
+	<a href={tourUrl} class="toast-go">Show me</a>
+	<button type="button" class="toast-x" aria-label="Dismiss">✕</button>
+</div>
+
+<script>
+	const KEY = 'poe2guide.tourSeen';
+	type TourStep = { sel?: string; title: string; body: string };
+
+	const STEPS: TourStep[] = [
+		{
+			title: 'Welcome to the crafting guide 👋',
+			body: 'This site helps you craft the stats you need without wasting currency. The tour takes about a minute. Use the arrow keys or the buttons.',
+		},
+		{
+			sel: '#starlight__sidebar',
+			title: 'Find what you need',
+			body: '<b>Start here</b> and <b>Crafting basics</b> teach the ideas. <b>Gear recipes</b> are step-by-step crafts (start with "Finish an item you already have"). <b>Endgame juicing</b> covers Waystones and Tablets, and <b>Uniques</b> covers chancing items like Headhunter.',
+		},
+		{
+			sel: 'site-search button, button[data-open-modal]',
+			title: 'Search anything',
+			body: 'Type an orb, an Omen, a stat or an item slot, e.g. "boots" or "Whittling", to jump straight to it. (Ctrl+K also works.)',
+		},
+		{
+			sel: '.checked',
+			title: 'Is this page up to date?',
+			body: 'Green means the page was checked against the current game patch. <b>Orange</b> means it hasn\'t been re-checked since the last patch, so be careful.',
+		},
+		{
+			sel: '.strip',
+			title: "Today's prices",
+			body: 'Live exchange rates for the current league, refreshed every few hours. Click any icon here for details.',
+		},
+		{
+			sel: '.sl-markdown-content .poe-item',
+			title: 'Click any currency icon',
+			body: 'Every orb, Omen and Essence opens a pop-up with the <b>in-game text</b>, our <b>"use it when / don\'t"</b> advice, and its <b>price right now</b>. Try one after the tour.',
+		},
+		{
+			sel: '.sl-markdown-content .poe-term',
+			title: 'Dotted words explain the mechanics',
+			body: 'Not sure what a "tier", "prefix" or "item level" is? Click the dotted word for a short explanation. Skip it if you already know.',
+		},
+		{
+			sel: '.sl-markdown-content .step',
+			title: 'Recipes are step cards',
+			body: 'Follow them in order. Each step says which currency to use and what to do with the result.',
+		},
+		{
+			sel: '.sl-markdown-content .branch.stop',
+			title: 'The red line is the most important one',
+			body: 'This is the <b>stop-loss</b>: the point where you stop spending, and sell or buy instead. Most wasted currency comes from "just one more try".',
+		},
+		{
+			sel: '.sl-markdown-content .cost',
+			title: 'Budget boxes',
+			body: "Every recipe totals its rough cost at today's prices. Compare it with the trade site: if buying is cheaper, buy.",
+		},
+		{
+			title: "You're ready ✔",
+			body: 'Have an item with a couple of the stats you need? Go to <b>Gear recipes → Finish an item you already have</b>. Not sure whether to craft at all? Read <b>Craft or buy?</b> first. You can replay this tour from the home page.',
+		},
+	];
+
+	const root = document.getElementById('tour-root')!;
+	// Move to <body> so the overlay sits above the header and sidebar stacking contexts.
+	document.body.append(root, document.getElementById('tour-toast')!);
+	const spot = root.querySelector<HTMLElement>('.tour-spot')!;
+	const card = root.querySelector<HTMLElement>('.tour-card')!;
+	const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+
+	const visible = (el: Element | null): el is HTMLElement =>
+		!!el && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0 && getComputedStyle(el).visibility !== 'hidden';
+	const target = (s: TourStep) => (s.sel ? s.sel.split(',').map((x) => document.querySelector(x.trim())).find(visible) ?? null : null);
+
+	let steps: TourStep[] = [];
+	let i = 0;
+
+	function place() {
+		const el = target(steps[i]);
+		if (!el) {
+			spot.style.cssText = 'top:50%;left:50%;width:0;height:0;';
+			card.classList.add('center');
+			card.style.top = card.style.left = '';
+			return;
+		}
+		card.classList.remove('center');
+		const r = el.getBoundingClientRect();
+		const pad = 6;
+		spot.style.cssText = `top:${r.top - pad}px;left:${r.left - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;`;
+		const cw = card.offsetWidth;
+		const ch = card.offsetHeight;
+		const below = r.bottom + 12 + ch < innerHeight;
+		const top = below ? r.bottom + 12 : Math.max(12, r.top - ch - 12);
+		// Tall targets (the sidebar): put the card beside them instead.
+		if (r.height > innerHeight * 0.6) {
+			card.style.top = `${Math.max(12, innerHeight / 2 - ch / 2)}px`;
+			card.style.left = `${Math.min(innerWidth - cw - 12, r.right + 16)}px`;
+		} else {
+			card.style.top = `${top}px`;
+			card.style.left = `${Math.min(Math.max(12, r.left), innerWidth - cw - 12)}px`;
+		}
+	}
+
+	function show(n: number) {
+		i = n;
+		const s = steps[i];
+		$('.tour-count').textContent = `${i + 1} / ${steps.length}`;
+		$('#tour-title').textContent = s.title;
+		$('.tour-body').innerHTML = s.body;
+		($('.tour-back') as HTMLButtonElement).disabled = i === 0;
+		$('.tour-next').textContent = i === steps.length - 1 ? 'Finish' : 'Next';
+		const el = target(s);
+		if (el && el.getBoundingClientRect().height < innerHeight * 0.6) el.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+		requestAnimationFrame(place);
+		$('.tour-next').focus();
+	}
+
+	function start() {
+		steps = STEPS.filter((s) => !s.sel || target(s));
+		root.hidden = false;
+		document.getElementById('tour-toast')!.hidden = true;
+		show(0);
+	}
+
+	function end() {
+		root.hidden = true;
+		localStorage.setItem(KEY, '1');
+		if (location.search.includes('tour=1')) history.replaceState(null, '', location.pathname + location.hash);
+	}
+
+	$('.tour-next').addEventListener('click', () => (i < steps.length - 1 ? show(i + 1) : end()));
+	$('.tour-back').addEventListener('click', () => i > 0 && show(i - 1));
+	$('.tour-skip').addEventListener('click', end);
+	addEventListener('resize', () => !root.hidden && place());
+	addEventListener('scroll', () => !root.hidden && place(), { passive: true });
+	addEventListener('keydown', (e) => {
+		if (root.hidden) return;
+		if (e.key === 'Escape') end();
+		if (e.key === 'ArrowRight') $('.tour-next').click();
+		if (e.key === 'ArrowLeft') $('.tour-back').click();
+	});
+	document.addEventListener('click', (e) => {
+		const btn = (e.target as HTMLElement).closest('[data-start-tour]');
+		if (!btn) return;
+		e.preventDefault();
+		if (document.querySelector('.sl-markdown-content .step')) start();
+		else location.href = root.dataset.tourUrl!;
+	});
+
+	const seen = localStorage.getItem(KEY) === '1';
+	const onTourPage = !!document.querySelector('.sl-markdown-content .step') && /\/start\/how-to-use\/?$/.test(location.pathname);
+	if (new URLSearchParams(location.search).get('tour') === '1' || (!seen && onTourPage)) {
+		// Wait for icons and fonts so positions are right.
+		addEventListener('load', () => setTimeout(start, 150), { once: true });
+		if (document.readyState === 'complete') setTimeout(start, 150);
+	} else if (!seen) {
+		const toast = document.getElementById('tour-toast')!;
+		toast.hidden = false;
+		toast.querySelector('.toast-x')!.addEventListener('click', () => {
+			toast.hidden = true;
+			localStorage.setItem(KEY, '1');
+		});
+	}
+</script>
+
+<style>
+	#tour-root {
+		position: fixed;
+		inset: 0;
+		z-index: 1000;
+	}
+	.tour-spot {
+		position: fixed;
+		border-radius: 0.5rem;
+		box-shadow:
+			0 0 0 9999px rgb(0 0 0 / 0.65),
+			0 0 0 3px var(--sl-color-accent);
+		transition: all 0.25s ease;
+		pointer-events: none;
+	}
+	.tour-card {
+		position: fixed;
+		width: min(24rem, calc(100vw - 24px));
+		padding: 1rem 1.1rem 0.9rem;
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-text);
+		box-shadow: var(--sl-shadow-lg);
+		transition:
+			top 0.25s ease,
+			left 0.25s ease;
+	}
+	.tour-card.center {
+		top: 50% !important;
+		left: 50% !important;
+		transform: translate(-50%, -50%);
+	}
+	.tour-count {
+		margin: 0;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	#tour-title {
+		margin: 0.15rem 0 0.4rem;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-accent-high);
+	}
+	.tour-body {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		line-height: 1.55;
+	}
+	.tour-actions {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-top: 0.9rem;
+	}
+	.tour-actions button {
+		padding: 0.35rem 0.8rem;
+		border-radius: 0.4rem;
+		border: 1px solid var(--sl-color-gray-4);
+		background: transparent;
+		color: var(--sl-color-text);
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		cursor: pointer;
+	}
+	.tour-actions .tour-next {
+		background: var(--sl-color-accent);
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-black);
+		font-weight: 600;
+	}
+	.tour-actions button:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+	.tour-skip {
+		border: none !important;
+		color: var(--sl-color-gray-3) !important;
+	}
+	#tour-toast {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 900;
+		display: flex;
+		gap: 0.75rem;
+		align-items: center;
+		max-width: calc(100vw - 2rem);
+		padding: 0.7rem 0.9rem;
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.6rem;
+		background: var(--sl-color-bg-nav);
+		box-shadow: var(--sl-shadow-lg);
+		font-size: var(--sl-text-sm);
+	}
+	#tour-toast[hidden],
+	#tour-root[hidden] {
+		display: none;
+	}
+	.toast-go {
+		padding: 0.3rem 0.7rem;
+		border-radius: 0.4rem;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.toast-x {
+		background: none;
+		border: none;
+		color: var(--sl-color-gray-3);
+		cursor: pointer;
+	}
+</style>

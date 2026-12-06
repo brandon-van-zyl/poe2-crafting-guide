@@ -1,0 +1,51 @@
+---
+// Starlight PageTitle override: title + "checked against patch" badge + price strip.
+// The badge compares the page's `checked` patch with the live game version (src/lib/patch.ts).
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import PriceStrip from '../PriceStrip.astro';
+import { GAME_VERSION_SHORT, isStale } from '../../lib/patch';
+
+const data = Astro.locals.starlightRoute.entry.data as { checked?: string; template?: string };
+const checked = data.checked;
+const stale = checked ? isStale(checked) : false;
+const isSplash = data.template === 'splash';
+---
+
+<Default />
+{
+	checked &&
+		(stale ? (
+			<p class="checked stale" role="note">
+				⚠ Written for patch <b>{checked}</b>, but the game is now on <b>{GAME_VERSION_SHORT}</b>. Some details may
+				have changed: check the item on poe2db before spending big.
+			</p>
+		) : (
+			<p class="checked">
+				✔ Checked against patch <b>{checked}</b> <span class="live">(game is on {GAME_VERSION_SHORT})</span>
+			</p>
+		))
+}
+{!isSplash && <PriceStrip />}
+
+<style>
+	.checked {
+		display: inline-block;
+		margin: 0.25rem 0 0;
+		padding: 0.1rem 0.6rem;
+		border-radius: 999px;
+		font-size: var(--sl-text-xs);
+		background: color-mix(in srgb, var(--sl-color-green) 15%, transparent);
+		color: var(--sl-color-green);
+	}
+	.checked .live {
+		opacity: 0.75;
+	}
+	.checked.stale {
+		display: block;
+		border-radius: 0.5rem;
+		padding: 0.4rem 0.75rem;
+		font-size: var(--sl-text-sm);
+		background: color-mix(in srgb, var(--sl-color-orange) 18%, transparent);
+		color: var(--sl-color-orange);
+	}
+</style>

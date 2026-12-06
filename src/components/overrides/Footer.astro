@@ -1,0 +1,28 @@
+---
+// Starlight Footer override: default footer + fan-site notice + the shared item/term pop-up.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import InfoModal from '../InfoModal.astro';
+import Tour from '../Tour.astro';
+---
+
+<Default />
+<p class="disclaimer">
+	Fan-made guide for a group of friends. Not affiliated with or endorsed by Grinding Gear Games. Path of Exile
+	and its item images are © Grinding Gear Games. Prices from <a href="https://poe2scout.com/">poe2scout</a>, mod
+	data from <a href="https://poe2db.tw/us/">poe2db</a>, and odds estimates from
+	<a href="https://www.craftofexile.com/?game=poe2">Craft of Exile</a>.
+</p>
+<InfoModal />
+<Tour />
+
+<style>
+	.disclaimer {
+		margin-top: 2rem;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		text-align: center;
+	}
+	.disclaimer a {
+		color: inherit;
+	}
+</style>

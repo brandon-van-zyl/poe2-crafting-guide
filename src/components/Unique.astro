@@ -1,0 +1,71 @@
+---
+// Unique item chip (icon + name). Opens the shared pop-up with its mods, base and price.
+// <Unique name="Headhunter" />
+import uniques from '../data/uniques.json';
+import { formatEx, poe2dbUrl } from '../lib/data';
+
+interface Props {
+	name: string;
+}
+const { name } = Astro.props;
+const u = (uniques as Array<{ name: string; base: string; chanceable: boolean; icon: string; level: number | null; mods: string[]; price: number | null }>).find(
+	(x) => x.name === name,
+);
+if (!u) console.warn(`[unique] unknown unique "${name}"`);
+---
+
+{
+	u ? (
+		<button
+			type="button"
+			class="poe-unique"
+			data-poe-item
+			data-name={u.name}
+			data-icon={u.icon}
+			data-effect={u.mods.map((m) => m.replace(/\s*\n\s*/g, ' ')).join('\n')}
+			data-description={`${u.base}${u.level ? ` · requires level ${u.level}` : ''}${u.chanceable ? ' · can be chanced' : ''}`}
+			data-price={u.price === null ? '' : formatEx(u.price)}
+			data-poe2db={poe2dbUrl(u.name)}
+			title={`${u.name}: click for details`}
+		>
+			<img src={u.icon} alt="" loading="lazy" referrerpolicy="no-referrer" />
+			<span>{u.name}</span>
+		</button>
+	) : (
+		<b>{name}</b>
+	)
+}
+
+<style>
+	.poe-unique {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.05em 0.5em 0.05em 0.2em;
+		border: 1px solid #6b4a22;
+		border-radius: 999px;
+		background: #2a1d0c;
+		color: #e2a85c;
+		font: inherit;
+		font-size: 0.95em;
+		font-weight: 600;
+		cursor: pointer;
+		vertical-align: middle;
+		white-space: nowrap;
+	}
+	:global([data-theme='light']) .poe-unique {
+		background: #fbefdc;
+		color: #8a4b0f;
+		border-color: #e0b77e;
+	}
+	.poe-unique:hover {
+		border-color: var(--sl-color-accent);
+	}
+	.poe-unique img {
+		height: 1.8em;
+		width: auto;
+		max-width: 3.2em;
+		object-fit: contain;
+		margin: 0;
+	}
+</style>

@@ -1,0 +1,80 @@
+---
+title: 'Weapons: attack'
+description: Physical and elemental attack weapons. Three damage prefixes, attack speed and crit suffixes, and a +levels finish.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import Cost from '../../../components/Cost.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+**Target (physical):** three damage <Term t="prefix">prefixes</Term> (% physical, flat physical, hybrid or flat elemental) and **attack speed + crit** suffixes. Use an **ilvl 82** base of the best type for your skill. Check base damage and attack speed on [poe2db](https://poe2db.tw/us/Weapons).
+
+<ItemCard
+	name="Goal"
+	base="Your weapon base"
+	ilvl={82}
+	prefixes={[{ text: '#% increased Physical Damage', tag: 'target' }, { text: 'Adds # to # Physical Damage', tag: 'essence' }, { text: 'another damage prefix', tag: 'target' }]}
+	suffixes={[{ text: '#% increased Attack Speed', tag: 'target' }, { text: '+#% Critical Hit Chance', tag: 'target' }, 'desecrated / +levels']}
+/>
+
+<Tabs>
+<TabItem label="Standard route">
+
+<Step n={1} title="Magic base with % physical damage">
+	<Item id="transmute" /> + <Item id="aug" /> for **% increased Physical Damage**, or buy a magic base with a high tier of it.
+	<Branch if="you've used 5+ bases" kind="stop">buy the magic base.</Branch>
+</Step>
+
+<Step n={2} title="Essence">
+	The base has **% physical** (prefix)? Use <Item id="greater-essence-of-abrasion" /> for flat physical, a second prefix.
+	The base has a physical prefix and a junk or empty suffix? <Item id="greater-essence-of-haste" /> gives attack speed (23–25% on melee).
+	Elemental attacks: <Item id="greater-essence-of-flames" />, <Item id="greater-essence-of-ice" /> or <Item id="greater-essence-of-electricity" /> add flat elemental damage.
+</Step>
+
+<Step n={3} title="Third prefix">
+	<Item id="omen-of-sinistral-exaltation" /> + <Item id="greater-exalted-orb" />.
+	<Branch if="it's a damage prefix" kind="hit">great. Prefixes are done.</Branch>
+	<Branch if="you have fewer than 2 good damage prefixes" kind="stop">stop. Sell the base or keep it as a levelling weapon. Fixing prefixes on a weapon costs more than starting over.</Branch>
+</Step>
+
+<Step n={4} title="Suffixes">
+	<Item id="omen-of-dextral-exaltation" /> + <Item id="exalted" /> (or Greater) for attack speed, crit chance or crit damage.
+</Step>
+
+<Step n={5} title="Last slot: Desecrate with a Lich mod">
+	<Item id="preserved-jawbone" /> (or <Item id="ancient-jawbone" />) + a side Necromancy Omen + a Lich Omen (<Item id="omen-of-the-blackblooded" />, <Item id="omen-of-the-liege" /> or <Item id="omen-of-the-sovereign" />). Add <Item id="omen-of-abyssal-echoes" /> for a second set of 3 options.
+</Step>
+
+<Step n={6} title="Quality">
+	<Item id="whetstone" /> to 20% quality: free physical damage.
+</Step>
+
+<Cost items={{ 'greater-essence-of-abrasion': 1, 'omen-of-sinistral-exaltation': 1, 'greater-exalted-orb': '2-3', 'omen-of-dextral-exaltation': '1-2', 'preserved-jawbone': 1, 'omen-of-dextral-necromancy': 1, whetstone: 5 }} note="Plus the magic base." />
+
+</TabItem>
+<TabItem label="High-end: +levels finish">
+
+Leave the **crafted mod slot empty** (no Essence early), and leave one weak suffix.
+
+<Step n={1} title="Build prefixes and suffixes without an Essence">
+	<Item id="regal" />, then side-Omen Exalts: three damage prefixes and attack speed + crit suffixes.
+</Step>
+<Step n={2} title="Swap the weakest suffix for +levels">
+	Activate <Item id="omen-of-dextral-crystallisation" />, then use <Item id="perfect-essence-of-battle" /> (+2 to all Attack Skills on one-handers and bows, +3 on two-handers and crossbows).
+	<Branch if="it removed the weak suffix" kind="hit">endgame weapon.</Branch>
+	<Branch if="it removed attack speed" kind="miss">usually still an upgrade. Check in Path of Building.</Branch>
+</Step>
+
+<Cost items={{ regal: 1, 'greater-exalted-orb': '4-6', 'omen-of-sinistral-exaltation': 1, 'omen-of-dextral-exaltation': 1, 'omen-of-dextral-crystallisation': 1, 'perfect-essence-of-battle': 1 }} />
+
+</TabItem>
+</Tabs>
+
+## Craft or buy?
+
+Weapons are your biggest damage upgrade, so it's often worth **crafting a few bases** at a good breakpoint rather than forcing one. Compare its DPS against trade listings with the same DPS filter before spending Divines.

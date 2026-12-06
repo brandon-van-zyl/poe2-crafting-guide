@@ -1,0 +1,141 @@
+---
+// Every Essence family, built from the official item text in src/data/items.json,
+// so it stays correct after patches without manual edits.
+import items from '../data/items.json';
+import Item from './Item.astro';
+import { priceEx, formatEx } from '../lib/data';
+
+type Row = { name: string; category: string; effect: string[] };
+const all = Object.entries(items as Record<string, Row>).filter(([, v]) => v.category === 'essences');
+
+const TIERS = ['lesser', 'normal', 'greater', 'perfect'] as const;
+type Tier = (typeof TIERS)[number];
+
+const families = new Map<string, { label: string; tiers: Partial<Record<Tier, string>> }>();
+for (const [id] of all) {
+	const m = id.match(/^(lesser|greater|perfect)-(essence-of-.+)$/);
+	const tier: Tier = (m?.[1] as Tier) ?? 'normal';
+	const fam = m?.[2] ?? id;
+	const label = fam.replace('essence-of-', '').replace(/-/g, ' ');
+	if (!families.has(fam)) families.set(fam, { label, tiers: {} });
+	families.get(fam)!.tiers[tier] = id;
+}
+
+// Lines after the first one describe the mod per item slot.
+const slotLines = (id?: string) =>
+	id ? ((items as Record<string, Row>)[id]?.effect ?? []).slice(1).map((l) => l.replace(/\s*\n\s*/g, ' ')) : [];
+const isRareOnly = (id?: string) => id && /^Removes a random modifier/.test((items as Record<string, Row>)[id]?.effect[0] ?? '');
+
+const rows = [...families.entries()].map(([fam, f]) => {
+	const main = f.tiers.normal ?? f.tiers.greater ?? f.tiers.lesser ?? f.tiers.perfect;
+	return {
+		fam,
+		label: f.label,
+		tiers: f.tiers,
+		gives: slotLines(f.tiers.greater ?? main),
+		perfect: f.tiers.perfect && main !== f.tiers.perfect ? slotLines(f.tiers.perfect) : [],
+		special: Boolean(isRareOnly(main)),
+		price: priceEx(main!),
+	};
+});
+const normal = rows.filter((r) => !r.special).sort((a, b) => a.label.localeCompare(b.label));
+const special = rows.filter((r) => r.special).sort((a, b) => a.label.localeCompare(b.label));
+---
+
+<div class="ess">
+	<input type="search" placeholder="Filter, e.g. 'boots', 'life', 'fire'…" aria-label="Filter essences" />
+	<h3>Standard Essences: magic item → rare with a guaranteed mod</h3>
+	<table>
+		<thead><tr><th>Essence</th><th>Gives (Greater tier shown)</th><th>Perfect version (on a rare)</th></tr></thead>
+		<tbody>
+			{
+				normal.map((r) => (
+					<tr data-search={`${r.label} ${r.gives.join(' ')} ${r.perfect.join(' ')}`.toLowerCase()}>
+						<td class="name">
+							<div class="chips">
+								{TIERS.map((t) => r.tiers[t] && <Item id={r.tiers[t]!} iconOnly />)}
+							</div>
+							<b>{r.label}</b>
+						</td>
+						<td>{r.gives.map((l) => <div>{l}</div>)}</td>
+						<td>{r.perfect.map((l) => <div>{l}</div>)}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+
+	<h3>Special Essences: used on a rare, they swap a random mod for a guaranteed one</h3>
+	<table>
+		<thead><tr><th>Essence</th><th>Gives</th><th>Price now</th></tr></thead>
+		<tbody>
+			{
+				special.map((r) => (
+					<tr data-search={`${r.label} ${r.gives.join(' ')}`.toLowerCase()}>
+						<td class="name">
+							<div class="chips">
+								{TIERS.map((t) => r.tiers[t] && <Item id={r.tiers[t]!} iconOnly />)}
+							</div>
+							<b>{r.label}</b>
+						</td>
+						<td>{r.gives.map((l) => <div>{l}</div>)}</td>
+						<td class="price">{formatEx(r.price)}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+	<p class="foot">Built automatically from the in-game item text. Click an icon for exact tiers and prices.</p>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ess')) {
+		const input = root.querySelector('input')!;
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+		input.addEventListener('input', () => {
+			const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+			for (const r of rows) r.hidden = !words.every((w) => r.dataset.search!.includes(w));
+		});
+	}
+</script>
+
+<style>
+	input {
+		width: 100%;
+		padding: 0.45rem 0.7rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.4rem;
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+		font: inherit;
+	}
+	table {
+		display: table;
+		width: 100%;
+		font-size: var(--sl-text-sm);
+	}
+	td {
+		vertical-align: top;
+	}
+	.name {
+		min-width: 9rem;
+		text-transform: capitalize;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.1rem;
+		margin-bottom: 0.2rem;
+	}
+	.chips :global(.poe-item) {
+		margin: 0;
+	}
+	.price {
+		white-space: nowrap;
+		color: var(--sl-color-accent-high);
+	}
+	.foot {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+</style>

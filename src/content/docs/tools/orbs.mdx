@@ -1,0 +1,47 @@
+---
+title: Orbs
+description: Every crafting orb, what it really does in PoE2, and when it's worth using.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import ItemList from '../../../components/ItemList.astro';
+
+Blue text is the in-game description. Under it is our advice. Click any orb for more, including a link to poe2db.
+
+## Building an item up
+
+<ItemList ids={['transmute', 'aug', 'regal', 'exalted', 'alch']} />
+
+**The usual path:** <Item id="transmute" /> → <Item id="aug" /> (fish for one key mod) → <Item id="regal" /> → <Item id="exalted" /> with Omens.
+
+## Changing what's there
+
+<ItemList ids={['chaos', 'annul', 'divine', 'fracturing-orb', 'vaal']} />
+
+:::caution[PoE2 Chaos is not PoE1 Chaos]
+In PoE2, a <Item id="chaos" /> swaps **one** random mod. It doesn't reroll the whole item. Spamming it on a good rare usually makes it worse. Use it with <Item id="omen-of-whittling" /> or the Erasure Omens. See [Omens](../omens/).
+:::
+
+## Greater and Perfect orbs
+
+Greater and Perfect versions do the same job, but only roll mods **above a minimum modifier level**, which cuts the low <Term t="tier">tiers</Term> out of the pool. They cost far more, so save them for ilvl 81+ bases worth finishing.
+
+<ItemList ids={['greater-orb-of-transmutation', 'perfect-orb-of-transmutation', 'greater-orb-of-augmentation', 'perfect-orb-of-augmentation', 'greater-regal-orb', 'perfect-regal-orb', 'greater-exalted-orb', 'perfect-exalted-orb', 'greater-chaos-orb', 'perfect-chaos-orb']} />
+
+<details>
+<summary>When is a Greater orb worth it over a regular one?</summary>
+
+Compare prices in the table with the regular orb. If a Greater Exalt costs ~10 regular Exalts, it's worth it only when a low-tier hit would **ruin** the item: you'd need ~10 regular Exalts plus the Annuls to clean up the misses. On a cheap or levelling item, regular orbs win every time.
+
+For exact minimum levels per orb and which tiers they rule out on your item, check the item class on [poe2db](https://poe2db.tw/us/Modifiers) or simulate in [Craft of Exile](https://www.craftofexile.com/?game=poe2).
+</details>
+
+## Sockets, quality and others
+
+<ItemList ids={['artificers', 'scrap', 'whetstone', 'etcher', 'chance', 'hinekoras-lock', 'mirror']} />
+
+## Shards
+
+10 shards make one orb: <Item id="transmutation-shard" />, <Item id="regal-shard" />, <Item id="artificers-shard" />, <Item id="chance-shard" />. Don't vendor them.

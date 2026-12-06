@@ -1,0 +1,19 @@
+{
+  "name": "poe2-crafting-guide",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "fetch-data": "node scripts/fetch-data.mjs",
+    "prebuild": "node scripts/fetch-data.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.3.6",
+    "sharp": "^0.35.3"
+  }
+}

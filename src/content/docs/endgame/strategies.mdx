@@ -1,0 +1,114 @@
+---
+title: Juice by farm strategy
+description: Which Tablets, Tablet mods and Waystone bonuses to aim for, by farm. Breach, Delirium, Ritual, Abyss, Expedition, Temple and generic rarity.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Unique from '../../../components/Unique.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Pick your farm, then craft your [Waystones](../waystones/) and [Tablets](../tablets/) for it. Each tab lists the **must-have** mods first. Only spend currency chasing the rest if the farm is making money.
+
+:::tip[Start small]
+Run each strategy with cheap Tablets first. If your character clears it comfortably and the loot pays, *then* juice harder. Juicing a farm your build can't clear burns currency.
+:::
+
+<Tabs>
+<TabItem label="Breach">
+
+**Tablets:** 3 Breach Tablets (4 on City maps with Industrial Improvements).
+
+**Must-have suffix:** **"of the Invasion"**: Unstable Breaches spawn **1–2 extra Rares** when Stabilised. They arrive in waves of five. (Cut from 1–3 in 0.5.5.)
+
+**Also good:** Breach monster effectiveness, Wombgift and Hiveblood quantity (for Genesis Tree crafting, the only source of Catalysts in 0.5), plus the **Effectiveness**, **Monster Rarity** and **Rare Monsters** prefixes.
+
+**Waystone:** push Monster Rarity or Pack Size.
+
+**Watch out:** a map with a **Breach Hive** can't spawn Unstable Breaches.
+
+</TabItem>
+<TabItem label="Delirium">
+
+**Tablets:** 3 Delirium Tablets. Each needs **one** of these:
+- 20%+ more likely to spawn Unique Bosses
+- 20%+ more Mirror Shards
+- 20%+ Simulacrum Splinter stack size
+
+**Extra mods, in priority order:** Monster Rarity → Effectiveness → Item Rarity → extra map mods → Rare Monsters.
+
+**Waystone:** T15, <Item id="exalted" /> to 6 mods, then <Item id="vaal" />.
+
+**Atlas:** take **Recurring Nightmares** (+4 maps). Fog builds from 0% to 200% and carries over between maps, and Grand Mirrors spread it.
+
+Unique option: <Unique name="Clear Skies" /> (the fog never dissipates).
+
+</TabItem>
+<TabItem label="Ritual">
+
+**Tablets:** Ritual Tablets (more than one adds an extra Altar if possible).
+
+**Must-have suffix:** **"Altars allow 1–3 additional Favour rerolls"**.
+
+**Also good:** Favours more likely to be Omens, cheaper reroll/defer, more Tribute. **Pack Size** on the Waystone scales Ritual well.
+
+**Tip:** finish each map with **1,000–1,500 Tribute** left over to spend. Ritual is a main source of Omens. The **Rite of the Nameless** can even offer <Unique name="Mageblood" />.
+
+Unique option: <Unique name="Freedom of Faith" /> (twice the rerolls, slightly higher Tribute costs; its rerolls don't stack across copies).
+
+</TabItem>
+<TabItem label="Abyss">
+
+**Tablets:** Abyss Tablets. In 0.5.5 a basic Abyss Tablet just *enables* Abysses, so the mods are what count.
+
+**Key suffixes:**
+- **"of Champions"**: 2–3 extra Rares from Abysses (buffed in 0.5.5)
+- 20–40% chance for four extra Abysses
+- Pits twice as likely to have rewards
+- Monsters gain effectiveness per closed Pit (up to 100%)
+- +20–30% Desecrated currency (bones and Abyss Omens)
+
+**Waystone:** Preserved Vertebrae add Abyssal Waystone mods.
+
+**High-end "Delirium Abyss" (Maxroll):** City map with Hilda as master. <Unique name="Unforeseen Consequences" /> plus **3 different non-Abyss Tablets**, each with "2 Additional Random Modifiers" and increased Rare Monsters. Avoid duplicates: each one costs 8% of Hilda's bonus.
+
+</TabItem>
+<TabItem label="Expedition">
+
+:::caution
+Expedition Tablets **can't be obtained in Runes of Aldur** since 0.5.5 (Standard and Forbidden Rites only). Check whether 1.0 brings them back.
+:::
+
+**Stacking breakpoints:** 1 Tablet adds an Expedition. 2 add a Verisium Remnant and +35% density. 3 add a second Expedition. 4 add another Remnant and another +35% density.
+
+**Good suffixes:** Logbook drops, Verisium Remnant drops, Runic Monster markers, explosive radius and range, more Rare Expedition monsters.
+
+</TabItem>
+<TabItem label="Temple">
+
+**Tablets:** Temple Tablets guarantee Vaal Beacons.
+
+**Jackpot pair (Maxroll):** "Unique Monsters have 1 additional Rare Modifier" **plus** a 10–25% chance for a Vaal Beacon Unique Monster.
+
+</TabItem>
+<TabItem label="Generic rarity / Tablet farming">
+
+**Tablets:** 3 **Irradiated** Tablets, each with:
+- **30–40% increased Waystones found** (sustain)
+- **Monsters 10–15% increased Effectiveness**
+
+**Extras:** additional map mods, Rare Monsters, Monster Rarity 15%+, Item Rarity 8%+.
+
+**Atlas:** **Mountain Mastery** (+50% Tablet quantity). Maxroll reports each Irradiated Tablet also brings a random league mechanic.
+
+**Waystone:** the [Monster Rarity juice routine](../waystones/#rolling-routines), or force Item Rarity with the matching Omens.
+
+</TabItem>
+</Tabs>
+
+## Not worth it
+
+- Buying Tablets with fewer than 10 uses (unless they're cheap enough).
+- 3 Tablets of one mechanic when you're farming **Tablets themselves**. Irradiated does better there.
+- Duplicate Tablets when using **Hilda** (each duplicate costs 8% of her bonus).
+- Greater/Perfect orbs on Tablets or Waystones.

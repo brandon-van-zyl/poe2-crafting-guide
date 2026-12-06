@@ -1,0 +1,54 @@
+---
+// Dotted-underline term that opens a pop-up explaining a crafting concept.
+// Usage in MDX: <Term t="prefix">prefixes</Term>   (t = key in src/data/glossary.ts)
+import { glossary } from '../data/glossary';
+
+interface Props {
+	t: keyof typeof glossary;
+}
+
+const { t } = Astro.props;
+const entry = glossary[t];
+if (!entry) console.warn(`[term] unknown glossary key "${t}"`);
+const templateId = `term-${String(t)}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+{
+	entry ? (
+		<>
+			<button
+				type="button"
+				class="poe-term"
+				data-poe-term
+				data-name={entry.title}
+				data-body-template={templateId}
+				data-poe2db={entry.link?.href ?? ''}
+				data-link-label={entry.link?.label ?? ''}
+				title={`${entry.title}: click to learn more`}
+			>
+				<slot>{entry.title}</slot>
+			</button>
+			<template id={templateId} set:html={entry.body} />
+		</>
+	) : (
+		<slot />
+	)
+}
+
+<style>
+	.poe-term {
+		display: inline;
+		padding: 0;
+		border: none;
+		border-bottom: 1px dotted var(--sl-color-accent);
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: help;
+	}
+	.poe-term:hover,
+	.poe-term:focus-visible {
+		color: var(--sl-color-accent-high);
+		outline: none;
+	}
+</style>

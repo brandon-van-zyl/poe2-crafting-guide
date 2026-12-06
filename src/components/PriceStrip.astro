@@ -1,0 +1,77 @@
+---
+// Compact exchange-rate strip shown under every page title.
+// Data is baked in at build time; the deploy workflow rebuilds every few hours.
+import { prices, priceEx, formatEx, getItem } from '../lib/data';
+import Item from './Item.astro';
+
+const div = prices.divineInExalted;
+const chaosEx = priceEx('chaos');
+const watch = ['regal', 'annul', 'greater-exalted-orb', 'fracturing-orb'].filter((id) => getItem(id) && priceEx(id) !== undefined);
+---
+
+<div class="strip" aria-label="Current currency prices">
+	<span class="league" title="Prices from poe2scout.com">
+		<a href="https://poe2scout.com/" target="_blank" rel="noopener">{prices.league}</a>
+		· <time datetime={prices.fetchedAt} data-relative>{prices.fetchedAt.slice(0, 16).replace('T', ' ')} UTC</time>
+	</span>
+	<span class="rate"><Item id="divine" iconOnly /> = {Math.round(div)} <Item id="exalted" iconOnly /></span>
+	{
+		chaosEx !== undefined && (
+			<span class="rate">
+				<Item id="chaos" iconOnly /> = {chaosEx.toFixed(1)} <Item id="exalted" iconOnly />
+			</span>
+		)
+	}
+	{
+		watch.map((id) => (
+			<span class="rate">
+				<Item id={id} iconOnly /> {formatEx(priceEx(id))}
+			</span>
+		))
+	}
+</div>
+
+<script>
+	// Turn the baked-in timestamp into "updated 2h ago".
+	for (const el of document.querySelectorAll<HTMLTimeElement>('time[data-relative]')) {
+		const mins = Math.round((Date.now() - Date.parse(el.dateTime)) / 60000);
+		const text =
+			mins < 60 ? `${mins}m ago` : mins < 48 * 60 ? `${Math.round(mins / 60)}h ago` : `${Math.round(mins / 1440)}d ago`;
+		el.textContent = `updated ${text}`;
+		if (mins > 24 * 60) el.classList.add('stale');
+	}
+</script>
+
+<style>
+	.strip {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 1rem;
+		margin-top: 0.5rem;
+		padding: 0.35rem 0.75rem;
+		border-radius: 0.5rem;
+		background: var(--sl-color-gray-6);
+		font-size: var(--sl-text-sm);
+	}
+	.league {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+	}
+	.league a {
+		color: inherit;
+	}
+	.rate {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.15rem;
+	}
+	.rate :global(.poe-item) {
+		margin: 0;
+		background: none;
+		border-color: transparent;
+	}
+	:global(.stale) {
+		color: var(--sl-color-orange);
+	}
+</style>

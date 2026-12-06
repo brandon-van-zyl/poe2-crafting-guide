@@ -1,0 +1,41 @@
+---
+title: Craft or buy?
+description: A 2-minute check before every craft, so you don't spend 30 Exalts on something that sells for 5.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+
+## The 2-minute check
+
+1. Open the [PoE2 trade site](https://www.pathofexile.com/trade2/search/poe2) and choose the current league.
+2. Search the **item class**, then add **stat filters for your must-haves only** (e.g. life ≥ 70, fire res ≥ 30, cold res ≥ 30). Leave out the nice-to-haves.
+3. Sort by price and look at the cheapest **5–10 listings**. Ignore the single cheapest, which is often a price-fixer or already sold.
+4. Compare with the **budget box** at the bottom of the recipe. On the [Odds page](../odds-and-blocking/), use the 90% row, not the average.
+
+| If… | Then |
+| --- | --- |
+| Trade price < recipe budget | **Buy it.** You save the currency and the risk. |
+| Trade price ≈ recipe budget | Buy, unless you want to learn the craft or might sell the result. |
+| Nothing on trade has your exact combo | **Craft.** This is where crafting pays off. |
+| You need top tiers or a rare combo (e.g. 3 high resists + life + movement speed) | Craft, or buy a **half-finished base** and finish it. See below. |
+
+## Hidden costs people forget
+
+- **Currency in your stash isn't free.** If an <Item id="exalted" /> sells for X, spending it costs you X, even if you looted it.
+- **Failed attempts have resale value.** A "failed" rare with 3 good mods and open slots is exactly what other crafters buy. List it instead of vendoring it.
+- **Your time.** Three hours of mapping to fund a craft you could buy with one hour of mapping is a bad deal.
+
+## Buy half-finished, then finish
+
+Often the cheapest route: **buy an item that already has the 2–3 hardest mods** and has <Term t="open">open slots</Term>, then craft the rest. On trade, add the pseudo filter **"# Empty Prefix Modifiers"** or **"# Empty Suffix Modifiers"** (minimum 1) so you only see items you can still craft on.
+
+→ That's exactly what [Finish an item you already have](../../recipes/finish-an-item/) covers.
+
+## When crafting clearly wins
+
+- **Early league**, when there are few items on trade and lots of cheap Essences.
+- **Exact combinations** for your build that nobody sells.
+- **Endgame top-tier items.** Many good crafters sell them at a premium, so even with risk, crafting can be cheaper.
+- **Your own juicing gear**: Waystones and Tablets. Rolling them yourself is almost always cheaper. See [Endgame juicing](../../endgame/waystones/).

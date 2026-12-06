@@ -1,0 +1,54 @@
+---
+title: PoE2 Crafting Guide
+description: Target-craft the stats you need in Path of Exile 2 without burning your currency.
+template: splash
+checked: '0.5'
+hero:
+  tagline: Step-by-step recipes for the stats you actually need, with clear "stop here" points, so the RNG doesn't eat your whole stash.
+  actions:
+    - text: Take the 1-minute tour
+      link: start/how-to-use/?tour=1
+      icon: right-arrow
+    - text: Start here
+      link: start/how-to-use/
+      variant: secondary
+    - text: Jump to recipes
+      link: recipes/finish-an-item/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import PriceStrip from '../../components/PriceStrip.astro';
+import Item from '../../components/Item.astro';
+
+<PriceStrip />
+
+<CardGrid>
+	<Card title="New to crafting?" icon="open-book">
+		Take the [1-minute tour](start/how-to-use/?tour=1), read [How an item works](basics/item-anatomy/) (5 minutes), then
+		[the 10 rules](start/currency-rules/). Click any currency icon such as <Item id="exalted" /> to see what it does.
+	</Card>
+	<Card title="Got an item with 2 good stats?" icon="rocket">
+		[Finish an item you already have](recipes/finish-an-item/): add the missing stats without losing what you've got.
+	</Card>
+	<Card title="Crafting from scratch" icon="puzzle">
+		[Armour](recipes/armour/) · [Boots](recipes/boots/) · [Rings, amulets, belts](recipes/jewellery/) ·
+		[Attack weapons](recipes/weapon-attack/) · [Caster weapons](recipes/weapon-caster/) · [Jewels](recipes/jewels/)
+	</Card>
+	<Card title="Juicing your maps" icon="star">
+		Roll [Waystones](endgame/waystones/) and [Tablets](endgame/tablets/), or follow a
+		[farm strategy](endgame/strategies/).
+	</Card>
+	<Card title="Chasing a unique?" icon="magnifier">
+		[Chancing uniques](uniques/chancing/) like Headhunter: which base, how many Orbs of Chance, and when to just buy it.
+	</Card>
+	<Card title="Worth crafting?" icon="warning">
+		Check [Craft or buy?](basics/craft-or-buy/) first. The cheapest craft is often the trade site.
+	</Card>
+</CardGrid>
+
+:::note[Patch status]
+Written for patch **0.5** and being updated for **1.0** (Dec 11). Every page shows the patch it was checked against. 1.0 adds [Reforging](tools/reforging/).
+:::
+
+<LinkCard title="Simulate before you spend: Craft of Exile (PoE2)" href="https://www.craftofexile.com/?game=poe2" description="Try any recipe here first, for free, with estimated odds." />

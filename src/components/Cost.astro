@@ -1,0 +1,81 @@
+---
+// Rough currency budget for a recipe, priced with the latest poe2scout snapshot.
+// <Cost title="Budget" items={{ transmute: '5-10', aug: '5-10', regal: 1, exalted: '3-6' }} />
+// Counts can be a number or a "min-max" range string.
+import { getItem, priceEx, formatEx, prices } from '../lib/data';
+import Item from './Item.astro';
+
+interface Props {
+	items: Record<string, number | string>;
+	title?: string;
+	note?: string;
+}
+const { items, title = 'Rough budget', note } = Astro.props;
+
+function range(v: number | string): [number, number] {
+	if (typeof v === 'number') return [v, v];
+	const [a, b] = v.split(/[-–]/).map((x) => Number(x.trim()));
+	return [a, Number.isNaN(b) || b === undefined ? a : b];
+}
+
+let lo = 0;
+let hi = 0;
+let unpriced = 0;
+for (const [id, count] of Object.entries(items)) {
+	const p = priceEx(id);
+	if (p === undefined || !getItem(id)) {
+		unpriced++;
+		continue;
+	}
+	const [a, b] = range(count);
+	lo += a * p;
+	hi += b * p;
+}
+const total = lo === hi ? formatEx(lo) : `${formatEx(lo)} – ${formatEx(hi)}`;
+---
+
+<aside class="cost">
+	<div class="head">
+		<strong>{title}</strong>
+		<span class="total">≈ {total}</span>
+	</div>
+	<div class="list">
+		{Object.entries(items).map(([id, count]) => <Item id={id} count={count} />)}
+	</div>
+	<p class="foot">
+		{note && <>{note} </>}
+		Priced from {prices.league} market data
+		{unpriced > 0 && <>, {unpriced} item(s) unpriced</>}. Totals are a rough guide, not a promise:
+		crafting is RNG.
+	</p>
+</aside>
+
+<style>
+	.cost {
+		margin: 1rem 0;
+		padding: 0.75rem 1rem;
+		border: 1px dashed var(--sl-color-gray-4);
+		border-radius: 0.5rem;
+	}
+	.head {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.total {
+		font-weight: 700;
+		color: var(--sl-color-accent-high);
+	}
+	.list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.5rem !important;
+	}
+	.foot {
+		margin-top: 0.5rem !important;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+</style>

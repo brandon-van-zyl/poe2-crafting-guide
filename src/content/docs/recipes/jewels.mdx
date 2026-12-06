@@ -1,0 +1,49 @@
+---
+title: Jewels
+description: Cheap and high-impact jewel crafting with Transmute/Aug, Liquid Emotions and Refined Catalysts.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import Cost from '../../../components/Cost.astro';
+import ItemList from '../../../components/ItemList.astro';
+
+**Jewel rules are different:**
+- A rare jewel holds **4 mods: 2 prefixes + 2 suffixes**.
+- Jewel mods **have no tiers**, so **never use Greater or Perfect orbs** on jewels. They're pure waste here.
+- **Ruby**, **Emerald** and **Sapphire** jewels each have their own mod pool. Check them on [poe2db](https://poe2db.tw/us/Jewel).
+
+## Cheap method
+
+<Step n={1} title="Fish for 2 good mods while it's magic">
+	<Item id="transmute" /> + <Item id="aug" /> until the magic jewel has **two mods you want**.
+	<Branch if="you've used 10 jewels" kind="stop">buy one. Jewels with 2 good mods are cheap on trade.</Branch>
+</Step>
+
+<Step n={2} title="Regal and Exalt">
+	<Item id="regal" />, then <Item id="exalted" /> for the 4th mod. Use side Omens if one side is clearly better for you.
+</Step>
+
+<Step n={3} title="Fix one bad mod with a Liquid Emotion">
+	Liquid Emotions remove a random mod and add a **guaranteed** one, which takes the jewel's one crafted-mod slot. Pick the Emotion for your jewel type:
+	<Branch if="the bad mod is on the same side as the Emotion's mod" kind="hit">roughly a 50% chance it removes the bad one (unverified, but expected from the 2-per-side limit).</Branch>
+	<Branch if="it removed a good mod" kind="miss">you still gained the guaranteed mod. Decide whether to keep it.</Branch>
+</Step>
+
+<ItemList ids={['liquid-envy', 'liquid-paranoia', 'diluted-liquid-ire']} />
+
+<Cost items={{ transmute: '5-10', aug: '5-10', regal: 1, exalted: 1, 'liquid-paranoia': 1 }} />
+
+## High-impact jewels
+
+- <Item id="concentrated-liquid-isolation" />: **+1% maximum resistance**, one of the strongest jewel mods.
+- **Refined Catalysts** add quality that boosts one mod type on a jewel: <Item id="refined-flesh-catalyst" />, <Item id="refined-carapace-catalyst" />, <Item id="refined-sibilant-catalyst" />, <Item id="refined-reaver-catalyst" />, <Item id="refined-skittering-catalyst" /> and more. Click one to see what it boosts.
+- <Item id="preserved-cranium" /> desecrates a rare jewel. It's expensive, so high-end only.
+- **Diamond jewels:** 1 Sapphire + 1 Ruby + 1 Emerald at the Reforging Bench make a Diamond jewel that can roll from all three pools.
+
+## Craft or buy?
+
+Buying is usually cheaper. Craft jewels when you have **spare Transmutes and Augments**, or when you need a very specific pair of mods.

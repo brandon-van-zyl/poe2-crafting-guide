@@ -1,0 +1,42 @@
+---
+title: Essences
+description: Guaranteed mods. The start of most good crafts. Full searchable list by slot.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import EssenceTable from '../../../components/EssenceTable.astro';
+
+An Essence adds a **guaranteed mod**. Since the hardest part of most crafts is hitting mod #1, starting with an Essence usually saves the most currency.
+
+## How the tiers work
+
+| Tier | Used on | What happens |
+| --- | --- | --- |
+| **Lesser / normal / Greater** | a **magic** item | Upgrades it to **rare** with the Essence mod guaranteed. It keeps the magic item's mods, so fish for a good magic mod first. |
+| **Perfect** | a **rare** item | **Removes a random mod**, then adds the Essence mod. Usually a special mod you can't roll any other way. |
+| **Special** (Hysteria, Horror, Insanity, Delirium, Abyss, Breach) | a **rare** item | Same as Perfect: removes a random mod, adds a unique effect. |
+
+Higher tiers give higher values. On a levelling item, Lesser is fine. For endgame, use Greater.
+
+:::tip[Pick which side loses a mod]
+Before a Perfect or Special Essence, activate <Item id="omen-of-sinistral-crystallisation" /> (only a **prefix** can be removed) or <Item id="omen-of-dextral-crystallisation" /> (only a **suffix** can be removed). This protects your good mods on the other side.
+:::
+
+## The standard Essence routine
+
+1. Get a white base with the right <Term t="ilvl">item level</Term>.
+2. <Item id="transmute" /> + <Item id="aug" />. You want **one good mod on the opposite side** to the Essence mod. For example, a resistance Essence is a suffix, so you want a good prefix such as life.
+3. Use the Essence: magic → rare with both mods.
+4. Fill the rest with <Item id="exalted" /> + side Omens. See [Finish an item](../../recipes/finish-an-item/).
+
+## Every Essence
+
+Search by slot or stat, e.g. "boots", "ring", "life", "spell".
+
+<EssenceTable />
+
+:::note[0.5 rule]
+An item can hold only **one crafted mod**, and every Essence tier counts, Perfect and Special included (as of patch 0.5). So use **either** a Greater Essence at the start **or** a Perfect/Special Essence at the end, not both. Desecrated mods have their own separate slot.
+:::

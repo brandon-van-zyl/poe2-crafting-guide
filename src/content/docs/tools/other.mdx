@@ -1,0 +1,71 @@
+---
+title: Catalysts, sockets and fracturing
+description: Catalyst quality on jewellery and jewels, augment sockets, and how to use fractured bases.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import ItemList from '../../../components/ItemList.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+
+## Catalysts: quality for one type of mod
+
+Catalysts add <Term t="quality">quality</Term> that **boosts one type of mod**. Regular Catalysts go on **rings and amulets**. **Refined** Catalysts go on **jewels**. Applying a different Catalyst replaces the old quality type. Belts can't take Catalysts. In 0.5, Catalysts come only from the **Breach Genesis Tree**, so they're scarcer than they look.
+
+They do two jobs:
+
+1. **Bigger numbers** on the matching mods (e.g. <Item id="flesh-catalyst" /> boosts life mods).
+2. **Better odds** with <Item id="omen-of-catalysing-exaltation" />: the next <Item id="exalted" /> uses up all the Catalyst quality to make that mod type more likely.
+
+<details>
+<summary>The Catalyst + Omen trick, step by step</summary>
+
+1. Put the matching Catalyst on your ring or amulet. For example, <Item id="eshs-catalyst" /> if you want lightning mods. More quality gives a bigger effect, so apply several.
+2. Activate <Item id="omen-of-catalysing-exaltation" />.
+3. Use <Item id="exalted" />. The quality is used up, and a lightning mod is more likely.
+4. Re-apply Catalysts at the end for the value boost, because the quality was spent.
+
+This is worth it when the mod type you want is a small part of the pool, e.g. caster or minion mods on rings.
+</details>
+
+**Ring/amulet Catalysts:**
+
+<ItemList ids={['flesh-catalyst', 'carapace-catalyst', 'adaptive-catalyst', 'reaver-catalyst', 'sibilant-catalyst', 'skittering-catalyst', 'xophs-catalyst', 'tuls-catalyst', 'eshs-catalyst', 'uul-netols-catalyst', 'chayulas-catalyst', 'neural-catalyst', 'necrotic-catalyst']} />
+
+**Jewel Catalysts (Refined)** follow the same idea. Full list in the [jewel recipe](../../recipes/jewels/).
+
+## Sockets: Runes, Soul Cores and Idols
+
+<Item id="artificers" /> adds an **augment socket** to weapons and armour. You fill it with a Rune, Soul Core, Idol or Abyssal "Gaze", each giving a fixed bonus. Some can't be removed once socketed. Read the tooltip first.
+
+- **Cheap, flexible stats**: e.g. resistance Runes to patch a resist gap without re-crafting your item.
+- Do it **last**, once the item's mods are final.
+- **Flux Runes (new in 0.5)** convert your item's resistances: Blazing turns cold and lightning into fire, Chilling turns fire and lightning into cold, Crackling turns fire and cold into lightning, and Void turns all three into chaos. This is a cheap way to fix a lopsided resistance spread **without re-crafting**.
+- At the **Reforging Bench**, 3 runes of one type upgrade to the next tier (Lesser → normal → Greater).
+- Examples of what's possible: <Item id="tecrods-gaze" />, <Item id="amanamus-gaze" />, <Item id="idol-of-kraityn" />.
+
+## Fracturing: lock a mod forever
+
+<Item id="fracturing-orb" /> locks **one random mod** on a rare with 4+ mods. That mod can never be removed or changed. It's how people make **fractured bases** to craft on safely.
+
+<ItemCard
+	name="Fractured base example"
+	base="Evasion Boots"
+	ilvl={82}
+	prefixes={[{ text: '30% increased Movement Speed', tag: 'fractured' }]}
+	caption="With movement speed fractured, you can Annul, Chaos and re-craft the other 5 slots without ever losing it."
+/>
+
+:::caution[Fracturing yourself is a gamble]
+With 4 mods, there's a 1-in-4 chance to lock the one you want, and a 3-in-4 chance to lock something you didn't want. It's usually **cheaper to buy** a fractured base with the right mod on trade (search "Fractured" + the mod).
+:::
+
+## Recycling failed items: the Reforging Bench
+
+In 0.5, the Reforging Bench turns **3 items of the same base type and rarity** into **1 new unidentified item** of that base and rarity. The result has the **lowest item level** of the three.
+
+- Recycle failed boot or ring crafts here instead of vendoring them.
+- Jewels: 1 Sapphire + 1 Ruby + 1 Emerald make a **Diamond** jewel that can roll from all three mod pools.
+
+1.0 adds a separate **Reforging** system on top of this. See [Reforging (1.0)](../reforging/).

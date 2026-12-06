@@ -1,0 +1,47 @@
+/* PoE-ish palette: dark stone with an old-gold accent. */
+:root {
+	--sl-color-accent-low: #3a2c12;
+	--sl-color-accent: #c9a14a;
+	--sl-color-accent-high: #f0d58c;
+	--sl-color-white: #f3eee2;
+	--sl-color-gray-1: #e2dccd;
+	--sl-color-gray-2: #c2bba9;
+	--sl-color-gray-3: #8f897a;
+	--sl-color-gray-4: #5c574c;
+	--sl-color-gray-5: #3d3a33;
+	--sl-color-gray-6: #29271f;
+	--sl-color-black: #16150f;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f3e6c4;
+	--sl-color-accent: #9a6f14;
+	--sl-color-accent-high: #4f3907;
+	--sl-color-white: #16150f;
+	--sl-color-gray-1: #29271f;
+	--sl-color-gray-2: #3d3a33;
+	--sl-color-gray-3: #5c574c;
+	--sl-color-gray-4: #8f897a;
+	--sl-color-gray-5: #c2bba9;
+	--sl-color-gray-6: #ede8db;
+	--sl-color-gray-7: #f7f4ec;
+	--sl-color-black: #fdfcf8;
+}
+
+/* Small mod-text styles for writing item examples in Markdown: <span class="mod prefix">…</span> */
+.mod {
+	font-family: var(--sl-font-system-mono);
+	font-size: 0.9em;
+	color: #8888ff;
+}
+:root[data-theme='light'] .mod {
+	color: #2a2ab0;
+}
+.mod.prefix::before {
+	content: 'P ';
+	color: var(--sl-color-gray-3);
+}
+.mod.suffix::before {
+	content: 'S ';
+	color: var(--sl-color-gray-3);
+}

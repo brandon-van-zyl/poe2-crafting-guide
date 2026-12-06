@@ -1,0 +1,69 @@
+---
+title: Chancing uniques
+description: Turning a white base into a unique with Orbs of Chance. How it works, the Headhunter attempt, when it beats buying, and a live table of what can be chanced.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Unique from '../../../components/Unique.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import ChanceTable from '../../../components/ChanceTable.astro';
+import uniques from '../../../data/uniques.json';
+import { priceEx, formatEx } from '../../../lib/data';
+
+export const hh = uniques.find((u) => u.name === 'Headhunter');
+export const chance = priceEx('chance');
+export const hhOdds = hh?.price && chance ? Math.round(hh.price / chance).toLocaleString('en') : '?';
+
+## How an Orb of Chance works
+
+<Item id="chance" /> on a **normal (white)** item does one of two things: it **turns it into a unique of that base**, or it **destroys it**. Nothing in between.
+
+- The base has to be the **exact base type** the unique uses (Headhunter needs a *Heavy Belt*, not any belt). Click a unique below to see its base.
+- If a base has **several uniques**, a hit gives you **one** of them, and the expensive ones are much rarer. A Heavy Belt usually becomes <Unique name="Waistgate" />, rarely <Unique name="Headhunter" />.
+- Ten <Item id="chance-shard" /> make one Orb.
+- PoE2 has no Orb of Scouring, so a magic or rare base **can't be made white again**. Keep spare white bases.
+
+### Omens that change it
+
+| Omen | Effect | Worth it? |
+| --- | --- | --- |
+| <Item id="omen-of-chance" /> | Your next Orb of Chance **won't destroy** the base. | Almost never. It costs far more than the orbs it saves. |
+| <Item id="omen-of-the-ancients" /> | Your next Orb of Chance gives a **random unique of the same item class** (any belt, any ring…), not the base's own unique. | Cheap fun, or a way to cash in spare bases. Useless for a specific target. |
+
+## Is it worth it? Do the maths first
+
+GGG doesn't publish chance odds. So the honest test is **break-even**: how many orbs you can burn before buying would have been cheaper.
+
+Right now <Unique name="Headhunter" /> costs **{hh?.price ? formatEx(hh.price) : 'no price data'}** and one Orb of Chance costs **{formatEx(chance)}**. Chancing only beats buying if **better than 1 in {hhOdds}** of your orbs give a Headhunter. Nobody outside GGG knows the real odds for chase uniques, so assume they're worse than that.
+
+:::tip[The rule]
+**Buy chase uniques. Chance cheap ones.** Chancing is a lottery ticket you buy with spare orbs, not a crafting plan. The table at the bottom shows the break-even for every chanceable unique, using live prices.
+:::
+
+## The Headhunter attempt (if you want to gamble anyway)
+
+<Step n={1} title="Collect white Heavy Belts">
+	Pick up every **normal** Heavy Belt, or buy them on trade for next to nothing.
+	<Branch if="the belt is magic or rare" kind="miss">it's useless for this. There's no way back to white.</Branch>
+</Step>
+<Step n={2} title="Set your budget before you start">
+	Decide how many <Item id="chance" /> you will spend, for example 20. Write it down.
+	<Branch if="you've spent the budget" kind="stop">stop. Earlier misses don't make the next orb any luckier.</Branch>
+</Step>
+<Step n={3} title="Chance one belt at a time">
+	<Branch if="Headhunter" kind="hit">congratulations. Don't <Item id="vaal" /> it unless you can afford to lose its value. See [Corrupting uniques](../corrupting/).</Branch>
+	<Branch if="Waistgate" kind="miss">a cheap unique. Sell it or vendor it, then take the next belt.</Branch>
+	<Branch if="destroyed" kind="miss">the normal result. Take the next belt.</Branch>
+</Step>
+
+### Mageblood?
+
+<Unique name="Mageblood" /> (new in 0.5, on a *Utility Belt*) is listed as **not chanceable** by poe2scout. Don't burn orbs on Utility Belts for it. Buy it, or farm Ritual: see [Juice by farm strategy](../../endgame/strategies/).
+
+## Good chance targets
+
+Uniques whose base is cheap and whose price is many times one Orb of Chance. At league start, levelling uniques like <Unique name="Goldrim" /> and <Unique name="Bones of Ullr" /> are classic picks, if you have spare orbs.
+
+<ChanceTable limit={80} />

@@ -1,0 +1,129 @@
+---
+// Chanceable uniques with their base type and current price, from the poe2scout snapshot.
+// Searchable on the client. <ChanceTable limit={60} />
+import uniques from '../data/uniques.json';
+import { formatEx, poe2dbUrl, priceEx, prices } from '../lib/data';
+
+// Break-even odds: chancing beats buying only if more than 1 in N Orbs of Chance give this unique.
+const chanceCost = priceEx('chance');
+function breakEven(price: number | null) {
+	if (!price || !chanceCost) return '–';
+	const n = price / chanceCost;
+	if (n < 1) return 'never';
+	return `1 in ${Math.round(n).toLocaleString('en')}`;
+}
+
+interface Props {
+	limit?: number;
+	/** Only show uniques worth at least this many Exalted Orbs. */
+	minPrice?: number;
+}
+const { limit = 60, minPrice = 0 } = Astro.props;
+
+const rows = (uniques as Array<{ name: string; base: string; chanceable: boolean; icon: string; level: number | null; price: number | null; category: string }>)
+	.filter((u) => u.chanceable && (u.price ?? 0) >= minPrice)
+	.slice(0, limit);
+---
+
+<div class="chance">
+	<input type="search" placeholder="Filter by unique or base name…" aria-label="Filter uniques" />
+	<div class="scroll">
+		<table>
+			<thead>
+				<tr><th></th><th>Unique</th><th>Chance this base</th><th>Req. lvl</th><th>Price now</th><th title="Chancing only beats buying if your odds per Orb of Chance are better than this">Worth chancing if odds beat</th></tr>
+			</thead>
+			<tbody>
+				{
+					rows.map((u) => (
+						<tr data-search={`${u.name} ${u.base}`.toLowerCase()}>
+							<td>
+								<img src={u.icon} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />
+							</td>
+							<td>
+								<a href={poe2dbUrl(u.name)} target="_blank" rel="noopener">{u.name}</a>
+							</td>
+							<td>
+								<a href={poe2dbUrl(u.base)} target="_blank" rel="noopener">{u.base}</a>
+							</td>
+							<td>{u.level ?? '–'}</td>
+							<td class="price">{u.price === null ? '–' : formatEx(u.price)}</td>
+							<td class="odds">{breakEven(u.price)}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+	<p class="foot">
+		Top {rows.length} chanceable uniques by price in {prices.league} (from poe2scout). "Chance this base" is the normal
+		(white) base you use the Orb of Chance on. "Worth chancing if odds beat" is the unique's price divided by one Orb of
+		Chance ({formatEx(chanceCost)} now). GGG doesn't publish chance odds, and for chase uniques they're believed to be
+		far worse than this, so buy those instead.
+	</p>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.chance')) {
+		const input = root.querySelector('input')!;
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+		input.addEventListener('input', () => {
+			const q = input.value.trim().toLowerCase();
+			for (const r of rows) r.hidden = q !== '' && !r.dataset.search!.includes(q);
+		});
+	}
+</script>
+
+<style>
+	.chance {
+		margin: 1rem 0;
+	}
+	input {
+		width: 100%;
+		padding: 0.45rem 0.7rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.4rem;
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+		font: inherit;
+	}
+	.scroll {
+		max-height: 32rem;
+		overflow: auto;
+		margin-top: 0.5rem !important;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.4rem;
+	}
+	table {
+		display: table;
+		width: 100%;
+		margin: 0 !important;
+		font-size: var(--sl-text-sm);
+	}
+	thead th {
+		position: sticky;
+		top: 0;
+		background: var(--sl-color-gray-6);
+		z-index: 1;
+	}
+	td {
+		vertical-align: middle;
+	}
+	td img {
+		width: 40px;
+		height: 40px;
+		object-fit: contain;
+	}
+	.price {
+		font-weight: 600;
+		color: var(--sl-color-accent-high);
+		white-space: nowrap;
+	}
+	.odds {
+		white-space: nowrap;
+		color: var(--sl-color-gray-2);
+	}
+	.foot {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+</style>

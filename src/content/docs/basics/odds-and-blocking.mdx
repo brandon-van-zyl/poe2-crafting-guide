@@ -1,0 +1,84 @@
+---
+title: Odds, weights and blocking
+description: Why some mods are hard to hit, and how to shrink the pool so the mod you want becomes likely.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import TriesCalc from '../../../components/TriesCalc.astro';
+
+## Where the odds come from
+
+When an orb adds a random mod, the game draws from every mod the item *could* roll. Each mod has a hidden **weight**: the chance of a mod is its weight divided by the total weight of the pool.
+
+Common mods (resistances, attributes, flat life) have large weights. Strong mods (high % damage, top tiers, speed) have small ones. Learn more about <Term t="weight">weights</Term>.
+
+:::note[The odds in PoE2 are estimates]
+GGG doesn't publish PoE2 mod weights. [Craft of Exile](https://www.craftofexile.com/?game=poe2) estimates them from data, so treat any odds (ours included) as a rough guide.
+:::
+
+## Target crafting = making the pool smaller
+
+You can't change a mod's weight, but you **can remove other mods from the pool**. Every mod you remove makes the ones left more likely. There are four ways to do it:
+
+### 1. Fill one side
+
+A rare holds 3 prefixes and 3 suffixes. When the prefixes are full, the next <Item id="exalted" /> **must** roll a suffix.
+
+<ItemCard
+	name="Example: prefixes full"
+	base="Evasion Boots"
+	ilvl={82}
+	prefixes={['+80 to maximum Life', '30% increased Movement Speed', '+60 to Evasion Rating']}
+	suffixes={['+38% to Fire Resistance']}
+	caption="The next Exalt can only roll a suffix: resistances and attributes are now much likelier."
+/>
+
+### 2. Use a side Omen
+
+Same effect without filling the side first:
+
+| You want | Use |
+| --- | --- |
+| Exalt adds a prefix | <Item id="omen-of-sinistral-exaltation" /> |
+| Exalt adds a suffix | <Item id="omen-of-dextral-exaltation" /> |
+| Annul removes a prefix | <Item id="omen-of-sinistral-annulment" /> |
+| Annul removes a suffix | <Item id="omen-of-dextral-annulment" /> |
+| Chaos swaps a prefix | <Item id="omen-of-sinistral-erasure" /> |
+| Chaos swaps a suffix | <Item id="omen-of-dextral-erasure" /> |
+
+**Memory trick:** *Sinistral* = left = **prefix** (the front of the name). *Dextral* = right = **suffix**.
+
+### 3. Mods you already have block their group
+
+An item can only have one mod from each <Term t="group">group</Term>. Once your fire resistance is on, a second "fire resistance" can't roll, so later rolls skip it.
+
+### 4. Choose instead of rolling
+
+Some tools pick the mod outright:
+
+- **Essences** guarantee one mod. See [Essences](../../tools/essences/).
+- **Desecration** offers 3 options and you pick 1. See [Desecration](../../tools/desecration/).
+- **Fractured bases** lock a hard mod forever. See [Fracturing](../../tools/other/).
+
+Good recipes **combine these**: an Essence for mod #1, then side Omens with Exalts for the rest, then a Desecration for the last slot.
+
+## How many tries will it take?
+
+Got the odds for one try (from Craft of Exile, or a guess)? This shows how many tries and how much currency it usually takes. **Use the 90% row as your stop-loss**: if you pass it, you've been unlucky, and it's time to stop and buy.
+
+<TriesCalc />
+
+<details>
+<summary>Why "1 in 10" doesn't mean "10 tries guaranteed"</summary>
+
+Each try is independent: the orb doesn't remember your last 9 misses. With 1-in-10 odds:
+
+- about **50%** of the time you hit within **7** tries,
+- about **90%** of the time you hit within **22** tries,
+- and about 1 time in 20, you're still missing after **28** tries.
+
+That long tail is where currency disappears. Decide your limit before you start.
+</details>

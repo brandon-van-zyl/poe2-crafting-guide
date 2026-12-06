@@ -1,0 +1,65 @@
+---
+// A compact reference list: icon chip + official effect text + our one-line note + price.
+// <ItemList ids={['transmute', 'aug']} />
+import { getItem, getNote, priceEx, formatEx } from '../lib/data';
+import Item from './Item.astro';
+
+interface Props {
+	ids: string[];
+	/** Show price column (default true). */
+	price?: boolean;
+}
+const { ids, price = true } = Astro.props;
+const rows = ids
+	.map((id) => ({ id, item: getItem(id), note: getNote(id), p: priceEx(id) }))
+	.filter((r) => r.item);
+---
+
+<table class="ilist">
+	<thead><tr><th>Item</th><th>What it does</th>{price && <th>Price</th>}</tr></thead>
+	<tbody>
+		{
+			rows.map(({ id, item, note, p }) => (
+				<tr>
+					<td class="it"><Item id={id} /></td>
+					<td>
+						<div class="eff">{item!.effect.map((l) => l.replace(/\s*\n\s*/g, ' ')).join(' · ')}</div>
+						{note?.use && <div class="note">{note.use}</div>}
+						{note?.avoid && <div class="note avoid">✗ {note.avoid}</div>}
+					</td>
+					{price && <td class="price">{formatEx(p)}</td>}
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+<style>
+	.ilist {
+		display: table;
+		width: 100%;
+		font-size: var(--sl-text-sm);
+	}
+	td {
+		vertical-align: top;
+	}
+	.it {
+		white-space: nowrap;
+	}
+	.eff {
+		color: #8888ff;
+	}
+	:global([data-theme='light']) .eff {
+		color: #2a2ab0;
+	}
+	.note {
+		margin-top: 0.2rem !important;
+	}
+	.avoid {
+		color: var(--sl-color-red);
+	}
+	.price {
+		white-space: nowrap;
+		color: var(--sl-color-accent-high);
+	}
+</style>

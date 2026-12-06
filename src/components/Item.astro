@@ -1,0 +1,101 @@
+---
+// Inline currency/omen/essence chip: icon + name. Clicking opens the item pop-up (ItemModal).
+// Usage in MDX: <Item id="exalted" />  or  <Item id="exalted" count={3} />  or  <Item id="chaos" label="Chaos" />
+import { getItem, getNote, priceEx, formatEx, poe2dbUrl } from '../lib/data';
+
+interface Props {
+	id: string;
+	label?: string;
+	count?: number | string;
+	/** Show only the icon (name still available to screen readers and the pop-up). */
+	iconOnly?: boolean;
+}
+
+const { id, label, count, iconOnly = false } = Astro.props;
+const item = getItem(id);
+const note = getNote(id);
+const price = priceEx(id);
+const text = label ?? item?.name ?? id;
+---
+
+{
+	item ? (
+		<button
+			type="button"
+			class:list={['poe-item', { 'icon-only': iconOnly }]}
+			data-poe-item
+			data-name={item.name}
+			data-icon={item.icon}
+			data-effect={item.effect.map((l) => l.replace(/\s*\n\s*/g, ' ')).join('\n')}
+			data-description={item.description.replace(/\s*\n\s*/g, ' ')}
+			data-use={note?.use ?? ''}
+			data-avoid={note?.avoid ?? ''}
+			data-tip={note?.tip ?? ''}
+			data-price={price === undefined ? '' : formatEx(price)}
+			data-poe2db={poe2dbUrl(item.name)}
+			title={`${item.name}: click for details`}
+		>
+			<img src={item.icon} alt="" width="28" height="28" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+			{count !== undefined && <span class="count">{count}×</span>}
+			<span class:list={['name', { 'sr-only': iconOnly }]}>{text}</span>
+		</button>
+	) : (
+		<span class="poe-item missing" title="Unknown item id">{text}</span>
+	)
+}
+
+<style>
+	.poe-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.05em 0.45em 0.05em 0.15em;
+		margin: 0 0.1em;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		background: var(--sl-color-gray-6);
+		color: var(--poe-currency-text, #e8d9a8);
+		font: inherit;
+		font-size: 0.95em;
+		line-height: 1.5;
+		cursor: pointer;
+		vertical-align: middle;
+		white-space: nowrap;
+	}
+	:global([data-theme='light']) .poe-item {
+		--poe-currency-text: #6b4f12;
+		background: #f6f0e1;
+		border-color: #d9c79a;
+	}
+	.poe-item:hover,
+	.poe-item:focus-visible {
+		border-color: var(--sl-color-accent);
+		outline: none;
+	}
+	.poe-item img {
+		width: 1.6em;
+		height: 1.6em;
+		object-fit: contain;
+		margin: 0;
+	}
+	.poe-item.icon-only {
+		padding: 0.05em 0.15em;
+	}
+	.count {
+		font-weight: 600;
+	}
+	.missing {
+		border-style: dashed;
+		color: var(--sl-color-red);
+		cursor: help;
+		padding-left: 0.45em;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+</style>

@@ -1,0 +1,69 @@
+---
+// A decision inside a step: "If <if>, then <slot>".
+// kind: 'hit' (good outcome, continue), 'miss' (retry or adjust), 'stop' (stop-loss: stop spending).
+interface Props {
+	if: string;
+	kind?: 'hit' | 'miss' | 'stop';
+}
+const { if: condition, kind = 'hit' } = Astro.props;
+const icon = { hit: '✔', miss: '↻', stop: '■' }[kind];
+const label = { hit: 'If', miss: 'If', stop: 'Stop-loss: if' }[kind];
+---
+
+<div class:list={['branch', kind]}>
+	<span class="icon" aria-hidden="true">{icon}</span>
+	<div>
+		<span class="cond">{label} {condition}</span>
+		<span class="arrow" aria-hidden="true">→</span>
+		<span class="then"><slot /></span>
+	</div>
+</div>
+
+<style>
+	.branch {
+		display: flex;
+		gap: 0.6rem;
+		align-items: baseline;
+		margin: 0.45rem 0 0 !important;
+		padding: 0.45rem 0.7rem;
+		border-radius: 0.4rem;
+		font-size: var(--sl-text-sm);
+	}
+	.branch .then :global(p) {
+		display: inline;
+		margin: 0;
+	}
+	.icon {
+		font-weight: 700;
+		width: 1rem;
+		text-align: center;
+		flex: none;
+	}
+	.cond {
+		font-weight: 600;
+	}
+	.arrow {
+		margin: 0 0.25rem;
+		color: var(--sl-color-gray-3);
+	}
+	.hit {
+		background: color-mix(in srgb, var(--sl-color-green) 12%, transparent);
+	}
+	.hit .icon {
+		color: var(--sl-color-green);
+	}
+	.miss {
+		background: color-mix(in srgb, var(--sl-color-blue) 12%, transparent);
+	}
+	.miss .icon {
+		color: var(--sl-color-blue);
+	}
+	.stop {
+		background: color-mix(in srgb, var(--sl-color-red) 15%, transparent);
+		border: 1px solid color-mix(in srgb, var(--sl-color-red) 40%, transparent);
+	}
+	.stop .icon,
+	.stop .cond {
+		color: var(--sl-color-red);
+	}
+</style>

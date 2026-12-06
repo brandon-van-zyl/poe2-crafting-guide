@@ -1,0 +1,197 @@
+---
+// One shared pop-up per page. Any element with [data-poe-item] or [data-poe-term] opens it,
+// and the pop-up is filled from that element's data-* attributes.
+// Rendered once, from the Footer override.
+---
+
+<dialog id="poe-info" aria-labelledby="poe-info-title">
+	<form method="dialog" class="close-row">
+		<button class="close" aria-label="Close">✕</button>
+	</form>
+	<header>
+		<img id="poe-info-icon" alt="" width="64" height="64" referrerpolicy="no-referrer" />
+		<div>
+			<h2 id="poe-info-title"></h2>
+			<p id="poe-info-price" class="price"></p>
+		</div>
+	</header>
+	<div id="poe-info-effect" class="effect"></div>
+	<p id="poe-info-description" class="description"></p>
+	<div id="poe-info-body" class="body"></div>
+	<dl id="poe-info-notes" class="notes"></dl>
+	<p class="links"><a id="poe-info-link" target="_blank" rel="noopener"></a></p>
+</dialog>
+
+<script>
+	const dialog = document.getElementById('poe-info') as HTMLDialogElement;
+	const $ = (id: string) => document.getElementById(id)!;
+
+	function fill(el: HTMLElement) {
+		const d = el.dataset;
+		const icon = $('poe-info-icon') as HTMLImageElement;
+		if (d.icon) {
+			icon.src = d.icon;
+			icon.hidden = false;
+		} else {
+			icon.removeAttribute('src');
+			icon.hidden = true;
+		}
+		$('poe-info-title').textContent = d.name ?? '';
+		$('poe-info-price').textContent = d.price ? `≈ ${d.price} each right now` : '';
+
+		const effect = $('poe-info-effect');
+		effect.replaceChildren(
+			...(d.effect ?? '')
+				.split('\n')
+				.filter(Boolean)
+				.map((line) => Object.assign(document.createElement('p'), { textContent: line })),
+		);
+		$('poe-info-description').textContent = d.description ?? '';
+
+		// Term pop-ups carry pre-rendered HTML from our own glossary (never from the API).
+		const body = $('poe-info-body');
+		const tpl = d.bodyTemplate ? (document.getElementById(d.bodyTemplate) as HTMLTemplateElement | null) : null;
+		body.replaceChildren(...(tpl ? [tpl.content.cloneNode(true)] : []));
+
+		const notes = $('poe-info-notes');
+		notes.replaceChildren();
+		for (const [key, label] of [
+			['use', 'Use it when'],
+			['avoid', "Don't"],
+			['tip', 'Tip'],
+		] as const) {
+			const v = d[key];
+			if (!v) continue;
+			notes.append(
+				Object.assign(document.createElement('dt'), { textContent: label, className: key }),
+				Object.assign(document.createElement('dd'), { textContent: v }),
+			);
+		}
+
+		const link = $('poe-info-link') as HTMLAnchorElement;
+		if (d.poe2db) {
+			link.href = d.poe2db;
+			link.textContent = d.linkLabel ?? 'Full details on poe2db ↗';
+			link.hidden = false;
+		} else link.hidden = true;
+	}
+
+	document.addEventListener('click', (e) => {
+		const el = (e.target as HTMLElement).closest<HTMLElement>('[data-poe-item], [data-poe-term]');
+		if (!el) return;
+		e.preventDefault();
+		fill(el);
+		dialog.showModal();
+	});
+	// Click on the backdrop closes it.
+	dialog.addEventListener('click', (e) => {
+		if (e.target === dialog) dialog.close();
+	});
+</script>
+
+<style>
+	dialog {
+		margin: auto;
+		width: min(34rem, calc(100vw - 2rem));
+		max-height: calc(100vh - 4rem);
+		padding: 1.25rem 1.5rem 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-text);
+		box-shadow: var(--sl-shadow-lg);
+	}
+	dialog::backdrop {
+		background: rgb(0 0 0 / 0.6);
+	}
+	.close-row {
+		float: right;
+		margin: -0.5rem -0.75rem 0 0;
+	}
+	.close {
+		background: none;
+		border: none;
+		color: var(--sl-color-gray-3);
+		font-size: 1.2rem;
+		cursor: pointer;
+		padding: 0.25rem 0.5rem;
+	}
+	header {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+	}
+	header img {
+		width: 64px;
+		height: 64px;
+		object-fit: contain;
+		flex: none;
+	}
+	h2 {
+		margin: 0;
+		font-size: var(--sl-text-h4);
+		color: var(--poe-gold, #d6b25e);
+	}
+	:global([data-theme='light']) h2 {
+		--poe-gold: #8a6416;
+	}
+	.price {
+		margin: 0.15rem 0 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.effect {
+		margin-top: 0.75rem;
+		padding: 0.6rem 0.8rem;
+		border-radius: 0.4rem;
+		background: var(--sl-color-gray-6);
+		color: #8888ff;
+		font-size: var(--sl-text-sm);
+	}
+	:global([data-theme='light']) .effect {
+		color: #2a2ab0;
+	}
+	.effect:empty {
+		display: none;
+	}
+	.effect :global(p) {
+		margin: 0.15rem 0;
+	}
+	.description {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		margin-top: 0.5rem;
+	}
+	.description:empty {
+		display: none;
+	}
+	.body :global(p) {
+		margin: 0.5rem 0;
+	}
+	.notes {
+		margin: 0.75rem 0 0;
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.35rem 0.75rem;
+		font-size: var(--sl-text-sm);
+	}
+	.notes :global(dt) {
+		font-weight: 600;
+	}
+	.notes :global(dt.use) {
+		color: var(--sl-color-green);
+	}
+	.notes :global(dt.avoid) {
+		color: var(--sl-color-red);
+	}
+	.notes :global(dt.tip) {
+		color: var(--sl-color-blue);
+	}
+	.notes :global(dd) {
+		margin: 0;
+	}
+	.links {
+		margin: 1rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+</style>

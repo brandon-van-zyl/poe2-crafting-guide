@@ -1,0 +1,56 @@
+---
+// A numbered crafting step card.
+// <Step n={1} title="Make it magic"> ...content, <Branch>es... </Step>
+interface Props {
+	n: number | string;
+	title: string;
+}
+const { n, title } = Astro.props;
+---
+
+<section class="step" id={`step-${n}`}>
+	<div class="num" aria-hidden="true">{n}</div>
+	<div class="content">
+		<h4 class="title">Step {n}: {title}</h4>
+		<slot />
+	</div>
+</section>
+
+<style>
+	.step {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr;
+		gap: 0.75rem;
+		margin: 1rem 0;
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-left: 4px solid var(--sl-color-accent);
+		border-radius: 0.5rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.num {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 50%;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+		font-weight: 700;
+	}
+	.title {
+		margin: 0.2rem 0 0.4rem !important;
+		font-size: var(--sl-text-lg);
+	}
+	.content > :global(*:first-child) {
+		margin-top: 0;
+	}
+	.content :global(p) {
+		margin-top: 0.4rem;
+	}
+	@media (max-width: 30rem) {
+		.step {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

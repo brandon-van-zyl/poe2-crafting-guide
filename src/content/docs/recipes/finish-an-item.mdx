@@ -1,0 +1,113 @@
+---
+title: Finish an item you already have
+description: You have a rare with 2–3 mods you need. Here's how to fill the rest without losing what you've got.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+
+This is the most common situation: your build guide says "helmet with life + resists", and you have (or bought) a helmet with **2 of the stats you need**. Now you want the rest **without destroying the 2 you have**.
+
+## Step 0: Read the item properly
+
+In game, **hold <kbd>Alt</kbd>** while hovering the item. It shows each mod's **prefix/suffix** label and **tier**. Write down:
+
+1. **Keepers**: mods you need.
+2. **Junk**: mods you don't care about.
+3. **Open slots**: how many prefixes and suffixes are still empty (max 3 each).
+
+<ItemCard
+	name="Example: your helmet"
+	base="Evasion Helmet"
+	ilvl={80}
+	prefixes={[{ text: '+75 to maximum Life', tag: 'target' }, '+40 to Evasion Rating']}
+	suffixes={[{ text: '+35% to Fire Resistance', tag: 'target' }, '+12 to Dexterity']}
+	caption="Green = keepers. 1 junk prefix (evasion), 1 junk suffix (dex). 1 open prefix, 1 open suffix."
+/>
+
+Now find your situation below.
+
+## Which situation are you in?
+
+| Situation | Best tool | Risk to keepers | Cost (0.5) |
+| --- | --- | --- | --- |
+| **A.** Open slot on the side your next mod needs | Side Omen + <Item id="exalted" iconOnly /> | None | Low |
+| **E.** Open slot, and you'd like to *choose* the mod | Abyss bone + side Necromancy Omen | None | Low |
+| **B.** Side is full but has junk, and a Perfect/Special Essence gives what you want | <Item id="omen-of-sinistral-crystallisation" iconOnly /> / <Item id="omen-of-dextral-crystallisation" iconOnly /> + Essence | Removes a *random* mod on that side | Medium |
+| **C.** Side is full of junk you want gone | Side Annul Omen + <Item id="annul" iconOnly />, then go to A | Random mod on that side | **High** |
+| **D.** The junk mod is the *lowest-level* mod on the item | <Item id="omen-of-whittling" iconOnly /> + <Item id="chaos" iconOnly /> | None. It targets the lowest-level mod | **Very high** |
+| **F.** Everything you need is there | Stop. Maybe <Item id="divine" iconOnly /> | Rerolls values only | n/a |
+
+:::caution[Removing mods is the expensive part]
+In 0.5, the Annulment and Erasure Omens and Omen of Whittling often cost **10+ Divines each**, and Annul and Chaos cost far more than Exalts. Click the icons for today's prices. On budget items, **only add** (A and E). If a side is full of junk, it's usually cheaper to start another base or buy a better one.
+:::
+
+:::tip[The risk rule]
+Any tool that removes a **random** mod on a side has a chance of hitting your keepers equal to *keepers on that side ÷ mods on that side*. With 1 keeper and 2 junk prefixes, a Sinistral Annul has a **1 in 3** chance to delete your keeper. Only do it when the odds are on your side, or the keeper is cheap to replace.
+:::
+
+## Situation A: open slot on the right side (the easy one)
+
+<Step n={1} title="Point the Exalt at the right side">
+	Your next mod is a **suffix** (e.g. cold resistance)? Activate <Item id="omen-of-dextral-exaltation" /> and use an <Item id="exalted" />.
+	A **prefix** (e.g. more life, ES, damage)? Use <Item id="omen-of-sinistral-exaltation" /> instead.
+	<Branch if="it rolled the mod you wanted" kind="hit">done with this slot. Repeat for the next open slot.</Branch>
+	<Branch if="it rolled a useless mod" kind="miss">that slot is now junk. If you have another open slot on that side, try again. Otherwise, go to situation C or D.</Branch>
+	<Branch if="you've spent 3 Omen + Exalt pairs on one slot" kind="stop">check trade for the finished item. You've probably paid more than buying it.</Branch>
+</Step>
+
+**Got 2 open slots on the same side?** <Item id="omen-of-greater-exaltation" /> adds two mods at once. That's good value when *any* decent mod on that side helps you.
+
+## Situation B: use a Perfect Essence to swap junk for a guaranteed mod
+
+Perfect Essences remove a random mod and **add a guaranteed one**. The Crystallisation Omens control which side loses a mod:
+
+<Step n={1} title="Pick the Essence for the mod you want">
+	Example: on a **body armour** with prefixes [energy shield, junk, junk], a <Item id="perfect-essence-of-the-body" /> adds 8–10% increased maximum Life. Perfect Essences mostly give **special mods you can't roll normally**, and each works only on certain slots. Check the [Essences page](../../tools/essences/) for what each one gives on each slot.
+</Step>
+<Step n={2} title="Protect the other side">
+	Activate <Item id="omen-of-sinistral-crystallisation" /> (only prefixes can be removed) or <Item id="omen-of-dextral-crystallisation" /> (only suffixes), then use the Perfect Essence.
+	<Branch if="it removed a junk mod" kind="hit">you've swapped junk for a guaranteed mod. Great.</Branch>
+	<Branch if="it removed your keeper" kind="miss">you've still gained the Essence mod. Decide whether the item is still worth finishing.</Branch>
+	<Branch if="the side has more keepers than junk" kind="stop">don't do this. The odds are against you. Use situation D or buy.</Branch>
+</Step>
+
+:::note[0.5 rule: one crafted mod, one desecrated mod]
+An item can have only **one crafted mod**: any Essence mod (every tier) or Liquid Emotion. It can also have **one desecrated mod**, separately. If your item already has an Essence mod, a Perfect Essence won't fit, so use another route.
+:::
+
+## Situation C: clear a full side
+
+<Step n={1} title="Annul the side with the junk">
+	Activate <Item id="omen-of-sinistral-annulment" /> (prefix) or <Item id="omen-of-dextral-annulment" /> (suffix), then use <Item id="annul" />.
+	<Branch if="it removed junk" kind="hit">you now have an open slot. Go to situation A.</Branch>
+	<Branch if="it removed a keeper" kind="miss">you'll need to re-roll that mod via situation A. Factor this into your stop-loss.</Branch>
+</Step>
+
+<Item id="annul" /> is often expensive. Check its price in the strip at the top. When it costs more than the item, buy a better base instead.
+
+## Situation D: the junk is your lowest-level mod
+
+<Item id="omen-of-whittling" /> makes the next <Item id="chaos" /> remove the **lowest-level** mod (the mod with the lowest level requirement) instead of a random one. Then it adds a random new mod.
+
+<Step n={1} title="Check which mod is lowest level">
+	Hold <kbd>Alt</kbd>. Low-tier junk (e.g. a bottom-tier roll) is usually the lowest level. If it's your keeper instead, don't use this.
+	<Branch if="the lowest-level mod is junk" kind="hit">use <Item id="omen-of-whittling" /> + <Item id="chaos" />. Safe removal, then a free random mod in its place.</Branch>
+	<Branch if="the lowest-level mod is a keeper" kind="stop">don't use Whittling. Use situation B or C.</Branch>
+</Step>
+
+## Situation E: add a desecrated mod
+
+Abyss bones add a hidden mod to an **open slot**. When you reveal it, you **choose 1 of 3**. Use <Item id="omen-of-sinistral-necromancy" /> or <Item id="omen-of-dextral-necromancy" /> to choose the side. Full details are on the [Desecration page](../../tools/desecration/).
+
+This is the best way to fill a **last open slot**, because you get to choose instead of gamble.
+
+## Finishing touches
+
+- <Item id="divine" />: rerolls the *numbers* on all mods. Only worth it if better rolls change the item's value or your build.
+- <Item id="vaal" />: corrupts. **Never** do this on an item you still want to craft on.
+- When you're done, don't keep "just one more" Exalting. A complete item with 5 good mods and 1 open slot is often better than gambling the last slot.

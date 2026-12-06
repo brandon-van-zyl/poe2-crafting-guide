@@ -1,0 +1,82 @@
+---
+title: Tablets
+description: Precursor Tablets in 0.5. How they slot into maps, the tablet types, which mods matter, and a cheap crafting routine.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Unique from '../../../components/Unique.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import Cost from '../../../components/Cost.astro';
+
+:::caution[Towers don't hold Tablets any more]
+Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Towers only reveal the Atlas, drop Tablets and give Atlas points. Guides that say "socket Tablets in towers" are out of date.
+:::
+
+## How Tablets work (0.5)
+
+- **Up to 3 Tablet slots per map.** You get more slots the more mods the Waystone has: **6 mods opens all 3**. City maps can get a 4th slot from the *Industrial Improvements* Atlas passive (developer interviews suggest this City bonus is gone in 1.0: see [1.0 changes](../../tools/reforging/)).
+- **10 uses each.** Every map run with the Tablet uses one. The *Curiously Durable Stone* passive gives a chance not to use one.
+- **Stacking (new in 0.5):** several Tablets of the **same type** give more of that mechanic. Empty slots add random league content instead. Fill every slot and you get **only** what your Tablets add.
+- Not usable on Unique Maps.
+
+## Tablet types
+
+| Type | Adds |
+| --- | --- |
+| **Breach** | Breaches |
+| **Delirium** | A Mirror of Delirium |
+| **Ritual** | Ritual Altars (more than one Ritual Tablet adds an extra Altar if possible) |
+| **Abyss** | Abysses |
+| **Expedition** | An Expedition (*not obtainable in Runes of Aldur since 0.5.5*) |
+| **Temple** | Vaal Beacons |
+| **Irradiated** | +1 Monster Level. Needs the *Eons of Contamination* Atlas passive to drop |
+| **Overseer** | Empowers the map boss. Needs *Eons of Domination* |
+
+**Unique Tablets** worth knowing: <Unique name="Unforeseen Consequences" />, <Unique name="Freedom of Faith" />, <Unique name="Wraeclast Besieged" />, <Unique name="Clear Skies" />, <Unique name="The Grand Project" />, <Unique name="Visions of Paradise" />, <Unique name="Mastered Domain" />, <Unique name="Season of the Hunt" />, <Unique name="Cruel Hegemony" />.
+
+## Which mods matter
+
+**Prefixes** (any Tablet type) boost the map in general:
+
+- **Monster Effectiveness** (10–15%), **Monster Rarity** (15–20%), **more Rare Monsters** (25–35%): the core juice.
+- **Item Rarity** (8–12%), **Pack Size** (5–7%).
+- Nice extras: Experience, Gold, +1 Essence / Rogue Exile / Azmeri Spirit, extra Rare Chests.
+
+**Suffixes** are where each type gets specific. The best one for each farm is in [Juice by farm strategy](../strategies/). Generic good suffixes:
+- **30–40% increased Waystones found**, to keep your maps sustained
+- **1–2 additional random map modifiers**
+- Rare monsters have a chance for an extra modifier
+
+## Crafting Tablets
+
+Tablets are **magic** (1 prefix + 1 suffix) unless you've taken the Atlas notables **Reverse Transcription** and **Partial Translation**. Each says "Your Tablets may be upgraded to Rare and have +1 Maximum Modifier". With both, rare Tablets go up to **4 mods**.
+
+<Step n={1} title="Identify and sort">
+	<Item id="wisdom" /> to identify. Keep the Tablets of the type you farm.
+</Step>
+<Step n={2} title="Transmute + Augment for 2 good mods">
+	<Item id="transmute" /> → <Item id="aug" />. You want the key suffix for your farm, plus a juice prefix.
+	<Branch if="you hit both" kind="hit">keep it. With the Rare notables, <Item id="regal" />, then <Item id="exalted" /> up to 4 mods.</Branch>
+	<Branch if="it's bad" kind="miss"><Item id="alch" /> it into a rare with fresh mods (needs the Rare notables), or set it aside to recycle.</Branch>
+</Step>
+<Step n={3} title="Recycle the leftovers">
+	Put **3 bad Tablets** into the **Reforging Bench** for a new rare Tablet. Reportedly their remaining uses add together (up to the maximum).
+	<Branch if="you're buying Tablets" kind="stop">never buy Tablets with fewer than 10 uses unless they're priced for it.</Branch>
+</Step>
+
+**Don't use** Greater or Perfect orbs on Tablets. Their mods are level 1, so you'd pay extra for nothing.
+
+**Ancient Infuser** is the Tablet "Vaal Orb": it can add a mod, add up to 10 uses, re-roll the type and mods, or **destroy** the Tablet. It always corrupts. Use it only on Tablets you can afford to lose.
+
+<Cost items={{ wisdom: 1, transmute: 1, aug: 1, regal: 1, exalted: 2 }} note="Per kept Tablet, with the Rare notables." />
+
+## Boost Tablet effects
+
+| Source | Bonus |
+| --- | --- |
+| Tablet Effect notable | +5% |
+| Controlled Climates | +5% per Tablet in the map |
+| City biome Tablet Effect nodes | 8% per node (about 24% total) |
+| Hilda's Ancient Inscriptions | +8% per **different** Tablet type |

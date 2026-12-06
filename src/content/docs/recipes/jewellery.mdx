@@ -1,0 +1,96 @@
+---
+title: Rings, amulets and belts
+description: Resistances, life, attributes and +skill levels, with the Catalyst trick for rings and amulets.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import Term from '../../../components/Term.astro';
+import Step from '../../../components/Step.astro';
+import Branch from '../../../components/Branch.astro';
+import Cost from '../../../components/Cost.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Jewellery is where most of your **resistances** and **attributes** come from. Use **ilvl 82** bases if you want top-tier resistances.
+
+<Tabs>
+<TabItem label="Rings">
+
+**Target:** a good prefix (life, mana or flat damage) + 2–3 resistances.
+
+<Step n={1} title="Magic ring: a good prefix + a resistance">
+	<Item id="transmute" /> + <Item id="aug" /> (Greater versions are worth it on jewellery), or buy. A magic ring can only hold **one** resistance, because resistances are suffixes.
+</Step>
+
+<Step n={2} title="Second resistance from an Essence">
+	<Item id="greater-essence-of-insulation" /> (fire), <Item id="greater-essence-of-thawing" /> (cold), <Item id="greater-essence-of-grounding" /> (lightning) or <Item id="greater-essence-of-ruin" /> (chaos). That's +31–35% for the elemental ones.
+</Step>
+
+<Step n={3} title="Aim the next Exalt with a Catalyst">
+	Apply Catalysts that match the mod you want next: <Item id="flesh-catalyst" /> for life, <Item id="adaptive-catalyst" /> for attributes, <Item id="xophs-catalyst" />, <Item id="tuls-catalyst" /> or <Item id="eshs-catalyst" /> for fire, cold or lightning.
+	Then activate <Item id="omen-of-catalysing-exaltation" /> plus a side Omen (<Item id="omen-of-dextral-exaltation" /> for suffixes), and use <Item id="exalted" />. The quality is used up.
+	<Branch if="you hit the mod" kind="hit">continue.</Branch>
+	<Branch if="you missed" kind="miss">the slot is filled with something else. Decide whether to keep going or stop.</Branch>
+</Step>
+
+<Step n={4} title="Fill the rest">
+	Regular Exalts, or <Item id="preserved-collarbone" /> + a side Necromancy Omen to choose. For a Lich mod, add <Item id="omen-of-the-blackblooded" />, <Item id="omen-of-the-liege" /> or <Item id="omen-of-the-sovereign" />.
+</Step>
+
+<Step n={5} title="Re-apply quality">
+	Catalyst back up to 20% quality, matching your best mods, for a free value boost.
+</Step>
+
+:::caution[Life on rings]
+The **Greater** Essence of the Body doesn't list rings (the normal one does, at +70–84). For life on rings, either have it on the magic base or use a normal <Item id="essence-of-the-body" />.
+:::
+
+<Cost items={{ 'greater-essence-of-insulation': 1, 'flesh-catalyst': '5-10', 'omen-of-catalysing-exaltation': 1, 'omen-of-dextral-exaltation': 1, exalted: '3-5', 'preserved-collarbone': 1 }} />
+
+</TabItem>
+<TabItem label="Amulets">
+
+**Target:** +skill levels (if your build uses them) or life, plus resistances and attributes.
+
+<Step n={1} title="Magic amulet with the hard mod">
+	**Buy** (or roll) a magic amulet with the mod that's hardest to hit for your build, usually **+# to Level of all … Skills**. +3 levels reportedly needs ilvl 75.
+</Step>
+
+<Step n={2} title="Essence">
+	<Item id="greater-essence-of-the-body" /> (+85–99 life on amulets), or a resistance Essence if you need resistances more.
+</Step>
+
+<Step n={3} title="Exalt with side Omens, then desecrate the last slot">
+	Same as rings, steps 3–5.
+</Step>
+
+**High-end alternative:** keep the crafted slot free, then finish with <Item id="omen-of-sinistral-crystallisation" /> or <Item id="omen-of-dextral-crystallisation" /> + <Item id="perfect-essence-of-the-infinite" /> (7–10% increased attribute) or <Item id="perfect-essence-of-enhancement" /> (20–30% global defences).
+
+<Cost items={{ 'greater-essence-of-the-body': 1, 'omen-of-dextral-exaltation': '1-2', exalted: '3-5', 'preserved-collarbone': 1 }} note="Plus the magic amulet with your key mod (the expensive part)." />
+
+</TabItem>
+<TabItem label="Belts">
+
+**Target:** life + 2–3 resistances. Belts **can't** take Catalysts.
+
+<Step n={1} title="Magic belt">
+	<Item id="transmute" /> + <Item id="aug" /> until you get a resistance, or a useful prefix such as flat armour.
+</Step>
+<Step n={2} title="Life Essence">
+	<Item id="greater-essence-of-the-body" /> (+100–119 life on belts).
+</Step>
+<Step n={3} title="Resistances">
+	<Item id="omen-of-dextral-exaltation" /> + <Item id="exalted" /> per open suffix.
+	<Branch if="no resistance after two suffix Exalts" kind="stop">stop and buy one. Belts with life + 2 resistances are cheap.</Branch>
+</Step>
+
+<Cost items={{ transmute: '3-6', aug: '3-6', 'greater-essence-of-the-body': 1, 'omen-of-dextral-exaltation': 2, exalted: 2 }} />
+
+</TabItem>
+</Tabs>
+
+## Craft or buy?
+
+- **Buy:** rings and belts with life + 2 resistances are cheap on trade.
+- **Craft:** an exact resistance/attribute spread your build needs, or amulets with +levels plus several good mods.
+- Only spend **Perfect Exalts** on ilvl 82 jewellery that already has tier 1 mods.
