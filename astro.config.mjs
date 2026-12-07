@@ -70,6 +70,13 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'Loot & profit',
+					items: [
+						{ label: 'Sell, flip or salvage', slug: 'loot/sell-flip-salvage', badge: { text: 'cheat sheet', variant: 'tip' } },
+						{ label: 'Selling fast', slug: 'loot/selling-fast' },
+					],
+				},
+				{
 					label: 'Endgame juicing',
 					items: [
 						{ label: 'Waystones', slug: 'endgame/waystones' },

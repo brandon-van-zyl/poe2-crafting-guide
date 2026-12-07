@@ -94,6 +94,63 @@ async function fetchRepoeDescriptions() {
 	return out;
 }
 
+// Item classes that get a card on the "Sell, flip or salvage" page (RePoE item_class names).
+const CARD_CLASSES = [
+	'Boots', 'Gloves', 'Helmet', 'Body Armour', 'Shield', 'Buckler', 'Focus', 'Quiver', 'Belt', 'Ring', 'Amulet',
+	'Crossbow', 'Bow', 'Spear', 'Warstaff', 'One Hand Mace', 'Two Hand Mace', 'Talisman', 'Wand', 'Staff', 'Sceptre', 'Jewel',
+];
+
+/**
+ * Per item class: the highest-level bases (what "top base" means this patch), plus a base-name -> class map
+ * so each card can borrow an icon from a unique of that class. From the RePoE game-data export.
+ */
+async function fetchRepoeClasses() {
+	const res = await fetch('https://repoe-fork.github.io/poe2/base_items.min.json', {
+		headers: UA,
+		signal: AbortSignal.timeout(60_000),
+	});
+	if (!res.ok) throw new Error(`RePoE ${res.status}`);
+	const all = Object.values(await res.json());
+	const top = {};
+	const baseClass = {};
+	for (const cls of CARD_CLASSES) {
+		const bases = all.filter(
+			(b) =>
+				b.item_class === cls &&
+				b.release_state === 'released' &&
+				b.name &&
+				typeof b.drop_level === 'number' &&
+				!/^Rune(mastered|forged) /.test(b.name),
+		);
+		for (const b of bases) baseClass[b.name] = cls;
+		// "Top" = within 2 levels of the highest base, highest first (armour has one per defence type at the top).
+		const best = Math.max(...bases.map((b) => b.drop_level));
+		const seen = new Set();
+		top[cls] = bases
+			.filter((b) => b.drop_level >= best - 2)
+			.sort((a, b) => b.drop_level - a.drop_level)
+			.filter((b) => !seen.has(b.name) && seen.add(b.name))
+			.slice(0, 6)
+			.map((b) => ({ name: b.name, level: b.drop_level }));
+	}
+	if (Object.keys(baseClass).length < 100) throw new Error('RePoE returned too few bases');
+	return { top, baseClass };
+}
+
+/** Writes src/data/bases.json: per card class, the top bases and an icon (priciest unique of that class). */
+async function writeBases(classes) {
+	if (!classes?.top) return;
+	const uniquesPath = new URL('uniques.json', OUT_DIR);
+	const uniques = existsSync(uniquesPath) ? JSON.parse(await readFile(uniquesPath, 'utf8')) : [];
+	const out = {};
+	for (const cls of CARD_CLASSES) {
+		const icon = uniques.filter((u) => classes.baseClass[u.base] === cls && u.icon).sort((a, b) => (b.price ?? 0) - (a.price ?? 0))[0]?.icon;
+		out[cls] = { top: classes.top[cls] ?? [], icon: icon ?? null };
+	}
+	await writeFile(new URL('bases.json', OUT_DIR), JSON.stringify(out, null, '\t') + '\n');
+	console.log(`[fetch-data] wrote top bases for ${Object.keys(out).length} item classes`);
+}
+
 /** Essence name -> every effect line, from poe2db's Essence page (current values per slot). */
 async function fetchPoe2dbEssences() {
 	const res = await fetch('https://poe2db.tw/us/Essence', {
@@ -213,6 +270,12 @@ async function main() {
 		await writeUniques(league.Value);
 	} catch (err) {
 		console.warn(`[fetch-data] uniques skipped, keeping old file: ${err.message}`);
+	}
+
+	try {
+		await writeBases(await cached('repoe-classes', 20, fetchRepoeClasses, gameVersion));
+	} catch (err) {
+		console.warn(`[fetch-data] bases skipped, keeping old file: ${err.message}`);
 	}
 }
 

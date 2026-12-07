@@ -1,0 +1,429 @@
+---
+// The "Sell, flip or salvage" cheat sheet: league-phase switch, pinned 30-second rules, a dense grid of
+// per-slot cards (content in src/data/loot.ts) and a live uniques card with a cut-off slider.
+import RichText from './RichText.astro';
+import { cards, quickRules } from '../data/loot';
+import bases from '../data/bases.json';
+import uniques from '../data/uniques.json';
+import { formatEx, prices } from '../lib/data';
+
+type Phase = 'both' | 'start' | 'later';
+const split = (s: string): [Phase, string] =>
+	s.startsWith('S| ') ? ['start', s.slice(3)] : s.startsWith('L| ') ? ['later', s.slice(3)] : ['both', s];
+
+const baseInfo = bases as Record<string, { top: { name: string; level: number }[]; icon: string | null }>;
+const div = prices.divineInExalted ?? 0;
+
+// Cut-off steps as a share of one Divine Orb, so they scale with the economy. Default 5%.
+const CUTS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1];
+const DEFAULT_CUT = 2;
+const rows = (uniques as Array<{ name: string; base: string; icon: string; price: number | null }>)
+	.filter((u) => typeof u.price === 'number')
+	.sort((a, b) => (b.price ?? 0) - (a.price ?? 0));
+---
+
+<div class="loot not-content" data-phase="start" data-div={div} data-cuts={JSON.stringify(CUTS)} data-default-cut={DEFAULT_CUT}>
+	<div class="bar">
+		<div class="phase" role="group" aria-label="League phase">
+			<button type="button" data-set="start" aria-pressed="true">League start</button>
+			<button type="button" data-set="later" aria-pressed="false">Later in league</button>
+		</div>
+		<p class="legend">
+			<span class="k check">Price-check if</span>
+			<span class="k flip">1-orb flip</span>
+			<span class="k salvage">Salvage / vendor</span>
+			<span class="hint">T1 = best tier for that item type. Hold <kbd>Alt</kbd> in game to see tiers.</span>
+		</p>
+	</div>
+
+	<ol class="rules">
+		{
+			quickRules.map((r) => {
+				const [ph, t] = split(r.text);
+				return (
+					<li class:list={['rule', r.kind]} data-ph={ph}>
+						<b class="label">{r.label}</b>
+						<span>
+							<RichText text={t} />
+						</span>
+					</li>
+				);
+			})
+		}
+	</ol>
+
+	<div class="grid">
+		{
+			cards.map((c) => {
+				const info = baseInfo[c.cls];
+				return (
+					<section class="card">
+						<header>
+							{info?.icon && <img src={info.icon} alt="" loading="lazy" referrerpolicy="no-referrer" />}
+							<strong>{c.name}</strong>
+						</header>
+						{c.topBases && info?.top.length ? (
+							<p class="bases" title={`Top bases this patch: ${info.top.map((b) => `${b.name} (${b.level})`).join(', ')}`}>
+								<span>Top bases:</span> {info.top.slice(0, 2).map((b) => b.name).join(', ')}
+								{info.top.length > 2 && <span class="more">+{info.top.length - 2}</span>}
+							</p>
+						) : null}
+						{c.bases && (
+							<p class="bases">
+								<RichText text={c.bases} />
+							</p>
+						)}
+						{(['check', 'flip', 'salvage'] as const).map((kind) => (
+							<ul class={kind}>
+								{c[kind].map((line) => {
+									const [ph, t] = split(line);
+									return (
+										<li data-ph={ph}>
+											<RichText text={t} />
+										</li>
+									);
+								})}
+							</ul>
+						))}
+					</section>
+				);
+			})
+		}
+
+		<section class="card uniques">
+			<header>
+				<strong>Uniques</strong>
+				<span class="count" aria-live="polite"></span>
+			</header>
+			<label class="cut">
+				<span>Worth listing from <b class="cut-value"></b></span>
+				<input type="range" min="0" max={CUTS.length - 1} step="1" value={DEFAULT_CUT} aria-label="Unique price cut-off" />
+			</label>
+			<input type="search" class="find" placeholder="Find a unique…" aria-label="Find a unique" />
+			<ol class="ulist">
+				{
+					rows.map((u) => (
+						<li data-price={u.price} data-search={`${u.name} ${u.base}`.toLowerCase()}>
+							<img src={u.icon} alt="" loading="lazy" referrerpolicy="no-referrer" />
+							<span class="uname">{u.name}</span>
+							<span class="uprice">{formatEx(u.price ?? 0)}</span>
+						</li>
+					))
+				}
+			</ol>
+			<p class="foot">Below the cut-off: salvage it, or vendor it. Prices: {prices.league}, from poe2scout.</p>
+		</section>
+	</div>
+</div>
+
+<script>
+	const PHASE_KEY = 'poe2guide.lootPhase';
+	const CUT_KEY = 'poe2guide.uniqueCut';
+
+	for (const root of document.querySelectorAll<HTMLElement>('.loot')) {
+		// League phase switch (manual, remembered).
+		const buttons = [...root.querySelectorAll<HTMLButtonElement>('.phase button')];
+		const setPhase = (p: string) => {
+			root.dataset.phase = p;
+			for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.set === p));
+			try {
+				localStorage.setItem(PHASE_KEY, p);
+			} catch {}
+		};
+		let saved: string | null = null;
+		try {
+			saved = localStorage.getItem(PHASE_KEY);
+		} catch {}
+		setPhase(saved === 'later' ? 'later' : 'start');
+		for (const b of buttons) b.addEventListener('click', () => setPhase(b.dataset.set!));
+
+		// Uniques cut-off slider + search.
+		const div = Number(root.dataset.div) || 0;
+		const cuts: number[] = JSON.parse(root.dataset.cuts!);
+		const slider = root.querySelector<HTMLInputElement>('.cut input')!;
+		const find = root.querySelector<HTMLInputElement>('.find')!;
+		const label = root.querySelector<HTMLElement>('.cut-value')!;
+		const count = root.querySelector<HTMLElement>('.uniques .count')!;
+		const items = [...root.querySelectorAll<HTMLLIElement>('.ulist li')];
+		const fmt = (ex: number) => (div && ex >= div * 0.8 ? `${+(ex / div).toFixed(1)} div` : `${Math.round(ex)} ex`);
+		try {
+			const s = localStorage.getItem(CUT_KEY);
+			if (s !== null && cuts[Number(s)] !== undefined) slider.value = s;
+		} catch {}
+		const update = () => {
+			const share = cuts[Number(slider.value)];
+			const min = share * div;
+			const q = find.value.trim().toLowerCase();
+			label.textContent = `${fmt(min)} (${Math.round(share * 100)}% of a Divine)`;
+			let n = 0;
+			for (const li of items) {
+				const show = Number(li.dataset.price) >= min && (!q || li.dataset.search!.includes(q));
+				li.hidden = !show;
+				if (show) n++;
+			}
+			count.textContent = `${n} worth listing`;
+			try {
+				localStorage.setItem(CUT_KEY, slider.value);
+			} catch {}
+		};
+		slider.addEventListener('input', update);
+		find.addEventListener('input', update);
+		update();
+	}
+</script>
+
+<style>
+	/* Use the full width of the screen on this page: it's a reference sheet, not an article. */
+	:global(:root:has(.loot)) {
+		--sl-content-width: 125rem;
+	}
+	.loot {
+		--check: var(--sl-color-green);
+		--flip: var(--sl-color-accent-high);
+		--salvage: var(--sl-color-gray-3);
+		font-size: 0.76rem;
+		line-height: 1.3;
+	}
+	.loot :global(.poe-item) {
+		vertical-align: -0.25em;
+	}
+	.loot :global(.poe-item img) {
+		width: 1.35em;
+		height: 1.35em;
+	}
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		margin-bottom: 0.5rem;
+	}
+	.phase {
+		display: inline-flex;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 999px;
+		overflow: hidden;
+	}
+	.phase button {
+		padding: 0.25rem 0.8rem;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-gray-2);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.phase button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+	}
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.75rem;
+		margin: 0;
+		color: var(--sl-color-gray-3);
+	}
+	.k::before {
+		content: '';
+		display: inline-block;
+		width: 0.6em;
+		height: 0.6em;
+		margin-right: 0.3em;
+		border-radius: 2px;
+	}
+	.k.check::before {
+		background: var(--check);
+	}
+	.k.flip::before {
+		background: var(--flip);
+	}
+	.k.salvage::before {
+		background: var(--salvage);
+	}
+
+	/* Phase filtering */
+	.loot[data-phase='start'] [data-ph='later'],
+	.loot[data-phase='later'] [data-ph='start'] {
+		display: none;
+	}
+	[data-ph='start']::before {
+		content: 'week 1 · ';
+		color: var(--sl-color-orange);
+		font-weight: 600;
+	}
+	.rule[data-ph='start']::before {
+		content: none;
+	}
+
+	.rules {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 0.3rem;
+		margin: 0 0 0.6rem;
+		padding: 0;
+		list-style: none;
+	}
+	.rule {
+		display: flex;
+		gap: 0.5rem;
+		padding: 0.25rem 0.5rem;
+		border-left: 3px solid var(--salvage);
+		border-radius: 0.3rem;
+		background: var(--sl-color-gray-6);
+	}
+	.rule.check {
+		border-color: var(--check);
+	}
+	.rule.flip {
+		border-color: var(--flip);
+	}
+	.rule.id {
+		border-color: var(--sl-color-blue);
+	}
+	.rule .label {
+		flex: none;
+		width: 6.5em;
+		color: var(--sl-color-white);
+	}
+
+	.grid {
+		columns: 14rem;
+		column-gap: 0.4rem;
+	}
+	.card {
+		display: inline-block;
+		width: 100%;
+		break-inside: avoid;
+		margin: 0 0 0.4rem;
+		padding: 0.3rem 0.5rem 0.35rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.4rem;
+		background: var(--sl-color-black);
+	}
+	.card header {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-bottom: 0.2rem;
+	}
+	.card header img {
+		width: 1.6rem;
+		height: 1.6rem;
+		object-fit: contain;
+	}
+	.card header strong {
+		font-size: 0.95rem;
+		color: var(--sl-color-white);
+	}
+	.bases {
+		margin: 0 0 0.15rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--sl-color-gray-3);
+		font-size: 0.72rem;
+	}
+	.bases span {
+		color: var(--sl-color-gray-2);
+	}
+	.bases .more {
+		margin-left: 0.25em;
+		color: var(--sl-color-gray-3);
+	}
+	.bases:has(a, b) {
+		white-space: normal;
+	}
+	.card ul {
+		margin: 0.15rem 0 0;
+		padding: 0 0 0 0.6rem;
+		list-style: none;
+		border-left: 3px solid var(--salvage);
+	}
+	.card ul.check {
+		border-color: var(--check);
+	}
+	.card ul.flip {
+		border-color: var(--flip);
+	}
+	.card ul.salvage {
+		color: var(--sl-color-gray-3);
+	}
+	.card li + li {
+		margin-top: 0.1rem;
+	}
+	.card :global(b) {
+		color: var(--sl-color-white);
+	}
+
+	/* Uniques card */
+	.uniques {
+		display: inline-flex;
+		flex-direction: column;
+	}
+	.uniques .count {
+		margin-left: auto;
+		color: var(--sl-color-gray-3);
+	}
+	.cut {
+		display: grid;
+		gap: 0.15rem;
+	}
+	.cut input {
+		width: 100%;
+		accent-color: var(--sl-color-accent);
+	}
+	.find {
+		margin: 0.3rem 0;
+		padding: 0.2rem 0.5rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.3rem;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+		font: inherit;
+	}
+	.ulist {
+		flex: 1;
+		min-height: 8rem;
+		max-height: 17rem;
+		overflow: auto;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.ulist li {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.1rem 0;
+		border-bottom: 1px solid var(--sl-color-gray-6);
+	}
+	.ulist img {
+		width: 1.4rem;
+		height: 1.4rem;
+		object-fit: contain;
+	}
+	.uname {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.uprice {
+		font-weight: 600;
+		color: var(--sl-color-accent-high);
+		white-space: nowrap;
+	}
+	.foot {
+		margin: 0.25rem 0 0;
+		font-size: 0.7rem;
+		color: var(--sl-color-gray-3);
+	}
+	kbd {
+		padding: 0 0.3em;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.2em;
+		font-size: 0.9em;
+	}
+</style>

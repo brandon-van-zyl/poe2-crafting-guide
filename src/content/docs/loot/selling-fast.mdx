@@ -1,0 +1,57 @@
+---
+title: Selling fast
+description: Price an item in seconds, list it for instant buyout, set up your loot filter, and know what salvaging or vendoring gives you.
+checked: '0.5'
+---
+
+import Item from '../../../components/Item.astro';
+import ItemList from '../../../components/ItemList.astro';
+
+The [cheat sheet](../sell-flip-salvage/) tells you **which** items to bother with. This page is about turning them into currency with as little time as possible.
+
+## 1. Price it in seconds
+
+- **Your overlay:** with Exiled Exchange 2, hover the item and press <kbd>Ctrl</kbd>+<kbd>D</kbd>. Only download it from its [GitHub releases](https://github.com/Kvan7/Exiled-Exchange-2/releases).
+- **In game (since 0.5):** <kbd>Shift</kbd>+<kbd>Alt</kbd>+click an item to open the **Market** search already filled in for it. Untick the mods that don't matter (attributes, light radius) to see what the **good** mods sell for.
+- **Compare only instant-buyout listings.** "Price with note" listings can be stale or never answered.
+
+:::tip[Lots of listings = price low]
+If there are hundreds of similar items for sale, the cheapest instant-buyout price **is** the price. Undercut it slightly and move on. Holding out for more costs you more time than it earns.
+:::
+
+## 2. List it so it sells while you play
+
+- **Merchant's Tab** = instant buyout. Buyers take the item while you're offline. They pay a small gold fee; you pay nothing. Sales land in **Ange's Earnings tab**.
+- Changing a price has a **cooldown**, so price it right the first time.
+- Items that trade on the **Currency Exchange** (currency, essences, omens…) can't go in a Merchant's Tab. Sell those on the Exchange.
+- **Dump tab:** one tab where everything gets the same low fixed price. Throw in whatever passed a green rule but priced low, and let it clear itself.
+
+## 3. Loot filter: let it do the first pass
+
+Use **NeverSink's filter** via [FilterBlade](https://www.filterblade.xyz/) (pick Path of Exile 2). Use a middle strictness in the campaign and early maps, then go stricter once you farm high-tier maps, so only the loud drops are left.
+
+What its highlights mean in cheat-sheet terms:
+
+| NeverSink highlights | What you do |
+| --- | --- |
+| Rare at **item level 82+**, or a top base at ilvl 79–82 | ID it with a <Item id="wisdom" />, then check the [cheat sheet](../sell-flip-salvage/) |
+| Identified item with a known **chase affix** (e.g. *Hellion's* 35% move speed) | Price-check it |
+| **Rare jewels**, Time-Lost and Diamond jewels | Check the Jewel card |
+| **Exceptional** items (quality above 20%, extra sockets) or **twice-corrupted** rares | Price-check |
+
+## 4. Salvage or vendor? (live values)
+
+At the **Salvage Bench**:
+- **Quality** turns into the matching quality currency: armour gives Armourer's Scrap, martial weapons a Blacksmith's Whetstone, wands, staves and sceptres an Arcanist's Etcher, and flasks a Glassblower's Bauble.
+- **Sockets** give Artificer's Shards. Ten shards make an Artificer's Orb.
+- Since 0.5, jewellery with **Catalyst quality** gives back part of the Catalysts.
+
+At a **vendor**, rares give gold plus Regal Shards, and magic items give Transmutation Shards.
+
+<ItemList ids={['scrap', 'whetstone', 'etcher', 'bauble', 'artificers-shard', 'regal-shard', 'transmutation-shard']} />
+
+**Rule of thumb:** if an item would sell for less than what salvaging it gives, salvage it. Vendor the rest. Also keep **white Heavy Belts** (the Headhunter base) for [chancing](../../uniques/chancing/).
+
+### Recycle instead
+
+The **Reforging Bench** turns **3 items of the same base and rarity** into 1 new unidentified item (at the lowest item level of the three). Good for waystones and jewels; rarely worth it for random gear.

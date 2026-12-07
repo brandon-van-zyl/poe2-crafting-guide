@@ -1,0 +1,29 @@
+---
+// Renders one line of the mini-syntax used in src/data/loot.ts:
+//   [[id]] currency chip (icon only) · {{id}} live price · **bold** · [text](relative-url)
+import Item from './Item.astro';
+import { formatEx, priceEx } from '../lib/data';
+
+interface Props {
+	text: string;
+}
+const { text } = Astro.props;
+
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (s: string) =>
+	escape(s)
+		.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+		.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+
+const parts = text.split(/(\[\[[a-z0-9-]+\]\]|\{\{[a-z0-9-]+\}\})/).filter(Boolean);
+---
+
+{
+	parts.map((p) => {
+		const chip = p.match(/^\[\[([a-z0-9-]+)\]\]$/);
+		if (chip) return <Item id={chip[1]} iconOnly />;
+		const price = p.match(/^\{\{([a-z0-9-]+)\}\}$/);
+		if (price) return <span class="live-price">{formatEx(priceEx(price[1]))}</span>;
+		return <Fragment set:html={inline(p)} />;
+	})
+}
