@@ -14,8 +14,8 @@ Every crafting decision comes back to four things: **rarity**, **prefix vs suffi
 ## 1. Rarity sets how many mods fit
 
 <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-start">
-<ItemCard base="Evasion Boots" rarity="normal" ilvl={82} caption="Normal (white): no mods" />
-<ItemCard name="Evasion Boots of the Ox" base="Evasion Boots" rarity="magic" ilvl={82} suffixes={['+21 to Strength']} caption="Magic (blue): 1 prefix + 1 suffix" />
+<ItemCard base="Drakeskin Boots" rarity="normal" ilvl={82} caption="Normal (white): no mods" />
+<ItemCard name="Drakeskin Boots of the Panther" base="Drakeskin Boots" rarity="magic" ilvl={82} suffixes={['+21 to Dexterity']} caption="Magic (blue): 1 prefix + 1 suffix" />
 </div>
 
 A **rare** (yellow) holds up to **3 prefixes + 3 suffixes**. The open slots are where your currency goes. More on <Term t="rarity">rarity</Term>.
@@ -24,7 +24,7 @@ A **rare** (yellow) holds up to **3 prefixes + 3 suffixes**. The open slots are 
 
 <ItemCard
 	name="Gale Stride"
-	base="Evasion Boots"
+	base="Drakeskin Boots"
 	ilvl={82}
 	prefixes={['+80 to maximum Life', '30% increased Movement Speed']}
 	suffixes={['+38% to Fire Resistance', '+35% to Cold Resistance']}
@@ -43,7 +43,7 @@ This matters because currency can be pointed at one side:
 
 ## 3. Tiers: same mod, different strength
 
-"+# to maximum Life" isn't one mod, it's a ladder of **tiers**. T1 is the highest roll range, and the lower tiers give smaller numbers. Lower tiers are far more common, which is why most crafts land on mid-tier mods.
+"+# to maximum Life" isn't one mod, it's a ladder of **tiers**. T1 is the highest roll range, and the lower tiers give smaller numbers. Top tiers need a higher item level, and community estimates (GGG doesn't publish weights) put them at much lower odds, which is why most crafts land on mid-tier mods.
 
 - Look up any mod's tiers on [poe2db](https://poe2db.tw/us/Modifiers): pick the item class and you'll see every mod, its tiers and its level.
 - <Item id="greater-exalted-orb" /> and <Item id="perfect-exalted-orb" /> (and the Greater/Perfect versions of other orbs) **remove low tiers** from the pool. Better odds of a good tier, at a higher price.

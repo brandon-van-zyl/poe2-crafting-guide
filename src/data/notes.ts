@@ -60,7 +60,7 @@ export const notes: Record<string, ItemNote> = {
 		use: 'Adds a socket (weapons/armour) for a Rune, Soul Core or Idol.',
 	},
 	alch: {
-		use: 'Normal/magic straight to a 4-mod rare. Fast way to make a throwaway rare, e.g. a Waystone or Tablet.',
+		use: 'Normal/magic straight to a 4-mod rare. Fast way to make a throwaway rare, e.g. a Waystone (or a Tablet, once you have the Atlas notables that allow rare Tablets).',
 		avoid: 'Not for targeted crafting: you get 4 random mods.',
 	},
 	chance: {
@@ -90,11 +90,11 @@ export const notes: Record<string, ItemNote> = {
 	'ancient-collarbone': { use: 'Desecrates a rare ring, amulet or belt with a mod of at least modifier level 40.' },
 	'preserved-cranium': { use: 'Desecrates a rare jewel. Expensive: high-end jewels only.' },
 	'omen-of-light': { use: 'Next Annul removes only the Desecrated mod. Lets you retry a desecration that rolled badly.' },
-	'omen-of-sinistral-crystallisation': { use: 'Next Perfect Essence removes a PREFIX only before adding its guaranteed mod.' },
-	'omen-of-dextral-crystallisation': { use: 'Next Perfect Essence removes a SUFFIX only before adding its guaranteed mod.' },
+	'omen-of-sinistral-crystallisation': { use: 'Next Perfect or Corrupted Essence removes a PREFIX only before adding its guaranteed mod.' },
+	'omen-of-dextral-crystallisation': { use: 'Next Perfect or Corrupted Essence removes a SUFFIX only before adding its guaranteed mod.' },
 	'omen-of-sinistral-necromancy': { use: 'Next desecration adds a PREFIX only.' },
 	'omen-of-dextral-necromancy': { use: 'Next desecration adds a SUFFIX only.' },
-	'omen-of-abyssal-echoes': { use: 'Reroll the 3 desecration choices once when revealing. Cheap insurance on an expensive item.' },
+	'omen-of-abyssal-echoes': { use: 'Reroll the desecration choices once when revealing. Cheap insurance on an expensive item.' },
 	'omen-of-the-blackblooded': { use: 'Weapon/jewellery desecration guarantees a Kurgal mod.' },
 	'omen-of-the-liege': { use: 'Weapon/jewellery desecration guarantees an Amanamu mod.' },
 	'omen-of-the-sovereign': { use: 'Weapon/jewellery desecration guarantees an Ulaman mod.' },
@@ -105,21 +105,21 @@ export const notes: Record<string, ItemNote> = {
 		use: 'Lottery: replaces ALL mods with up to 6 unrevealed desecrated mods and corrupts the item.',
 		avoid: 'Never on an item you like. Only for cheap bases you are happy to gamble.',
 	},
-	// Liquid Emotions: poe2scout still shows the old amulet text; 0.5 jewel effects from poe2db.
+	// Liquid Emotions: poe2scout only shows the amulet text; the 0.5 jewel effects come from poe2db. Both uses still exist.
 	'liquid-envy': {
-		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: (4–6)% of Skill Mana Costs Converted to Life Costs · Sapphire: (5–15)% increased Spell Damage · Emerald: (3–5)% increased Cooldown Recovery Rate'],
+		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: (4–6)% of Skill Mana Costs Converted to Life Costs · Sapphire: (5–15)% increased Spell Damage · Emerald: (3–5)% increased Cooldown Recovery Rate', 'Also instils a Notable on an amulet at The Withered Willow'],
 		use: 'Jewel fix-up: swaps a random mod for its guaranteed mod (uses the jewel\'s one crafted slot).',
 	},
 	'liquid-paranoia': {
-		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: (5–15)% increased Attack Damage · Sapphire: (2–4)% increased Cast Speed · Emerald: (2–4)% increased Attack Speed'],
+		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: (5–15)% increased Attack Damage · Sapphire: (2–4)% increased Cast Speed · Emerald: (2–4)% increased Attack Speed', 'Also instils a Notable on an amulet at The Withered Willow'],
 		use: 'Jewel fix-up: guaranteed attack damage / cast speed / attack speed depending on jewel type.',
 	},
 	'diluted-liquid-ire': {
-		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: (10–20)% increased Armour · Sapphire: (10–20)% increased maximum Energy Shield · Emerald: (10–20)% increased Evasion Rating'],
+		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: (10–20)% increased Armour · Sapphire: (10–20)% increased maximum Energy Shield · Emerald: (10–20)% increased Evasion Rating', 'Also instils a Notable on an amulet at The Withered Willow'],
 		use: 'Jewel fix-up: guaranteed % defence prefix.',
 	},
 	'concentrated-liquid-isolation': {
-		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: +1% to Maximum Fire Resistance · Sapphire: +1% to Maximum Cold Resistance · Emerald: +1% to Maximum Lightning Resistance · Diamond: +1% to Maximum Chaos Resistance'],
+		effect: ['Removes a random modifier and augments a Rare Basic Jewel with a new guaranteed Crafted modifier', 'Ruby: +1% to Maximum Fire Resistance · Sapphire: +1% to Maximum Cold Resistance · Emerald: +1% to Maximum Lightning Resistance · Diamond: +1% to Maximum Chaos Resistance', 'Also instils a Notable on an amulet at The Withered Willow'],
 		use: 'High-impact: +1% maximum resistance on a jewel.',
 	},
 	'omen-of-chance': { use: 'Your next Orb of Chance cannot destroy the base. A miss leaves you a normal item to try again.' },

@@ -13,10 +13,10 @@ import TriesCalc from '../../../components/TriesCalc.astro';
 
 When an orb adds a random mod, the game draws from every mod the item *could* roll. Each mod has a hidden **weight**: the chance of a mod is its weight divided by the total weight of the pool.
 
-Common mods (resistances, attributes, flat life) have large weights. Strong mods (high % damage, top tiers, speed) have small ones. Learn more about <Term t="weight">weights</Term>.
+GGG doesn't publish PoE2 weights, but community estimates follow the usual pattern: common mods (resistances, attributes, flat life) have large weights, and strong mods (high % damage, top tiers, speed) have small ones. Learn more about <Term t="weight">weights</Term>.
 
 :::note[The odds in PoE2 are estimates]
-GGG doesn't publish PoE2 mod weights. [Craft of Exile](https://www.craftofexile.com/?game=poe2) estimates them from data, so treat any odds (ours included) as a rough guide.
+GGG doesn't publish PoE2 mod weights. [Craft of Exile](https://beta.craftofexile.com/?game=poe2) estimates them from data, so treat any odds (ours included) as a rough guide.
 :::
 
 ## Target crafting = making the pool smaller
@@ -29,7 +29,7 @@ A rare holds 3 prefixes and 3 suffixes. When the prefixes are full, the next <It
 
 <ItemCard
 	name="Example: prefixes full"
-	base="Evasion Boots"
+	base="Drakeskin Boots"
 	ilvl={82}
 	prefixes={['+80 to maximum Life', '30% increased Movement Speed', '+60 to Evasion Rating']}
 	suffixes={['+38% to Fire Resistance']}

@@ -29,7 +29,7 @@ export interface LootCard {
 
 /** The pinned "30-second rules", in the order you'd apply them. */
 export const quickRules: { label: string; text: string; kind: 'check' | 'flip' | 'salvage' | 'id' }[] = [
-	{ kind: 'id', label: 'ID it', text: 'Unidentified rare, **item level 81+**, top base (NeverSink highlights these). A [[wisdom]] costs {{wisdom}}.' },
+	{ kind: 'id', label: 'ID it', text: 'Unidentified rare, **item level 82+**, top base (NeverSink highlights these). A [[wisdom]] costs {{wisdom}}.' },
 	{
 		kind: 'check',
 		label: 'Money mod',
@@ -106,7 +106,7 @@ export const cards: LootCard[] = [
 		name: 'Shield',
 		topBases: true,
 		bases: '1.0 split shields into **Tower Shields**, **Crest Shields** and **Targes** (Parry instead of Raise Shield).',
-		check: ['**+2% all max elemental res** (T1, ilvl 81)', 'Life **175+** (T1, ilvl 70) + all res **17%+** (T1)', 'Armour **101%+** (T1) + life'],
+		check: ['**+2% all max elemental res** (T1, ilvl 81)', 'Life **175+** (T1, ilvl 70) + all res **17%+** (T1, Crest Shields only)', 'Armour **101%+** (T1) + life'],
 		flip: ['Rare, life + all res, open suffix → [[exalted]]'],
 		salvage: ['No life, no resists → vendor'],
 	},
@@ -123,7 +123,7 @@ export const cards: LootCard[] = [
 		name: 'Focus',
 		topBases: true,
 		check: [
-			'**+1 spell skills** (the only tier in 1.0, now a prefix) + cast speed **28%+** (T1)',
+			'**+1 spell skills** (the only tier in 1.0, now a prefix) + cast speed **28%+** (T1 in 1.0)',
 			'Top-tier damage prefix + ES (1.0 damage values aren\'t final: judge by tier)',
 			'Spell crit chance **54%+** (T1) + crit damage **30%+** (T1)',
 		],
@@ -140,7 +140,7 @@ export const cards: LootCard[] = [
 			'Projectile speed **36%+** (T1 in 1.0) with damage',
 		],
 		flip: ['Rare, 2 of the above, open slot → [[exalted]]'],
-		salvage: ['Only +1 projectile level: cut to +1 in 0.5, not a money mod any more', 'Added elemental damage to attacks can\'t roll on quivers since 1.0'],
+		salvage: ['Only +1 projectile level (the only tier): not a money mod', 'Added elemental damage to attacks can\'t roll on quivers since 1.0'],
 	},
 	{
 		cls: 'Belt',
@@ -193,7 +193,7 @@ export const cards: LootCard[] = [
 			'Phys **155%+** (T1–T2) + flat phys T1–T2 (two-handers\' flat damage is ~9% lower in 1.0)',
 			'**+4/+5 projectile skills** (T1–T2)',
 			'**Loads 2 additional bolts** (T1, ilvl 82)',
-			'Grenades: **+2 projectiles** or **+2 cooldown uses** (T1, ilvl 81)',
+			'Grenades (Trarthan Cannon only): **+2 projectiles** or **+2 cooldown uses** (T1, ilvl 81)',
 		],
 		flip: ['Rare, T1–T2 phys% + flat, open suffix → [[exalted]] for attack speed/crit/levels'],
 		salvage: ['Phys under 110% and no levels → vendor', 'Has quality → salvage for [[whetstone]]'],
@@ -223,7 +223,7 @@ export const cards: LootCard[] = [
 		cls: 'Warstaff',
 		name: 'Quarterstaff',
 		topBases: true,
-		check: ['**+5 melee skills** (T1, ilvl 81)', 'Attack speed **26%+** (T1, ilvl 77) + phys or elemental **120%+** (T1)', 'Phys **155%+** + flat phys (T1–T2)'],
+		check: ['**+5 melee skills** (T1, ilvl 81)', 'Attack speed **26%+** (T1, ilvl 77) + phys **170%+** or elemental **120%+** (T1)', 'Phys **155%+** + flat phys (T1–T2)'],
 		flip: ['Rare, phys% + flat, open suffix → [[exalted]]'],
 		salvage: ['No levels, phys under 110% → vendor'],
 	},

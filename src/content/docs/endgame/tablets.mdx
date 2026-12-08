@@ -12,7 +12,7 @@ import Branch from '../../../components/Branch.astro';
 import Cost from '../../../components/Cost.astro';
 
 :::caution[Towers don't hold Tablets any more]
-Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Towers only reveal the Atlas, drop Tablets and give Atlas points. Guides that say "socket Tablets in towers" are out of date.
+Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Guides that say "socket Tablets in towers" are out of date. (Since 0.5, Atlas points come from maps inside the fortress, not from towers.)
 :::
 
 :::caution[1.0 rebuilt the core Atlas tree]
@@ -34,7 +34,7 @@ The core Atlas passive tree now takes **75 points** to finish, with the old bonu
 | **Delirium** | A Mirror of Delirium |
 | **Ritual** | Ritual Altars (more than one Ritual Tablet adds an extra Altar if possible) |
 | **Abyss** | Abysses |
-| **Expedition** | An Expedition (*couldn't be obtained in 0.5.5's league; the 1.0 notes don't say whether they're back*) |
+| **Expedition** | An Expedition (*in 0.5.5 they only dropped in Standard and the Forbidden Rites league, not Runes of Aldur; the 1.0 notes don't mention them*) |
 | **Temple** | Vaal Beacons |
 | **Irradiated** | +1 Monster Level. Needs the *Eons of Contamination* Atlas passive to drop |
 | **Overseer** | Empowers the map boss. Needs *Eons of Domination* |
@@ -52,7 +52,6 @@ The core Atlas passive tree now takes **75 points** to finish, with the old bonu
 **Suffixes** are where each type gets specific. The best one for each farm is in [Juice by farm strategy](../strategies/). Generic good suffixes:
 - **30–40% increased Waystones found**, to keep your maps sustained. Since 1.0 this no longer raises the drop chance of **Crisis Fragments** and **Origin** fragments (Waystone-found mods on the Waystone itself still do).
 - **1–2 additional random map modifiers**
-- Rare monsters have a chance for an extra modifier
 
 ## Crafting Tablets
 
@@ -64,24 +63,24 @@ Tablets are **magic** (1 prefix + 1 suffix) unless you've taken the Atlas notabl
 <Step n={2} title="Transmute + Augment for 2 good mods">
 	<Item id="transmute" /> → <Item id="aug" />. You want the key suffix for your farm, plus a juice prefix.
 	<Branch if="you hit both" kind="hit">keep it. With the Rare notables, <Item id="regal" />, then <Item id="exalted" /> up to 4 mods.</Branch>
-	<Branch if="it's bad" kind="miss"><Item id="alch" /> it into a rare with fresh mods (needs the Rare notables), or set it aside to recycle.</Branch>
+	<Branch if="it's bad" kind="miss"><Item id="alch" /> it into a rare with fresh mods (needs the Rare notables), or sell it.</Branch>
 </Step>
-<Step n={3} title="Recycle the leftovers">
-	Put **3 bad Tablets** into the **Forgemaster's Bench** (the Reforging Bench before 1.0) for a new rare Tablet. Reportedly their remaining uses add together (up to the maximum).
+<Step n={3} title="Sell or vendor the leftovers">
+	Sell the decent ones and vendor the rest. poe2db lists no Forgemaster's Bench recipe for Tablets, so don't count on recycling them.
 	<Branch if="you're buying Tablets" kind="stop">never buy Tablets with fewer than 10 uses unless they're priced for it.</Branch>
 </Step>
 
 **Don't use** Greater or Perfect orbs on Tablets. Their mods are level 1, so you'd pay extra for nothing.
 
-**Ancient Infuser** is the Tablet "Vaal Orb": it can add a mod, add up to 10 uses, re-roll the type and mods, or **destroy** the Tablet. It always corrupts. Use it only on Tablets you can afford to lose.
+**Ancient Infuser** is the Tablet "Vaal Orb": it "Modifies a Tablet unpredictably and Corrupts it". Use it only on Tablets you can afford to lose.
 
-<Cost items={{ wisdom: 1, transmute: 1, aug: 1, regal: 1, exalted: 2 }} note="Per kept Tablet, with the Rare notables." />
+<Cost items={{ wisdom: 1, transmute: 1, aug: 1, regal: 1, exalted: 1 }} note="Per kept Tablet, with the Rare notables (Regal makes 3 mods, one Exalt reaches the 4-mod maximum)." />
 
 ## Boost Tablet effects
 
 | Source | Bonus |
 | --- | --- |
-| Tablet Effect notable | +5% |
+| Tablet Effect passives (3 small nodes) | +5% each |
 | Controlled Climates | +5% per Tablet in the map |
 | City biome Tablet Effect nodes | 8% per node (about 24% total) |
 | Hilda's Ancient Inscriptions | +8% per **different** Tablet type |

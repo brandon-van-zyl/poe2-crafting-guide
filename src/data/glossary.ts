@@ -37,7 +37,7 @@ export const glossary = {
 		body: `<p>Every mod has a hidden <b>weight</b>. When an orb adds a mod, the chance of each possible mod is its weight divided by the total weight of everything that can roll.</p>
 <p>Common mods (resistances, life) have big weights. Strong mods (high %, top tiers) have small ones. That's why some mods are "hard to hit".</p>
 <p>PoE2 doesn't publish weights. Craft of Exile measures estimates, so <b>treat any odds as approximate</b>.</p>`,
-		link: { href: 'https://www.craftofexile.com/?game=poe2', label: 'Estimate odds in Craft of Exile ↗' },
+		link: { href: 'https://beta.craftofexile.com/?game=poe2', label: 'Estimate odds in Craft of Exile ↗' },
 	},
 	blocking: {
 		title: 'Blocking (narrowing the pool)',
@@ -77,7 +77,7 @@ export const glossary = {
 	},
 	quality: {
 		title: 'Quality and Catalysts',
-		body: `<p>On weapons and armour, quality boosts base stats (damage, armour). On <b>rings and amulets</b>, <b>Catalysts</b> add quality that boosts one <i>type</i> of mod (attack, caster, resistance, attribute…).</p>
+		body: `<p>On weapons and armour, quality boosts base stats (damage, armour). On <b>rings and amulets</b>, <b>Catalysts</b> add quality that boosts one <i>type</i> of mod (life, attack, caster, attribute, fire…).</p>
 <p>Catalyst quality also feeds the <b>Omen of Catalysing Exaltation</b>, which makes your next Exalt more likely to hit that mod type.</p>`,
 	},
 	implicit: {

@@ -18,15 +18,15 @@ The core Atlas passive tree now takes **75 points** to finish, with the old bonu
 
 ## How Waystones work
 
-- **Tiers:** T1 (area level 65) up to T15 (area level 79). **T16** (area level 80) only comes from a <Item id="vaal" /> bumping a T15. The endgame Fortress Halls and Citadels need T15+.
-- **Mods:** magic Waystones get 2 mods, rares up to **6** (3 prefixes + 3 suffixes). **Prefixes** change what monsters do to you. **Suffixes** change you, or monster defences.
+- **Tiers:** T1 (area level 65) up to **T16** (area level 80). The final map boss can drop a Waystone one tier higher than the map, and the Forgemaster's Bench turns 3 Waystones of one tier into 1 of the next tier. The Citadels need T15+.
+- **Mods:** magic Waystones get 1–2 mods (1 prefix + 1 suffix), rares up to **6** (3 prefixes + 3 suffixes). Both prefixes and suffixes mix monster buffs and player penalties, so read each mod.
 - **More mods = more reward, fewer revives.** And **6 mods unlock all 3 Tablet slots**. See [Tablets](../tablets/).
 - Waystones must be **identified** before the Map Device will take them. Since 1.0, hovering one shows the **monster level** of the map.
 - **Conquerors of Wraeclast (1.0 league):** your **Commanders** can run maps for you. Give them troops and Waystones and they clear maps and collect the rewards.
 
 ### The four bonuses
 
-Every Waystone mod adds **Waystone Drop Chance** (+10–25%), plus **one** of four bonuses:
+Each normal Waystone mod adds **Waystone Drop Chance** (+10–25%), plus **one** of four bonuses. Abyssal mods (from Preserved Vertebrae) can give more: up to +40% drop chance, and some give two bonuses.
 
 | Bonus | What it gives you |
 | --- | --- |
@@ -49,14 +49,14 @@ PoE2 has no "reflect" mods, but these can brick a build. **Chaos** them off (one
 | reduced Flask Charges | Flask-dependent builds |
 | Curses: Enfeeble, Temporal Chains, Elemental Weakness | Low-damage or slow builds |
 | Monster damage penetrates Elemental Resistances | Squishy builds |
-| Burning, Chilled or Shocked ground | Melee and slow builds |
+| Ignited, Chilled or Shocked ground | Melee and slow builds |
 | Monsters take reduced extra damage from Critical Hits | Crit builds |
 | increased Stun / Ailment threshold | Stun or ailment builds |
 | Monster Elemental Resistances / Energy Shield | Elemental builds |
 
 ## The Waystone Omens are gone (1.0)
 
-**Omen of Chaotic Rarity, Quantity, Monsters and Effectiveness** can no longer be obtained in 1.0. In 0.5 they made a <Item id="chaos" /> re-roll every mod on a Waystone while leaving out one bonus type, which is how guides forced "pure" Monster Rarity or Item Rarity Waystones. Skip any guide step that uses them. Leftover ones in Standard still work.
+**Omen of Chaotic Rarity, Quantity, Monsters and Effectiveness** can no longer be obtained in 1.0. In 0.5 they made a <Item id="chaos" /> re-roll every mod on a Waystone while leaving out one bonus type, which is how guides forced "pure" Monster Rarity or Item Rarity Waystones. Skip any guide step that uses them.
 
 ## Rolling routines
 
@@ -72,7 +72,7 @@ PoE2 has no "reflect" mods, but these can brick a build. **Chaos** them off (one
 	<Branch if="2+ mods are build-breaking" kind="stop">don't sink Chaos into it. Run it on a stronger character, sell it, or skip it.</Branch>
 </Step>
 <Step n={3} title="Optional: Vaal">
-	<Item id="vaal" /> last. Possible results: nothing, tier ±1 (the way to T16), all mods turned into prefixes or into suffixes, or extra mods. You can't modify it afterwards.
+	<Item id="vaal" /> last. It corrupts the Waystone with an unpredictable result (a corrupted Waystone can end up with up to 8 mods). You can't modify it afterwards, so only do it to Waystones you'd run anyway.
 </Step>
 
 <Cost items={{ alch: 1, exalted: '2-3' }} note="Per Waystone." />
@@ -91,12 +91,12 @@ Without the Chaotic Omens you can't force one bonus type any more. Instead, roll
 </Step>
 <Step n={2} title="Check the totals">
 	Hover the Waystone and look at the four bonus totals.
-	<Branch if="the bonus your farm wants is high" kind="hit">keep it. Optionally <Item id="vaal" /> it last for a shot at extra mods or T16.</Branch>
+	<Branch if="the bonus your farm wants is high" kind="hit">keep it. Optionally <Item id="vaal" /> it last for a gamble on a better result.</Branch>
 	<Branch if="one mod pushes the wrong bonus or hurts your build" kind="miss"><Item id="chaos" /> it once (random mod swap).</Branch>
 	<Branch if="it still leans the wrong way after one Chaos" kind="stop">run it as a normal map. Don't sink more Chaos into it.</Branch>
 </Step>
 
-<Cost items={{ alch: 1, exalted: 3, chaos: 1 }} note="Per Waystone." />
+<Cost items={{ alch: 1, exalted: 2, chaos: 1 }} note="Per Waystone. Alchemy gives 4 mods, so 2 Exalts reach 6." />
 
 </TabItem>
 </Tabs>
