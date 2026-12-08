@@ -428,5 +428,33 @@
 			}
 		],
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvVm9pY2VzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f989334af4/Voices.png"
+	},
+	"Tower Shield": {
+		"top": [],
+		"icon": null
+	},
+	"Crest Shield": {
+		"top": [],
+		"icon": null
+	},
+	"Targe": {
+		"top": [],
+		"icon": null
+	},
+	"One Hand Sword": {
+		"top": [],
+		"icon": null
+	},
+	"Two Hand Sword": {
+		"top": [],
+		"icon": null
+	},
+	"Dagger": {
+		"top": [],
+		"icon": null
+	},
+	"Trap": {
+		"top": [],
+		"icon": null
 	}
 }

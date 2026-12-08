@@ -98,6 +98,8 @@ async function fetchRepoeDescriptions() {
 const CARD_CLASSES = [
 	'Boots', 'Gloves', 'Helmet', 'Body Armour', 'Shield', 'Buckler', 'Focus', 'Quiver', 'Belt', 'Ring', 'Amulet',
 	'Crossbow', 'Bow', 'Spear', 'Warstaff', 'One Hand Mace', 'Two Hand Mace', 'Talisman', 'Wand', 'Staff', 'Sceptre', 'Jewel',
+	// New in 1.0. Class names are guesses until the 1.0 game data is out; the build log lists any that come back empty.
+	'Tower Shield', 'Crest Shield', 'Targe', 'One Hand Sword', 'Two Hand Sword', 'Dagger', 'Trap',
 ];
 
 /**
@@ -147,6 +149,8 @@ async function writeBases(classes) {
 		const icon = uniques.filter((u) => classes.baseClass[u.base] === cls && u.icon).sort((a, b) => (b.price ?? 0) - (a.price ?? 0))[0]?.icon;
 		out[cls] = { top: classes.top[cls] ?? [], icon: icon ?? null };
 	}
+	const empty = CARD_CLASSES.filter((c) => !out[c].top.length);
+	if (empty.length) console.warn(`[fetch-data] no bases in the game data for: ${empty.join(', ')}`);
 	await writeFile(new URL('bases.json', OUT_DIR), JSON.stringify(out, null, '\t') + '\n');
 	console.log(`[fetch-data] wrote top bases for ${Object.keys(out).length} item classes`);
 }

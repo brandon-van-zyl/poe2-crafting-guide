@@ -1,7 +1,8 @@
 ---
 title: Rings, amulets and belts
 description: Resistances, life, attributes and +skill levels, with the Catalyst trick for rings and amulets.
-checked: '0.5'
+checked: '1.0'
+pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -12,6 +13,12 @@ import Cost from '../../../components/Cost.astro';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Jewellery is where most of your **resistances** and **attributes** come from. Use **ilvl 82** bases if you want top-tier resistances.
+
+:::note[1.0 changes]
+- **Bigger damage mods:** tier 1 spell damage on amulets is now **39–45%** (was 27–30%). Fire, cold, lightning and chaos damage on rings is now **35–40%** (was 27–30%).
+- **Less cast speed:** tier 1 on rings and amulets is now **21–24%** (was 25–28%).
+- **Belts:** a new prefix gives your flasks up to **+0.56–0.62 charges per second**, and belt implicits now give **+1–2 charm slots** (was +1–3). You can have up to 6 charm slots in total.
+:::
 
 <Tabs>
 <TabItem label="Rings">

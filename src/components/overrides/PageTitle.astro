@@ -3,27 +3,47 @@
 // The badge compares the page's `checked` patch with the live game version (src/lib/patch.ts).
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import PriceStrip from '../PriceStrip.astro';
-import { GAME_VERSION_SHORT, isStale } from '../../lib/patch';
+import { GAME_VERSION_SHORT, isAhead, isStale } from '../../lib/patch';
 
-const data = Astro.locals.starlightRoute.entry.data as { checked?: string; template?: string };
+const data = Astro.locals.starlightRoute.entry.data as { checked?: string; template?: string; pendingData?: boolean };
 const checked = data.checked;
-const stale = checked ? isStale(checked) : false;
+// stale: written for an older patch. ahead: updated from patch notes, patch not live yet.
+// unconfirmed: the patch is live now, but some numbers were taken from the notes and still need confirming.
+const state = !checked ? null : isStale(checked) ? 'stale' : isAhead(checked) ? 'ahead' : data.pendingData ? 'unconfirmed' : 'ok';
 const isSplash = data.template === 'splash';
 ---
 
 <Default />
 {
-	checked &&
-		(stale ? (
-			<p class="checked stale" role="note">
-				⚠ Written for patch <b>{checked}</b>, but the game is now on <b>{GAME_VERSION_SHORT}</b>. Some details may
-				have changed: check the item on poe2db before spending big.
-			</p>
-		) : (
-			<p class="checked">
-				✔ Checked against patch <b>{checked}</b> <span class="live">(game is on {GAME_VERSION_SHORT})</span>
-			</p>
-		))
+	state === 'stale' && (
+		<p class="checked stale" role="note">
+			⚠ Written for patch <b>{checked}</b>, but the game is now on <b>{GAME_VERSION_SHORT}</b>. Some details may have
+			changed: check the item on poe2db before spending big.
+		</p>
+	)
+}
+{
+	state === 'ahead' && (
+		<p class="checked ahead" role="note">
+			✔ Updated for patch <b>{checked}</b> from the official patch notes. The game is on {GAME_VERSION_SHORT} until{' '}
+			{checked} goes live.{data.pendingData && ' Exact tier numbers get confirmed from the game files after launch.'}
+		</p>
+	)
+}
+{
+	state === 'unconfirmed' && (
+		<p class="checked stale" role="note">
+			⚠ Updated for patch <b>{checked}</b> from the patch notes, before the game files were out. Some tier numbers
+			here aren't confirmed yet: check the item on poe2db before spending big.
+		</p>
+	)
+}
+{
+	state === 'ok' && (
+		<p class="checked">
+			✔ Checked against patch <b>{checked}</b> <span class="live">(game is on {GAME_VERSION_SHORT})</span>
+		</p>
+	)
 }
 {!isSplash && <PriceStrip />}
 
@@ -39,6 +59,13 @@ const isSplash = data.template === 'splash';
 	}
 	.checked .live {
 		opacity: 0.75;
+	}
+	.checked.ahead {
+		display: block;
+		border-radius: 0.5rem;
+		padding: 0.4rem 0.75rem;
+		background: color-mix(in srgb, var(--sl-color-blue) 15%, transparent);
+		color: var(--sl-color-blue);
 	}
 	.checked.stale {
 		display: block;

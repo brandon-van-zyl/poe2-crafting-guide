@@ -54,7 +54,7 @@ export default defineConfig({
 						{ label: 'Omens', slug: 'tools/omens' },
 						{ label: 'Desecration (Abyss bones)', slug: 'tools/desecration' },
 						{ label: 'Catalysts, sockets and fracturing', slug: 'tools/other' },
-						{ label: 'Reforging + 1.0 changes', slug: 'tools/reforging', badge: { text: 'pending', variant: 'caution' } },
+						{ label: 'Reforging + 1.0 changes', slug: 'tools/reforging', badge: { text: '1.0', variant: 'note' } },
 					],
 				},
 				{

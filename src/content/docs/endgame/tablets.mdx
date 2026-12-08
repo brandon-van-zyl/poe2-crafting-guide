@@ -1,7 +1,8 @@
 ---
 title: Tablets
-description: Precursor Tablets in 0.5. How they slot into maps, the tablet types, which mods matter, and a cheap crafting routine.
-checked: '0.5'
+description: Precursor Tablets. How they slot into maps, the tablet types, which mods matter, and a cheap crafting routine.
+checked: '1.0'
+pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -14,9 +15,13 @@ import Cost from '../../../components/Cost.astro';
 Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Towers only reveal the Atlas, drop Tablets and give Atlas points. Guides that say "socket Tablets in towers" are out of date.
 :::
 
-## How Tablets work (0.5)
+:::caution[1.0 rebuilt the core Atlas tree]
+The core Atlas passive tree now takes **75 points** to finish, with the old bonuses merged into fewer nodes. Core-tree passive names on this page are from 0.5, so look for the same effect under a new name. The notes don't mention changes to the league-mechanic trees (Breach, Delirium, Ritual…).
+:::
 
-- **Up to 3 Tablet slots per map.** You get more slots the more mods the Waystone has: **6 mods opens all 3**. City maps can get a 4th slot from the *Industrial Improvements* Atlas passive (developer interviews suggest this City bonus is gone in 1.0: see [1.0 changes](../../tools/reforging/)).
+## How Tablets work
+
+- **Up to 3 Tablet slots per map.** You get more slots the more mods the Waystone has: **6 mods opens all 3**. In 0.5, City maps could get a 4th slot from the *Industrial Improvements* Atlas passive. Developer interviews say this is gone in 1.0, but the patch notes don't confirm it: see [1.0 changes](../../tools/reforging/).
 - **10 uses each.** Every map run with the Tablet uses one. The *Curiously Durable Stone* passive gives a chance not to use one.
 - **Stacking (new in 0.5):** several Tablets of the **same type** give more of that mechanic. Empty slots add random league content instead. Fill every slot and you get **only** what your Tablets add.
 - Not usable on Unique Maps.
@@ -29,7 +34,7 @@ Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Towers only 
 | **Delirium** | A Mirror of Delirium |
 | **Ritual** | Ritual Altars (more than one Ritual Tablet adds an extra Altar if possible) |
 | **Abyss** | Abysses |
-| **Expedition** | An Expedition (*not obtainable in Runes of Aldur since 0.5.5*) |
+| **Expedition** | An Expedition (*couldn't be obtained in 0.5.5's league; the 1.0 notes don't say whether they're back*) |
 | **Temple** | Vaal Beacons |
 | **Irradiated** | +1 Monster Level. Needs the *Eons of Contamination* Atlas passive to drop |
 | **Overseer** | Empowers the map boss. Needs *Eons of Domination* |
@@ -45,7 +50,7 @@ Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Towers only 
 - Nice extras: Experience, Gold, +1 Essence / Rogue Exile / Azmeri Spirit, extra Rare Chests.
 
 **Suffixes** are where each type gets specific. The best one for each farm is in [Juice by farm strategy](../strategies/). Generic good suffixes:
-- **30–40% increased Waystones found**, to keep your maps sustained
+- **30–40% increased Waystones found**, to keep your maps sustained. Since 1.0 this no longer raises the drop chance of **Crisis Fragments** and **Origin** fragments (Waystone-found mods on the Waystone itself still do).
 - **1–2 additional random map modifiers**
 - Rare monsters have a chance for an extra modifier
 
@@ -62,7 +67,7 @@ Tablets are **magic** (1 prefix + 1 suffix) unless you've taken the Atlas notabl
 	<Branch if="it's bad" kind="miss"><Item id="alch" /> it into a rare with fresh mods (needs the Rare notables), or set it aside to recycle.</Branch>
 </Step>
 <Step n={3} title="Recycle the leftovers">
-	Put **3 bad Tablets** into the **Reforging Bench** for a new rare Tablet. Reportedly their remaining uses add together (up to the maximum).
+	Put **3 bad Tablets** into the **Forgemaster's Bench** (the Reforging Bench before 1.0) for a new rare Tablet. Reportedly their remaining uses add together (up to the maximum).
 	<Branch if="you're buying Tablets" kind="stop">never buy Tablets with fewer than 10 uses unless they're priced for it.</Branch>
 </Step>
 

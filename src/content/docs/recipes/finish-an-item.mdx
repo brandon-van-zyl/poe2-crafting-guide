@@ -1,7 +1,7 @@
 ---
 title: Finish an item you already have
 description: You have a rare with 2–3 mods you need. Here's how to fill the rest without losing what you've got.
-checked: '0.5'
+checked: '1.0'
 ---
 
 import Item from '../../../components/Item.astro';
@@ -33,7 +33,7 @@ Now find your situation below.
 
 ## Which situation are you in?
 
-| Situation | Best tool | Risk to keepers | Cost (0.5) |
+| Situation | Best tool | Risk to keepers | Cost |
 | --- | --- | --- | --- |
 | **A.** Open slot on the side your next mod needs | Side Omen + <Item id="exalted" iconOnly /> | None | Low |
 | **E.** Open slot, and you'd like to *choose* the mod | Abyss bone + side Necromancy Omen | None | Low |
@@ -43,7 +43,7 @@ Now find your situation below.
 | **F.** Everything you need is there | Stop. Maybe <Item id="divine" iconOnly /> | Rerolls values only | n/a |
 
 :::caution[Removing mods is the expensive part]
-In 0.5, the Annulment and Erasure Omens and Omen of Whittling often cost **10+ Divines each**, and Annul and Chaos cost far more than Exalts. Click the icons for today's prices. On budget items, **only add** (A and E). If a side is full of junk, it's usually cheaper to start another base or buy a better one.
+The Annulment and Erasure Omens and Omen of Whittling are rare: late in 0.5 they cost **10+ Divines each**, and Annul and Chaos cost far more than Exalts. Prices reset with each new league, so click the icons for today's prices. On budget items, **only add** (A and E). If a side is full of junk, it's usually cheaper to start another base or buy a better one.
 :::
 
 :::tip[The risk rule]
@@ -76,7 +76,7 @@ Perfect Essences remove a random mod and **add a guaranteed one**. The Crystalli
 	<Branch if="the side has more keepers than junk" kind="stop">don't do this. The odds are against you. Use situation D or buy.</Branch>
 </Step>
 
-:::note[0.5 rule: one crafted mod, one desecrated mod]
+:::note[Rule: one crafted mod, one desecrated mod]
 An item can have only **one crafted mod**: any Essence mod (every tier) or Liquid Emotion. It can also have **one desecrated mod**, separately. If your item already has an Essence mod, a Perfect Essence won't fit, so use another route.
 :::
 
@@ -99,6 +99,10 @@ An item can have only **one crafted mod**: any Essence mod (every tier) or Liqui
 	<Branch if="the lowest-level mod is junk" kind="hit">use <Item id="omen-of-whittling" /> + <Item id="chaos" />. Safe removal, then a free random mod in its place.</Branch>
 	<Branch if="the lowest-level mod is a keeper" kind="stop">don't use Whittling. Use situation B or C.</Branch>
 </Step>
+
+:::tip[Playing the 1.0 league? Reforge the junk]
+In **Conquerors of Wraeclast**, castle treasuries drop materials that replace a mod **you choose** with a random **fractured** mod. Unlike an Annul, you pick which mod goes, so your keepers are safe. See [Reforging and 1.0 changes](../../tools/reforging/).
+:::
 
 ## Situation E: add a desecrated mod
 

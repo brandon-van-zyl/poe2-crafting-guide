@@ -33,3 +33,11 @@ export function compareVersions(a: string, b: string): number {
 export function isStale(checked: string): boolean {
 	return compareVersions(checked, LIVE_PATCH) < 0;
 }
+
+/**
+ * True if the page was already updated for a patch that isn't live yet (written from the patch notes
+ * before release). It flips to "current" by itself once the game files reach that patch.
+ */
+export function isAhead(checked: string): boolean {
+	return compareVersions(checked, LIVE_PATCH) > 0;
+}

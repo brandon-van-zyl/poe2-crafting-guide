@@ -1,7 +1,7 @@
 ---
 title: Chancing uniques
 description: Turning a white base into a unique with Orbs of Chance. How it works, the Headhunter attempt, when it beats buying, and a live table of what can be chanced.
-checked: '0.5'
+checked: '1.0'
 ---
 
 import Item from '../../../components/Item.astro';
@@ -45,7 +45,7 @@ Right now <Unique name="Headhunter" /> costs **{hh?.price ? formatEx(hh.price) :
 ## The Headhunter attempt (if you want to gamble anyway)
 
 <Step n={1} title="Collect white Heavy Belts">
-	Pick up every **normal** Heavy Belt, or buy them on trade for next to nothing.
+	Pick up every **normal** Heavy Belt, or buy them on trade for next to nothing. (Headhunter is still a Heavy Belt in 1.0. Its Strength and Dexterity dropped to +10–20.)
 	<Branch if="the belt is magic or rare" kind="miss">it's useless for this. There's no way back to white.</Branch>
 </Step>
 <Step n={2} title="Set your budget before you start">

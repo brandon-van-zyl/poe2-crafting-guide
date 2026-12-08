@@ -1,7 +1,8 @@
 ---
 title: 'Weapons: caster'
-description: Wands, staves and foci. Spell damage prefixes, cast speed and crit suffixes, and +spell levels.
-checked: '0.5'
+description: Wands, staves and foci. In 1.0, +spell levels and damage are both prefixes, and cast speed and crit are suffixes.
+checked: '1.0'
+pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -12,14 +13,22 @@ import Cost from '../../../components/Cost.astro';
 import ItemCard from '../../../components/ItemCard.astro';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-**Target:** spell or elemental damage <Term t="prefix">prefixes</Term>, and **+levels to spell skills**, cast speed and crit suffixes. +levels is usually the most valuable mod.
+:::caution[1.0 changed caster weapons a lot]
+- **+levels to spells are now <Term t="prefix">prefixes</Term>** (they were suffixes), and lower: wands go up to **+3** all spells or **+4** one element, staves **+4** or **+5**, foci **+1**.
+- **Spell damage prefixes now give _more_ damage** of their type instead of _increased_. GGG says these values aren't final yet, and that more **suffixes** are coming for wands, staves and foci.
+- **Cast speed is lower:** tier 1 is 28–30% on wands and foci, 43–48% on staves.
+
+The tier numbers get confirmed once the 1.0 game files are out.
+:::
+
+**Target:** **+levels** and a **damage** prefix, plus cast speed and crit suffixes. +levels is usually still the most valuable mod, but it now competes with damage for the 3 prefix slots.
 
 <ItemCard
 	name="Goal (wand or staff)"
 	base="Your caster base"
 	ilvl={82}
-	prefixes={[{ text: '#% increased Spell Damage', tag: 'target' }, { text: '#% increased [element] Damage', tag: 'target' }, 'another damage prefix']}
-	suffixes={[{ text: '+# to Level of all Spell Skills', tag: 'target' }, { text: '#% increased Cast Speed', tag: 'target' }, 'crit / desecrated']}
+	prefixes={[{ text: '+# to Level of all Spell Skills', tag: 'target' }, { text: '#% more [type] Damage', tag: 'target' }, 'another damage prefix, or +levels to your element']}
+	suffixes={[{ text: '#% increased Cast Speed', tag: 'target' }, { text: 'crit chance or crit damage', tag: 'target' }, 'desecrated / new 1.0 suffix']}
 />
 
 <Tabs>
@@ -28,14 +37,14 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 Best when you can find or buy a **magic** wand or staff with **+levels** already on it.
 
 <Step n={1} title="Magic base with +levels">
-	<Item id="transmute" /> + <Item id="aug" />, or buy one. +levels is the hard part, so this is often worth buying.
+	<Item id="transmute" /> + <Item id="aug" />, or buy one. +levels is the hard part, so this is often worth buying. Since +levels is a prefix now, the ideal magic base is **+levels + cast speed**.
 </Step>
 <Step n={2} title="Spell damage Essence">
-	<Item id="greater-essence-of-sorcery" />: 75–89% spell damage on a wand or focus, 149–188% on a staff.
+	<Item id="greater-essence-of-sorcery" /> makes it rare and adds a spell damage prefix. Its 1.0 values are in the [Essences table](../../tools/essences/#every-essence).
 </Step>
-<Step n={3} title="Prefixes, then suffixes">
-	<Item id="omen-of-sinistral-exaltation" /> + <Item id="exalted" /> for damage prefixes, then <Item id="omen-of-dextral-exaltation" /> + <Item id="exalted" /> for cast speed or crit.
-	<Branch if="fewer than 2 good prefixes after the Sinistral Exalts" kind="stop">stop and keep it as a levelling weapon.</Branch>
+<Step n={3} title="Last prefix, then suffixes">
+	<Item id="omen-of-sinistral-exaltation" /> + <Item id="exalted" /> for the third prefix (damage, or +levels to your element), then <Item id="omen-of-dextral-exaltation" /> + <Item id="exalted" /> for cast speed or crit.
+	<Branch if="the third prefix is junk" kind="stop">stop and keep it as a levelling weapon, or sell it. +levels with one damage prefix still sells.</Branch>
 </Step>
 <Step n={4} title="Last slot">
 	Desecrate with <Item id="preserved-jawbone" /> + a side Necromancy Omen.
@@ -45,21 +54,21 @@ Best when you can find or buy a **magic** wand or staff with **+levels** already
 A Perfect Essence of Sorcery can't add +levels on top of a natural +levels mod, because they're in the same <Term t="group">mod group</Term>. Pick route A **or** route B.
 :::
 
-<Cost items={{ 'greater-essence-of-sorcery': 1, 'omen-of-sinistral-exaltation': '1-2', 'omen-of-dextral-exaltation': 1, exalted: '3-5', 'preserved-jawbone': 1, 'omen-of-sinistral-necromancy': 1 }} note="Plus the +levels magic base." />
+<Cost items={{ 'greater-essence-of-sorcery': 1, 'omen-of-sinistral-exaltation': 1, 'omen-of-dextral-exaltation': '1-2', exalted: '3-5', 'preserved-jawbone': 1, 'omen-of-sinistral-necromancy': 1 }} note="Plus the +levels magic base." />
 
 </TabItem>
 <TabItem label="Route B: Perfect Sorcery finish">
 
-<Step n={1} title="Build prefixes first">
-	<Item id="regal" />, then <Item id="omen-of-sinistral-exaltation" /> + <Item id="exalted" /> (or Greater) until you have 2–3 damage prefixes. Keep the crafted slot **empty**.
+<Step n={1} title="Build damage prefixes and suffixes first">
+	<Item id="regal" />, then side-Omen <Item id="exalted" />s (or Greater): 2 damage prefixes, cast speed and crit suffixes. Keep the crafted slot **empty**, and leave one weak mod on the side the Essence will replace.
 </Step>
-<Step n={2} title="Add suffixes, leaving one weak one">
-	Cast speed or crit via <Item id="omen-of-dextral-exaltation" />.
+<Step n={2} title="Check which side the Essence lands on">
+	In 0.5, the <Item id="perfect-essence-of-sorcery" /> gave **+3 spell levels on wands and +5 on staves** as a **suffix**. 1.0 moves normal +levels to prefixes, and the notes don't say whether this Essence moved too. Hover it in game, or check the [Essences table](../../tools/essences/#every-essence), before you buy the Omen.
 </Step>
 <Step n={3} title="+levels finish">
-	Activate <Item id="omen-of-dextral-crystallisation" />, then use <Item id="perfect-essence-of-sorcery" />: **+3 spell levels on wands, +5 on staves**. It replaces a random suffix.
-	<Branch if="it removed the weak suffix" kind="hit">endgame caster weapon.</Branch>
-	<Branch if="it removed cast speed" kind="miss">+levels is usually worth more. Check in Path of Building.</Branch>
+	Activate the matching Crystallisation Omen (<Item id="omen-of-sinistral-crystallisation" /> if it's a prefix, <Item id="omen-of-dextral-crystallisation" /> if it's a suffix), then use the Perfect Essence. It replaces a random mod on that side.
+	<Branch if="it removed the weak mod" kind="hit">endgame caster weapon.</Branch>
+	<Branch if="it removed cast speed or a damage prefix" kind="miss">+levels is usually worth more. Check in Path of Building.</Branch>
 </Step>
 
 <Cost items={{ regal: 1, 'omen-of-sinistral-exaltation': 2, 'omen-of-dextral-exaltation': 1, exalted: '4-6', 'omen-of-dextral-crystallisation': 1, 'perfect-essence-of-sorcery': 1 }} />
@@ -71,4 +80,4 @@ A Perfect Essence of Sorcery can't add +levels on top of a natural +levels mod, 
 
 ## Craft or buy?
 
-Craft **3–5 bases** at a good breakpoint rather than forcing one. +levels caster weapons hold their value, so a "failed" craft with +levels still sells.
+Craft **3–5 bases** at a good breakpoint rather than forcing one. +levels caster weapons hold their value, so a "failed" craft with +levels still sells. Early in 1.0, compare against trade before paying a premium: the new damage values aren't final, so prices will move.

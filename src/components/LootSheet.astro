@@ -11,7 +11,15 @@ type Phase = 'both' | 'start' | 'later';
 const split = (s: string): [Phase, string] =>
 	s.startsWith('S| ') ? ['start', s.slice(3)] : s.startsWith('L| ') ? ['later', s.slice(3)] : ['both', s];
 
-const baseInfo = bases as Record<string, { top: { name: string; level: number }[]; icon: string | null }>;
+type BaseInfo = { top: { name: string; level: number }[]; icon: string | null };
+const baseInfo = bases as Record<string, BaseInfo>;
+/** Merge the base data of one or several item classes (e.g. the 1.0 shield split). Missing classes are skipped. */
+const infoFor = (cls: string | string[]): BaseInfo | undefined => {
+	const found = [cls].flat().map((c) => baseInfo[c]).filter(Boolean);
+	if (!found.length) return undefined;
+	const top = found.flatMap((f) => f.top).sort((a, b) => b.level - a.level).slice(0, 6);
+	return { top, icon: found.find((f) => f.icon)?.icon ?? null };
+};
 const div = prices.divineInExalted ?? 0;
 
 // Cut-off steps as a share of one Divine Orb, so they scale with the economy. Default 5%.
@@ -55,7 +63,7 @@ const rows = (uniques as Array<{ name: string; base: string; icon: string; price
 	<div class="grid">
 		{
 			cards.map((c) => {
-				const info = baseInfo[c.cls];
+				const info = infoFor(c.cls);
 				return (
 					<section class="card">
 						<header>

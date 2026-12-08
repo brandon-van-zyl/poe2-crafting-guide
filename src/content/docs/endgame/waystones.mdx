@@ -1,7 +1,8 @@
 ---
 title: Waystones
-description: How Waystone mods and bonuses work in 0.5, which mods to avoid for your build, and a cheap and a juiced rolling routine.
-checked: '0.5'
+description: How Waystone mods and bonuses work, which mods to avoid for your build, and a cheap and a juiced rolling routine (no Omens needed in 1.0).
+checked: '1.0'
+pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -11,12 +12,17 @@ import Cost from '../../../components/Cost.astro';
 import ItemList from '../../../components/ItemList.astro';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## How Waystones work (0.5)
+:::caution[1.0 rebuilt the core Atlas tree]
+The core Atlas passive tree now takes **75 points** to finish, with the old bonuses merged into fewer nodes. Core-tree passive names on this page are from 0.5, so look for the same effect under a new name. The notes don't mention changes to the league-mechanic trees (Breach, Delirium, Ritual…).
+:::
+
+## How Waystones work
 
 - **Tiers:** T1 (area level 65) up to T15 (area level 79). **T16** (area level 80) only comes from a <Item id="vaal" /> bumping a T15. The endgame Fortress Halls and Citadels need T15+.
 - **Mods:** magic Waystones get 2 mods, rares up to **6** (3 prefixes + 3 suffixes). **Prefixes** change what monsters do to you. **Suffixes** change you, or monster defences.
 - **More mods = more reward, fewer revives.** And **6 mods unlock all 3 Tablet slots**. See [Tablets](../tablets/).
-- Waystones must be **identified** before the Map Device will take them.
+- Waystones must be **identified** before the Map Device will take them. Since 1.0, hovering one shows the **monster level** of the map.
+- **Conquerors of Wraeclast (1.0 league):** your **Commanders** can run maps for you. Give them troops and Waystones and they clear maps and collect the rewards.
 
 ### The four bonuses
 
@@ -48,15 +54,9 @@ PoE2 has no "reflect" mods, but these can brick a build. **Chaos** them off (one
 | increased Stun / Ailment threshold | Stun or ailment builds |
 | Monster Elemental Resistances / Energy Shield | Elemental builds |
 
-## The Waystone Omens (changed in 0.5)
+## The Waystone Omens are gone (1.0)
 
-With one of these active, a <Item id="chaos" /> **replaces all mods** on the Waystone, and **none** of the new mods give that Omen's bonus. You can have up to 3 active at once, and each Chaos uses one of each.
-
-<ItemList ids={['omen-of-chaotic-rarity', 'omen-of-chaotic-quantity', 'omen-of-chaotic-monsters', 'omen-of-chaotic-effectiveness']} />
-
-:::caution[Old guides have these backwards]
-Before 0.5, these Omens **guaranteed** their bonus. Now they **exclude** it. To force one bonus type, activate the *other three*.
-:::
+**Omen of Chaotic Rarity, Quantity, Monsters and Effectiveness** can no longer be obtained in 1.0. In 0.5 they made a <Item id="chaos" /> re-roll every mod on a Waystone while leaving out one bonus type, which is how guides forced "pure" Monster Rarity or Item Rarity Waystones. Skip any guide step that uses them. Leftover ones in Standard still work.
 
 ## Rolling routines
 
@@ -82,24 +82,21 @@ All Waystone mods are level 1, so the higher-tier orbs do nothing extra. You'd p
 :::
 
 </TabItem>
-<TabItem label="Juiced (Monster Rarity)">
+<TabItem label="Juiced (1.0, no Omens)">
 
-A Maxroll 0.5.5 routine that makes **every mod a Monster Rarity mod**: lots of rares, which feeds most farms.
+Without the Chaotic Omens you can't force one bonus type any more. Instead, roll a full Waystone and **keep the ones that lean your way**.
 
-<Step n={1} title="T15, exactly 5 mods">
-	<Item id="alch" />, then <Item id="exalted" /> to **exactly 5 mods**.
+<Step n={1} title="T15, 6 mods">
+	<Item id="alch" />, then <Item id="exalted" /> to 6 mods.
 </Step>
-<Step n={2} title="Exclude the other three bonuses">
-	Activate <Item id="omen-of-chaotic-quantity" />, <Item id="omen-of-chaotic-rarity" /> and <Item id="omen-of-chaotic-effectiveness" />, then use one <Item id="chaos" />. Every new mod is now a **Monster Rarity** mod.
-</Step>
-<Step n={3} title="6th mod">
-	<Item id="exalted" /> to 6. Maxroll reports this reliably gives about **103% Monster Rarity**.
-	<Branch if="a build-breaking mod appeared" kind="miss">you can't fix it without undoing the juice. Run it on a stronger character or sell it.</Branch>
+<Step n={2} title="Check the totals">
+	Hover the Waystone and look at the four bonus totals.
+	<Branch if="the bonus your farm wants is high" kind="hit">keep it. Optionally <Item id="vaal" /> it last for a shot at extra mods or T16.</Branch>
+	<Branch if="one mod pushes the wrong bonus or hurts your build" kind="miss"><Item id="chaos" /> it once (random mod swap).</Branch>
+	<Branch if="it still leans the wrong way after one Chaos" kind="stop">run it as a normal map. Don't sink more Chaos into it.</Branch>
 </Step>
 
-To force pure **Item Rarity** or pure **Effectiveness** instead, swap which three Omens you activate.
-
-<Cost items={{ alch: 1, exalted: 5, 'omen-of-chaotic-quantity': 1, 'omen-of-chaotic-rarity': 1, 'omen-of-chaotic-effectiveness': 1, chaos: 1 }} note="Per Waystone. Check the Omen prices: worth it only if your farm pays for it." />
+<Cost items={{ alch: 1, exalted: 3, chaos: 1 }} note="Per Waystone." />
 
 </TabItem>
 </Tabs>

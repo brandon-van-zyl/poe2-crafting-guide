@@ -1,7 +1,7 @@
 ---
 title: Gems, flasks and everything else
 description: Crafting outside gear. Skill gem sockets and quality, flasks and charms, Liquid Emotions on amulets, Relics, and where the socketables live.
-checked: '0.5'
+checked: '1.0'
 ---
 
 import Item from '../../../components/Item.astro';
@@ -10,6 +10,8 @@ import ItemList from '../../../components/ItemList.astro';
 ## Skill gems
 
 - **Uncut gems** become the gem you pick when you right-click them ("engrave a Skill Gem"). The Uncut gem's level is the level you get, so save high-level ones for your main skill. Details on [poe2db](https://poe2db.tw/us/Uncut_Skill_Gem).
+- **Changed your mind? (1.0)** The **Hooded One** reshapes a skill or support gem back into an **uncut gem** of the same type and level, for gold. Gems that can't be made from an uncut gem can't be reshaped.
+- **Support gem upgrades (1.0):** craft a higher-tier support gem while a Skill tab is selected and it upgrades that support **in place**.
 - **Support sockets** come from Jeweller's Orbs. Each one **sets** the gem to 3, 4 or 5 sockets, and only works on gems with fewer than that.
 
 <ItemList ids={['lesser-jewellers-orb', 'greater-jewellers-orb', 'perfect-jewellers-orb', 'gcp']} />
@@ -20,7 +22,7 @@ Your main skill gets the Perfect Jeweller's Orb first. A 5th support on your mai
 
 ## Flasks and charms
 
-Flasks and charms are **magic at most** (1 prefix + 1 suffix), so they're cheap to roll:
+Flasks and charms are **magic at most** (1 prefix + 1 suffix), so they're cheap to roll. In 1.0 you can have up to **6 charm slots** (belt implicits give +1–2), and flask builds were buffed, so flask and charm mods matter more:
 
 1. <Item id="transmute" />, then <Item id="aug" />.
 2. Missed? Use a new base. They're plentiful.
@@ -30,7 +32,7 @@ Good enough is usually one useful mod on a charm, and recovery plus one useful s
 
 ## Liquid Emotions (Delirium): notables on amulets
 
-Combine Liquid Emotions in the **Instilling** window to put a **Notable passive** on an amulet. Which notable you get depends on the combination. Look it up before you combine, using the instilling table on [poe2db](https://poe2db.tw/us/Liquid_Emotions). Some "Concentrated" and "Diluted" ones instead re-roll **jewels**: click them for details.
+Combine Liquid Emotions in the **Instilling** window to put a **Notable passive** on an amulet. Which notable you get depends on the combination. Look it up before you combine, using the instilling table on [poe2db](https://poe2db.tw/us/Liquid_Emotions). Some "Concentrated" and "Diluted" ones instead re-roll **jewels**: click them for details. 1.0 changed several **Ancient** Emotions, and the +1 prefix / +1 suffix jewel mods from Ancient Liquid Contempt now count as **fractured**.
 
 <ItemList ids={['diluted-liquid-ire', 'liquid-envy', 'liquid-paranoia', 'concentrated-liquid-isolation']} />
 

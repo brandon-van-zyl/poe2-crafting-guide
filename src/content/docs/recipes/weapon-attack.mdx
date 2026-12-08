@@ -1,7 +1,8 @@
 ---
 title: 'Weapons: attack'
 description: Physical and elemental attack weapons. Three damage prefixes, attack speed and crit suffixes, and a +levels finish.
-checked: '0.5'
+checked: '1.0'
+pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -12,14 +13,20 @@ import Cost from '../../../components/Cost.astro';
 import ItemCard from '../../../components/ItemCard.astro';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-**Target (physical):** three damage <Term t="prefix">prefixes</Term> (% physical, flat physical, hybrid or flat elemental) and **attack speed + crit** suffixes. Use an **ilvl 82** base of the best type for your skill. Check base damage and attack speed on [poe2db](https://poe2db.tw/us/Weapons).
+**Target (physical):** three damage <Term t="prefix">prefixes</Term> (% physical, flat physical, hybrid or flat elemental) and **attack speed + crit** suffixes. Use an **ilvl 82** base of the best type for your skill. Check base damage and attack speed on [poe2db](https://poe2db.tw/us/Weapons). The same route works for the new 1.0 **swords** and **daggers**.
+
+:::note[What 1.0 changed for attack weapons]
+- **Crit chance on weapons is now _% increased_ local crit chance**: tier 1 is **57–66%** (it was +4.41–5%). Existing items keep their old mod.
+- **Two-handers hit a bit softer:** flat physical and elemental damage mods on two-handed weapons are about **9% lower**, and two-handers now deal about 1.3× a one-hander (was 1.4×).
+- **18 new weapon suffixes**, and many bases had their attack speed and damage changed. Re-check your base on poe2db once the 1.0 data is up.
+:::
 
 <ItemCard
 	name="Goal"
 	base="Your weapon base"
 	ilvl={82}
 	prefixes={[{ text: '#% increased Physical Damage', tag: 'target' }, { text: 'Adds # to # Physical Damage', tag: 'essence' }, { text: 'another damage prefix', tag: 'target' }]}
-	suffixes={[{ text: '#% increased Attack Speed', tag: 'target' }, { text: '+#% Critical Hit Chance', tag: 'target' }, 'desecrated / +levels']}
+	suffixes={[{ text: '#% increased Attack Speed', tag: 'target' }, { text: '#% increased Critical Hit Chance', tag: 'target' }, 'desecrated / +levels']}
 />
 
 <Tabs>

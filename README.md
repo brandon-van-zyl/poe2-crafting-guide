@@ -34,10 +34,14 @@ If the API is down, the last committed `src/data/*.json` is used, so the build n
 
 Nothing to switch on. The build reads the live game version, and when it moves to a newer major.minor (e.g. 0.5 → 1.0), every page still marked `checked: '0.5'` shows an orange "written for 0.5, game is now on 1.0" warning by itself. That list of orange pages is the to-do list:
 
-1. Read the patch notes ([official forum](https://www.pathofexile.com/forum/view-forum/2212), or the version pages on [poe2db](https://poe2db.tw/us/)).
+1. Read the patch notes ([official forum](https://pathofexile2.com/community), or the version pages on [poe2db](https://poe2db.tw/us/)).
 2. Re-check each orange page, then set its frontmatter to `checked: '1.0'`.
 
 Item text, Essence values and prices update themselves. Only the hand-written advice needs re-checking.
+
+**Updating before a patch goes live:** when the patch notes are out but the game files aren't, set `checked` to the new patch anyway. The badge turns blue ("updated from the patch notes"). Add `pendingData: true` to pages whose numbers came from the notes: once the game files reach that patch, those pages turn orange again until you confirm the numbers and remove the flag. The build log also lists cheat-sheet item classes that have no bases in the game data yet (`no bases in the game data for: …`).
+
+**1.0 status:** every page was updated from the official 1.0 notes on Dec 8. Still to do after launch: confirm the numbers on the `pendingData` pages, the real class names for the shield split and the new swords, daggers and traps, and the new core Atlas passive names.
 
 ## Writing content
 

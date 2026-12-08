@@ -1,7 +1,7 @@
 ---
 title: Jewels
 description: Cheap and high-impact jewel crafting with Transmute/Aug, Liquid Emotions and Refined Catalysts.
-checked: '0.5'
+checked: '1.0'
 ---
 
 import Item from '../../../components/Item.astro';
@@ -15,6 +15,14 @@ import ItemList from '../../../components/ItemList.astro';
 - A rare jewel holds **4 mods: 2 prefixes + 2 suffixes**.
 - Jewel mods **have no tiers**, so **never use Greater or Perfect orbs** on jewels. They're pure waste here.
 - **Ruby**, **Emerald** and **Sapphire** jewels each have their own mod pool. Check them on [poe2db](https://poe2db.tw/us/Jewel).
+
+:::note[1.0 changes]
+- **Gone from jewels:** crit chance, attack speed for one weapon type (only plain attack speed now), weapon- and skill-specific crit damage, and chance to Bleed, Blind, Daze or inflict Incision.
+- **New:** crit damage bonus and "increased effect of ailments from crits" can roll on **every** jewel type, plus 16 new jewel mods and 14 new Time-Lost mods for the Duelist, Shadow and Warrior.
+- Most jewel mods have a **narrower range** of values.
+- **Radius jewels** (Time-Lost and uniques) have a **30% smaller radius**. This applies to existing jewels too.
+- The passive tree now has **63 jewel sockets**, behind notables instead of on the attribute paths.
+:::
 
 ## Cheap method
 
@@ -42,7 +50,7 @@ import ItemList from '../../../components/ItemList.astro';
 - <Item id="concentrated-liquid-isolation" />: **+1% maximum resistance**, one of the strongest jewel mods.
 - **Refined Catalysts** add quality that boosts one mod type on a jewel: <Item id="refined-flesh-catalyst" />, <Item id="refined-carapace-catalyst" />, <Item id="refined-sibilant-catalyst" />, <Item id="refined-reaver-catalyst" />, <Item id="refined-skittering-catalyst" /> and more. Click one to see what it boosts.
 - <Item id="preserved-cranium" /> desecrates a rare jewel. It's expensive, so high-end only.
-- **Diamond jewels:** 1 Sapphire + 1 Ruby + 1 Emerald at the Reforging Bench make a Diamond jewel that can roll from all three pools.
+- **Diamond jewels:** 1 Sapphire + 1 Ruby + 1 Emerald at the Forgemaster's Bench make a Diamond jewel that can roll from all three pools.
 
 ## Craft or buy?
 

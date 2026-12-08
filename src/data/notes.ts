@@ -53,8 +53,8 @@ export const notes: Record<string, ItemNote> = {
 		avoid: 'Last step only. Never Vaal an item you still want to craft on.',
 	},
 	'fracturing-orb': {
-		use: 'Locks 1 random mod permanently (item needs 4+ mods). Used to make "fractured bases" for repeat crafting.',
-		tip: 'With 4 mods you have a 1-in-4 chance to lock the one you want. Since 0.5 it only drops if you specialise for it on the Atlas tree, so it is expensive. Usually better to buy a fractured base.',
+		use: 'Locks 1 random mod permanently. In 1.0 the item needs 4+ mods that can be fractured (desecrated mods can\'t be). Used to make "fractured bases" for repeat crafting.',
+		tip: 'With 4 fracturable mods you have a 1-in-4 chance to lock the one you want. It is rare (in 0.5 it only dropped with Atlas specialisation), so it is expensive. Usually better to buy a fractured base.',
 	},
 	artificers: {
 		use: 'Adds a socket (weapons/armour) for a Rune, Soul Core or Idol.',
@@ -126,8 +126,8 @@ export const notes: Record<string, ItemNote> = {
 	'omen-of-the-ancients': {
 		use: 'Next Orb of Chance guarantees a unique, but a RANDOM unique of that item class, not necessarily the one you want.',
 	},
-	'omen-of-chaotic-quantity': { use: 'Re-rolls a Waystone while EXCLUDING pack-size mods (changed in 0.5: it used to guarantee them).' },
-	'omen-of-chaotic-rarity': { use: 'Re-rolls a Waystone while EXCLUDING item-rarity mods (changed in 0.5: it used to guarantee them).' },
-	'omen-of-chaotic-monsters': { use: 'Re-rolls a Waystone while EXCLUDING monster-rarity mods (more rare/magic monsters). Changed in 0.5.' },
-	'omen-of-chaotic-effectiveness': { use: 'Re-rolls a Waystone while EXCLUDING monster-effectiveness mods: a safer map for weaker characters.' },
+	'omen-of-chaotic-quantity': { use: 'No longer obtainable in 1.0. In 0.5 it re-rolled a Waystone while EXCLUDING pack-size mods.' },
+	'omen-of-chaotic-rarity': { use: 'No longer obtainable in 1.0. In 0.5 it re-rolled a Waystone while EXCLUDING item-rarity mods.' },
+	'omen-of-chaotic-monsters': { use: 'No longer obtainable in 1.0. In 0.5 it re-rolled a Waystone while EXCLUDING monster-rarity mods.' },
+	'omen-of-chaotic-effectiveness': { use: 'No longer obtainable in 1.0. In 0.5 it re-rolled a Waystone while EXCLUDING monster-effectiveness mods.' },
 };

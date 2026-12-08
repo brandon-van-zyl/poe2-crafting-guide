@@ -1,7 +1,7 @@
 ---
 title: Catalysts, sockets and fracturing
 description: Catalyst quality on jewellery and jewels, augment sockets, and how to use fractured bases.
-checked: '0.5'
+checked: '1.0'
 ---
 
 import Item from '../../../components/Item.astro';
@@ -11,7 +11,7 @@ import ItemCard from '../../../components/ItemCard.astro';
 
 ## Catalysts: quality for one type of mod
 
-Catalysts add <Term t="quality">quality</Term> that **boosts one type of mod**. Regular Catalysts go on **rings and amulets**. **Refined** Catalysts go on **jewels**. Applying a different Catalyst replaces the old quality type. Belts can't take Catalysts. In 0.5, Catalysts come only from the **Breach Genesis Tree**, so they're scarcer than they look.
+Catalysts add <Term t="quality">quality</Term> that **boosts one type of mod**. Regular Catalysts go on **rings and amulets**. **Refined** Catalysts go on **jewels**. Applying a different Catalyst replaces the old quality type. Belts can't take Catalysts. Catalysts come only from the **Breach Genesis Tree**, so they're scarcer than they look.
 
 They do two jobs:
 
@@ -41,13 +41,23 @@ This is worth it when the mod type you want is a small part of the pool, e.g. ca
 
 - **Cheap, flexible stats**: e.g. resistance Runes to patch a resist gap without re-crafting your item.
 - Do it **last**, once the item's mods are final.
-- **Flux Runes (new in 0.5)** convert your item's resistances: Blazing turns cold and lightning into fire, Chilling turns fire and lightning into cold, Crackling turns fire and cold into lightning, and Void turns all three into chaos. This is a cheap way to fix a lopsided resistance spread **without re-crafting**.
-- At the **Reforging Bench**, 3 runes of one type upgrade to the next tier (Lesser → normal → Greater).
+- At the **Forgemaster's Bench** (the Reforging Bench before 1.0), 3 runes of one type upgrade to the next tier (Lesser → normal → Greater).
+- 1.0 buffs many Runes on wands and staves (e.g. Desert, Glacial and Storm Runes now give 12–18% of damage as extra fire, cold or lightning) and on armour (Body Runes give more life). **Vision Runes** can no longer be obtained. Click a Rune for its current text.
 - Examples of what's possible: <Item id="tecrods-gaze" />, <Item id="amanamus-gaze" />, <Item id="idol-of-kraityn" />.
+
+## Fluxes: fix a lopsided resistance spread
+
+Fluxes are currency you use on a magic or rare item. Each one turns resistance mods into its element: **Blazing** (fire), **Chilling** (cold), **Crackling** (lightning) and **Void** (chaos).
+
+- **In 1.0** a Flux changes **one random** resistance mod, and it can't create a second mod of the same element. (In 0.5 it changed all of them at once.)
+- So a Blazing Flux on boots with cold + lightning resistance gives fire + one of the two, not fire + fire.
+- It's a cheap way to fix a lopsided resistance spread **without re-crafting**. They trade on the Currency Exchange.
 
 ## Fracturing: lock a mod forever
 
-<Item id="fracturing-orb" /> locks **one random mod** on a rare with 4+ mods. That mod can never be removed or changed. It's how people make **fractured bases** to craft on safely.
+<Item id="fracturing-orb" /> locks **one random mod** on a rare. That mod can never be removed or changed. It's how people make **fractured bases** to craft on safely.
+
+- **1.0:** the item needs at least **4 mods that can be fractured** (it used to be any 4 mods). **Desecrated mods can't be fractured**, so they don't count.
 
 <ItemCard
 	name="Fractured base example"
@@ -58,14 +68,14 @@ This is worth it when the mod type you want is a small part of the pool, e.g. ca
 />
 
 :::caution[Fracturing yourself is a gamble]
-With 4 mods, there's a 1-in-4 chance to lock the one you want, and a 3-in-4 chance to lock something you didn't want. It's usually **cheaper to buy** a fractured base with the right mod on trade (search "Fractured" + the mod).
+With 4 fracturable mods, there's a 1-in-4 chance to lock the one you want, and a 3-in-4 chance to lock something you didn't want. It's usually **cheaper to buy** a fractured base with the right mod on trade (search "Fractured" + the mod).
 :::
 
-## Recycling failed items: the Reforging Bench
+## Recycling failed items: the Forgemaster's Bench
 
-In 0.5, the Reforging Bench turns **3 items of the same base type and rarity** into **1 new unidentified item** of that base and rarity. The result has the **lowest item level** of the three.
+The Forgemaster's Bench (renamed from the Reforging Bench in 1.0) turns **3 items of the same base type and rarity** into **1 new unidentified item** of that base and rarity. The result has the **lowest item level** of the three.
 
 - Recycle failed boot or ring crafts here instead of vendoring them.
 - Jewels: 1 Sapphire + 1 Ruby + 1 Emerald make a **Diamond** jewel that can roll from all three mod pools.
 
-1.0 adds a separate **Reforging** system on top of this. See [Reforging (1.0)](../reforging/).
+The 1.0 league adds a separate **reforging** material on top of this. See [Reforging and 1.0 changes](../reforging/).

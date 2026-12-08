@@ -1,7 +1,8 @@
 ---
 title: Boots (movement speed + life + resistances)
 description: The most important armour craft. A league-start route, a mid-budget route, and a rescue for good boots without movement speed.
-checked: '0.5'
+checked: '1.0'
+pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -29,7 +30,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Step n={1} title="Get magic boots with movement speed">
 	The cheapest route is to **buy** magic boots with movement speed (plus a resistance if you can). Otherwise use <Item id="transmute" /> + <Item id="aug" /> on boots you find.
 	<Branch if="you have movement speed" kind="hit">go to step 2.</Branch>
-	<Branch if="no movement speed" kind="miss">move on to the next base. Don't Annul magic boots: it's too expensive in 0.5.</Branch>
+	<Branch if="no movement speed" kind="miss">move on to the next base. Don't Annul magic boots: Annuls cost far too much for that.</Branch>
 	<Branch if="you've used 5+ bases" kind="stop">stop. Buy magic movement speed boots on trade. They're cheap.</Branch>
 </Step>
 
@@ -42,7 +43,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Step n={3} title="Exalt the open slots">
 	Use regular <Item id="exalted" /> orbs. You want resistances. If an Exalt lands a junk **prefix**, that fills your prefixes, so every later Exalt must be a suffix. That works in your favour.
 	<Branch if="you have 2+ resistances" kind="hit">nice boots. Go to step 4 or stop.</Branch>
-	<Branch if="the suffixes are full and you have fewer than 2 resistances" kind="stop">stop. Wear them or sell them. Don't Chaos them. Three failed boots of the same base can be recycled at the Reforging Bench.</Branch>
+	<Branch if="the suffixes are full and you have fewer than 2 resistances" kind="stop">stop. Wear them or sell them. Don't Chaos them. Three failed boots of the same base can be recycled at the Forgemaster's Bench (called the Reforging Bench before 1.0).</Branch>
 </Step>
 
 <Step n={4} title="Optional: choose the last suffix">

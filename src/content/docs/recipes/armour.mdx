@@ -1,7 +1,8 @@
 ---
 title: Resistance-capping armour
 description: Body armour, helmet and gloves with life or energy shield plus resistances. A budget route and a high-end body armour route.
-checked: '0.5'
+checked: '1.0'
+pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -13,6 +14,12 @@ import ItemCard from '../../../components/ItemCard.astro';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 **Target:** your defence (life, or energy shield) as **prefixes**, and **resistances** as suffixes. This covers body armour, helmets and gloves. Boots have [their own page](../boots/).
+
+:::note[1.0 changes]
+- **Life on body armour is higher:** tier 1 is now **+225–250** (was +200–214), with the lower tiers raised to match.
+- **Gloves:** crit damage can no longer roll on gloves. Crit **chance** can now.
+- **Shields** are now three item classes: **Tower Shields**, **Crest Shields** and **Targes** (Targes give Parry instead of Raise Shield). Bucklers still count as shields.
+:::
 
 <ItemCard
 	name="Goal (life build)"
@@ -51,7 +58,7 @@ Skip to [Finish an item you already have](../finish-an-item/).
 </Step>
 
 <Step n={5} title="Fix the resistance spread (optional)">
-	Over-capped in one element and short in another? A **Flux Rune** in an augment socket converts resistances, e.g. Blazing turns cold and lightning into fire. See [sockets](../../tools/other/#sockets-runes-soul-cores-and-idols).
+	Over-capped in one element and short in another? A **Flux** (a currency you use on the item) turns a resistance into another element, e.g. a Blazing Flux makes fire resistance. In 1.0 it changes **one random** resistance mod and can't make a second mod of the same element. See [Fluxes](../../tools/other/#fluxes-fix-a-lopsided-resistance-spread).
 </Step>
 
 <Cost items={{ 'greater-essence-of-the-body': 1, 'omen-of-dextral-exaltation': '2-3', exalted: '2-4', 'omen-of-sinistral-necromancy': 1, 'preserved-rib': 1 }} note="Assumes a cheap magic base." />
