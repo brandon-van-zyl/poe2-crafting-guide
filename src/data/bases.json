@@ -173,12 +173,12 @@
 				"level": 61
 			},
 			{
-				"name": "Loaded Belt",
-				"level": 60
-			},
-			{
 				"name": "Utility Belt",
 				"level": 54
+			},
+			{
+				"name": "Heavy Belt",
+				"level": 50
 			}
 		],
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9HbmFzaGluZ1Nhc2giLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c996ea805c/GnashingSash.png"
@@ -203,16 +203,16 @@
 	"Amulet": {
 		"top": [
 			{
-				"name": "Scarlet Pendant",
-				"level": 60
-			},
-			{
-				"name": "Veridical Chain",
-				"level": 52
-			},
-			{
 				"name": "Absent Amulet",
 				"level": 50
+			},
+			{
+				"name": "Lament Amulet",
+				"level": 42
+			},
+			{
+				"name": "Portent Amulet",
+				"level": 42
 			}
 		],
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0Nob2lyT2ZUaGVTdG9ybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/59c9c7bfc8/ChoirOfTheStorm.png"
@@ -395,16 +395,16 @@
 	"Wand": {
 		"top": [
 			{
-				"name": "Twisted Wand",
-				"level": 65
-			},
-			{
-				"name": "Runic Fork",
-				"level": 65
-			},
-			{
 				"name": "Dueling Wand",
 				"level": 61
+			},
+			{
+				"name": "Primordial Wand",
+				"level": 57
+			},
+			{
+				"name": "Critical Wand",
+				"level": 54
 			}
 		],
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9VbmlxdWVzL1J1bmljRGl2aW5lciIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/df89e6455f/RunicDiviner.png"
@@ -412,16 +412,16 @@
 	"Staff": {
 		"top": [
 			{
-				"name": "Permafrost Staff",
-				"level": 75
-			},
-			{
-				"name": "Reflecting Staff",
-				"level": 70
-			},
-			{
 				"name": "Ravenous Staff",
 				"level": 65
+			},
+			{
+				"name": "Dark Staff",
+				"level": 61
+			},
+			{
+				"name": "Sanctified Staff",
+				"level": 58
 			}
 		],
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9XaGlzcGVyaW5nSWNlIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e3d38c03c8/WhisperingIce.png"
@@ -543,16 +543,16 @@
 	"Two Hand Sword": {
 		"top": [
 			{
-				"name": "Primordial Blade",
-				"level": 90
-			},
-			{
 				"name": "Balanced Longsword",
 				"level": 79
 			},
 			{
 				"name": "Tyrant Blade",
 				"level": 78
+			},
+			{
+				"name": "Khanda",
+				"level": 77
 			}
 		],
 		"icon": null

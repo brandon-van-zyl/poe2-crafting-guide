@@ -2,7 +2,6 @@
 title: Waystones
 description: How Waystone mods and bonuses work, which mods to avoid for your build, and a cheap and a juiced rolling routine (no Omens needed in 1.0).
 checked: '1.0'
-pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -13,13 +12,13 @@ import ItemList from '../../../components/ItemList.astro';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 :::caution[1.0 rebuilt the core Atlas tree]
-The core Atlas passive tree now takes **75 points** to finish, with the old bonuses merged into fewer nodes. Core-tree passive names on this page are from 0.5, so look for the same effect under a new name. The notes don't mention changes to the league-mechanic trees (Breach, Delirium, Ritual…).
+The core Atlas passive tree now takes **75 points** to finish, with the old bonuses merged into fewer nodes. Passive names on this page are the 1.0 names. Core Atlas points now come only from fortress maps with icons and from quest objectives, and league pinnacle bosses give **3** points for their league tree (was 6; Expedition unchanged).
 :::
 
 ## How Waystones work
 
-- **Tiers:** T1 (area level 65) up to **T16** (area level 80). The final map boss can drop a Waystone one tier higher than the map, and the Forgemaster's Bench turns 3 Waystones of one tier into 1 of the next tier. The Citadels need T15+.
-- **Mods:** magic Waystones get 1–2 mods (1 prefix + 1 suffix), rares up to **6** (3 prefixes + 3 suffixes). Both prefixes and suffixes mix monster buffs and player penalties, so read each mod.
+- **Tiers:** T1 (area level 65) up to **T16** (area level 80). Only the final Powerful Map Boss of a map can drop a Waystone one tier higher than the map, and the Forgemaster's Bench turns 3 Waystones of one tier into 1 of the next (up to T15). The Citadels need T15+.
+- **Mods:** magic Waystones get 1–2 mods (1 prefix + 1 suffix), rares up to **6** (3 prefixes + 3 suffixes). **Prefixes** are all monster buffs (damage, crit, life, penetration…). **Suffixes** mix monster buffs with player penalties and ground effects, so read each suffix.
 - **More mods = more reward, fewer revives.** And **6 mods unlock all 3 Tablet slots**. See [Tablets](../tablets/).
 - Waystones must be **identified** before the Map Device will take them. Since 1.0, hovering one shows the **monster level** of the map.
 - **Conquerors of Wraeclast (1.0 league):** your **Commanders** can run maps for you. Give them troops and Waystones and they clear maps and collect the rewards.
@@ -35,7 +34,7 @@ Each normal Waystone mod adds **Waystone Drop Chance** (+10–25%), plus **one**
 | **Monster Rarity** | More magic and rare monsters, and more mods on rares |
 | **Monster Effectiveness** | More item quantity and XP (halved in 0.5) |
 
-Hover the Waystone to see its totals. What you push depends on your farm. See [Juice by farm strategy](../strategies/).
+Hover the Waystone to see its totals. Atlas boosts: *Patriarch's Power* gives your Waystone's mods 3% more effect per Tablet in the map, *The Journey Ahead* lets you pick 10% Pack Size, 25% Effectiveness or 15% Item Rarity, and Doryani's *Improved Calibration* gives 25% more effect to the Waystone's prefixes or its suffixes. What you push depends on your farm. See [Juice by farm strategy](../strategies/).
 
 ## Mods to avoid for your build
 
@@ -47,12 +46,12 @@ PoE2 has no "reflect" mods, but these can brick a build. **Chaos** them off (one
 | Players have less Recovery Rate of Life and Energy Shield | Leech/regen/recharge builds (PoE2's "no regen") |
 | less Cooldown Recovery Rate | Builds that rely on cooldown skills |
 | reduced Flask Charges | Flask-dependent builds |
-| Curses: Enfeeble, Temporal Chains, Elemental Weakness | Low-damage or slow builds |
+| less effect of Curses on Monsters | Curse builds |
 | Monster damage penetrates Elemental Resistances | Squishy builds |
 | Ignited, Chilled or Shocked ground | Melee and slow builds |
 | Monsters take reduced extra damage from Critical Hits | Crit builds |
 | increased Stun / Ailment threshold | Stun or ailment builds |
-| Monster Elemental Resistances / Energy Shield | Elemental builds |
+| Monster Elemental Resistances | Elemental builds |
 
 ## The Waystone Omens are gone (1.0)
 
@@ -75,7 +74,7 @@ PoE2 has no "reflect" mods, but these can brick a build. **Chaos** them off (one
 	<Item id="vaal" /> last. It corrupts the Waystone with an unpredictable result (a corrupted Waystone can end up with up to 8 mods). You can't modify it afterwards, so only do it to Waystones you'd run anyway.
 </Step>
 
-<Cost items={{ alch: 1, exalted: '2-3' }} note="Per Waystone." />
+<Cost items={{ alch: 1, exalted: 2 }} note="Per Waystone. Alchemy gives 4 mods, so 2 Exalts reach 6 (3 if you went Transmute → Augment → Regal)." />
 
 :::tip[Never use Greater or Perfect orbs on Waystones]
 All Waystone mods are level 1, so the higher-tier orbs do nothing extra. You'd pay more for the same result.

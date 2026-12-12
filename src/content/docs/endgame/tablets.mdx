@@ -2,7 +2,6 @@
 title: Tablets
 description: Precursor Tablets. How they slot into maps, the tablet types, which mods matter, and a cheap crafting routine.
 checked: '1.0'
-pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -12,17 +11,17 @@ import Branch from '../../../components/Branch.astro';
 import Cost from '../../../components/Cost.astro';
 
 :::caution[Towers don't hold Tablets any more]
-Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Guides that say "socket Tablets in towers" are out of date. (Since 0.5, Atlas points come from maps inside the fortress, not from towers.)
+Since 0.3.1, Tablets go **into the Map Device with your Waystone**. Guides that say "socket Tablets in towers" are out of date. (Since 1.0, core Atlas points come only from fortress maps with icons and from quest objectives.)
 :::
 
 :::caution[1.0 rebuilt the core Atlas tree]
-The core Atlas passive tree now takes **75 points** to finish, with the old bonuses merged into fewer nodes. Core-tree passive names on this page are from 0.5, so look for the same effect under a new name. The notes don't mention changes to the league-mechanic trees (Breach, Delirium, Ritual…).
+The core Atlas passive tree now takes **75 points** to finish, with the old bonuses merged into fewer nodes. Passive names on this page are the 1.0 names. Core Atlas points now come only from fortress maps with icons and from quest objectives, and league pinnacle bosses give **3** points for their league tree (was 6; Expedition unchanged).
 :::
 
 ## How Tablets work
 
-- **Up to 3 Tablet slots per map.** You get more slots the more mods the Waystone has: **6 mods opens all 3**. In 0.5, City maps could get a 4th slot from the *Industrial Improvements* Atlas passive. Developer interviews say this is gone in 1.0, but the patch notes don't confirm it: see [1.0 changes](../../tools/reforging/).
-- **10 uses each.** Every map run with the Tablet uses one. The *Curiously Durable Stone* passive gives a chance not to use one.
+- **Up to 3 Tablet slots per map.** You get more slots the more mods the Waystone has: **6 mods opens all 3**. City maps can get a **4th slot** from the *History of the Precursors* Atlas passive: one of its choices is "An additional Tablet may be used", at the cost of 25% reduced effect of Tablet mods.
+- **10 uses each.** Every map run with the Tablet uses one. The *Divine Power* passive gives an 8% chance not to use one.
 - **Stacking (new in 0.5):** several Tablets of the **same type** give more of that mechanic. Empty slots add random league content instead. Fill every slot and you get **only** what your Tablets add.
 - Not usable on Unique Maps.
 
@@ -51,11 +50,11 @@ The core Atlas passive tree now takes **75 points** to finish, with the old bonu
 
 **Suffixes** are where each type gets specific. The best one for each farm is in [Juice by farm strategy](../strategies/). Generic good suffixes:
 - **30–40% increased Waystones found**, to keep your maps sustained. Since 1.0 this no longer raises the drop chance of **Crisis Fragments** and **Origin** fragments (Waystone-found mods on the Waystone itself still do).
-- **1–2 additional random map modifiers**
+- **1 additional random map modifier** (was 1–2 before 1.0)
 
 ## Crafting Tablets
 
-Tablets are **magic** (1 prefix + 1 suffix) unless you've taken the Atlas notables **Reverse Transcription** and **Partial Translation**. Each says "Your Tablets may be upgraded to Rare and have +1 Maximum Modifier". With both, rare Tablets go up to **4 mods**.
+Tablets are **magic** (1 prefix + 1 suffix) unless you've taken the Atlas notables **Divine Power** and **Environment of the Exceptional**. Each says "Your Tablets may be upgraded to Rare and have +1 Maximum Modifier". With both, rare Tablets go up to **4 mods**.
 
 <Step n={1} title="Identify and sort">
 	<Item id="wisdom" /> to identify. Keep the Tablets of the type you farm.
@@ -80,7 +79,7 @@ Tablets are **magic** (1 prefix + 1 suffix) unless you've taken the Atlas notabl
 
 | Source | Bonus |
 | --- | --- |
-| Tablet Effect passives (3 small nodes) | +5% each |
-| Controlled Climates | +5% per Tablet in the map |
-| City biome Tablet Effect nodes | 8% per node (about 24% total) |
-| Hilda's Ancient Inscriptions | +8% per **different** Tablet type |
+| *Matriarch's Power* (Atlas passive) | +5% per Tablet in the map |
+| Hilda's *Ancient Inscriptions* (Atlas Master) | +8% per **different** Tablet type |
+| Jado's *Partial Translations* (Atlas Master) | A random 0–40% |
+| *History of the Precursors* 4th-slot choice | −25% (the price of the extra slot) |

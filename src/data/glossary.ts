@@ -16,7 +16,7 @@ export const glossary = {
 	prefix: {
 		title: 'Prefixes and suffixes',
 		body: `<p>Every explicit mod is either a <b>prefix</b> or a <b>suffix</b>. A rare holds at most <b>3 of each</b> (rare jewels hold fewer).</p>
-<p>Rough rule: <b>prefixes</b> are "big numbers" (flat life, % physical damage, flat damage, ES/armour/evasion, movement speed on boots). <b>Suffixes</b> are "utility" (resistances, attributes, attack/cast speed, crit, +levels on some items).</p>
+<p>Rough rule: <b>prefixes</b> are "big numbers" (flat life, % physical damage, flat damage, ES/armour/evasion, movement speed on boots). <b>Suffixes</b> are "utility" (resistances, attributes, attack/cast speed, crit, +levels on most items). Since 1.0, +spell levels on wands, staves and foci and +minion levels on sceptres are prefixes.</p>
 <p>This split is the key to target crafting: once one side is full, an Exalt can only roll on the other side, and Omens let you pick a side directly.</p>`,
 		link: { href: 'https://www.poe2wiki.net/wiki/Modifier', label: 'Modifier page on poe2wiki ↗' },
 	},

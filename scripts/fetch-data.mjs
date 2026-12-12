@@ -94,6 +94,33 @@ async function fetchRepoeDescriptions() {
 	return out;
 }
 
+/** Rune / Soul Core / Idol name -> ["Martial Weapon: …", "Armour: …"], from the RePoE game-data export. */
+async function fetchRepoeAugments() {
+	const get = async (file) => {
+		const res = await fetch(`https://repoe-fork.github.io/poe2/${file}`, { headers: UA, signal: AbortSignal.timeout(60_000) });
+		if (!res.ok) throw new Error(`RePoE ${file} ${res.status}`);
+		return res.json();
+	};
+	const [augments, bases] = await Promise.all([get('augments.min.json'), get('base_items.min.json')]);
+	const clean = (s) => s.replace(/\[([^\]|]+)\|([^\]]+)\]/g, '$2').replace(/\[([^\]]+)\]/g, '$1').replace(/\s*\n\s*/g, ' ');
+	// Same order poe2scout used, so existing chips don't reshuffle.
+	const order = ['Martial Weapon', 'Wand or Staff', 'Armour'];
+	const rank = (t) => (order.includes(t) ? order.indexOf(t) : order.length);
+	const out = {};
+	for (const [id, a] of Object.entries(augments)) {
+		const name = bases[id]?.release_state === 'released' ? bases[id].name : null;
+		if (!name || !a.categories) continue;
+		// One line per target, labelled like the game ("Bows: …", "All Equipment: …").
+		out[name] = Object.entries(a.categories)
+			.filter(([, c]) => c.stat_text?.length)
+			.flatMap(([key, c]) => [c.target ?? key].flat().map((t) => ({ target: clean(t), text: c.stat_text.map(clean).join(', ') })))
+			.sort((x, y) => rank(x.target) - rank(y.target))
+			.map((c) => `${c.target}: ${c.text}`);
+	}
+	if (Object.keys(out).length < 50) throw new Error('RePoE returned too few augments');
+	return out;
+}
+
 // Item classes that get a card on the "Sell, flip or salvage" page (RePoE item_class names).
 const CARD_CLASSES = [
 	'Boots', 'Gloves', 'Helmet', 'Body Armour', 'Buckler', 'Focus', 'Quiver', 'Belt', 'Ring', 'Amulet',
@@ -112,7 +139,8 @@ async function fetchRepoeClasses() {
 		signal: AbortSignal.timeout(60_000),
 	});
 	if (!res.ok) throw new Error(`RePoE ${res.status}`);
-	const all = Object.values(await res.json());
+	// Keep the metadata id: bases that only exist for a unique (e.g. 1.0's Primordial Blade) have "Unique" in it.
+	const all = Object.entries(await res.json()).map(([id, b]) => ({ ...b, uniqueOnly: /Unique/.test(id) }));
 	const top = {};
 	const baseClass = {};
 	for (const cls of CARD_CLASSES) {
@@ -125,11 +153,12 @@ async function fetchRepoeClasses() {
 				!/^Rune(mastered|forged) /.test(b.name),
 		);
 		for (const b of bases) baseClass[b.name] = cls;
-		// "Top" = within 2 levels of the highest base, highest first (armour has one per defence type at the top),
-		// and always at least 3, so one outlier (e.g. 1.0's level-90 Primordial Blade) doesn't hide the rest.
-		const best = Math.max(...bases.map((b) => b.drop_level));
+		// "Top" = craftable bases within 2 levels of the highest, highest first (armour has one per defence type at
+		// the top), and always at least 3 so one outlier doesn't hide the rest.
+		const craftable = bases.filter((b) => !b.uniqueOnly);
+		const best = Math.max(...craftable.map((b) => b.drop_level));
 		const seen = new Set();
-		top[cls] = bases
+		top[cls] = craftable
 			.sort((a, b) => b.drop_level - a.drop_level)
 			.filter((b) => !seen.has(b.name) && seen.add(b.name))
 			.filter((b, i) => b.drop_level >= best - 2 || i < 3)
@@ -215,6 +244,12 @@ async function main() {
 
 	const repoe = await cached('repoe-descriptions', 20, fetchRepoeDescriptions, gameVersion);
 	const essences = await cached('poe2db-essences', 20, fetchPoe2dbEssences, gameVersion);
+	const augments = await cached('repoe-augments', 20, fetchRepoeAugments, gameVersion);
+	// Current-patch text wins over poe2scout's, which can lag a patch behind.
+	const freshText = (name, category, effect) =>
+		essences[name] ??
+		(augments[name] && [...effect.filter((l) => /^Place into/.test(l)), ...augments[name]]) ??
+		(TEXT_CATEGORIES.has(category) && repoe[name] ? [repoe[name], ...effect.slice(1)] : effect);
 
 	// Bases come from the game files, so update them even when poe2scout has no prices yet
 	// (e.g. the first days of a new league).
@@ -236,9 +271,7 @@ async function main() {
 		}
 		for (const r of rows) {
 			const meta = r.ItemMetadata ?? {};
-			let effect = (meta.effect ?? []).map((l) => l.replace(/\s*\n\s*/g, ' '));
-			if (essences[r.Text]) effect = essences[r.Text];
-			else if (TEXT_CATEGORIES.has(category) && repoe[r.Text]) effect = [repoe[r.Text], ...effect.slice(1)];
+			const effect = freshText(r.Text, category, (meta.effect ?? []).map((l) => l.replace(/\s*\n\s*/g, ' ')));
 			items[r.ApiId] = {
 				name: r.Text,
 				category,
@@ -257,8 +290,8 @@ async function main() {
 		const old = JSON.parse(await readFile(itemsPath, 'utf8'));
 		let updated = 0;
 		for (const v of Object.values(old)) {
-			const effect = essences[v.name] ?? (TEXT_CATEGORIES.has(v.category) && repoe[v.name] ? [repoe[v.name], ...v.effect.slice(1)] : null);
-			if (effect && JSON.stringify(effect) !== JSON.stringify(v.effect)) {
+			const effect = freshText(v.name, v.category, v.effect);
+			if (JSON.stringify(effect) !== JSON.stringify(v.effect)) {
 				v.effect = effect;
 				updated++;
 			}

@@ -19,7 +19,7 @@ npm run dev          # http://localhost:4321
 | What | Where it comes from | How it updates |
 | --- | --- | --- |
 | Currency icons, prices | [poe2scout API](https://api.poe2scout.com/swagger/index.html) | `scripts/fetch-data.mjs` runs before every build. The deploy workflow rebuilds every 3 hours. |
-| In-game item text | [RePoE](https://repoe-fork.github.io/poe2/) game-data export, poe2scout as fallback | Re-downloaded daily, and immediately when the game version changes |
+| In-game item text | [RePoE](https://repoe-fork.github.io/poe2/) game-data export (currency descriptions, and Rune / Soul Core / Idol stats from `augments`), poe2scout as fallback | Re-downloaded daily, and immediately when the game version changes |
 | Essence values per slot | [poe2db Essence page](https://poe2db.tw/us/Essence) | Same as above |
 | Chanceable uniques table (with break-even odds) | poe2scout API | Every build |
 | Live game version | [RePoE `version.txt`](https://repoe-fork.github.io/poe2/version.txt) → `src/data/game.json` | Every build |
@@ -28,7 +28,7 @@ npm run dev          # http://localhost:4321
 
 If the API is down, the last committed `src/data/*.json` is used, so the build never breaks.
 
-**League:** the price script picks `Conquerors of Wraeclast` (1.0) once poe2scout lists it, otherwise the biggest current softcore league. To force a league, set the repository variable `POE2_LEAGUE` (Settings → Secrets and variables → Actions → Variables), or run the workflow by hand with the league input.
+**League:** the price script picks `Conquerors of Wraeclast` (1.0) once poe2scout lists it, otherwise the biggest current softcore league. To force a league, set the repository variable `POE2_LEAGUE` (Settings → Secrets and variables → Actions → Variables), or run the workflow by hand with the league input. In the first days of a league poe2scout lists it with no prices: the script then keeps the old prices (still labelled with the old league) and refreshes only the bases and item text from the game files.
 
 ## After a patch
 
@@ -41,7 +41,7 @@ Item text, Essence values and prices update themselves. Only the hand-written ad
 
 **Updating before a patch goes live:** when the patch notes are out but the game files aren't, set `checked` to the new patch anyway. The badge turns blue ("updated from the patch notes"). Add `pendingData: true` to pages whose numbers came from the notes: once the game files reach that patch, those pages turn orange again until you confirm the numbers and remove the flag. The build log also lists cheat-sheet item classes that have no bases in the game data yet (`no bases in the game data for: …`).
 
-**1.0 status:** every page was updated from the official 1.0 notes on Dec 8. Still to do after launch: confirm the numbers on the `pendingData` pages, the real class names for the shield split and the new swords, daggers and traps, and the new core Atlas passive names.
+**1.0 status:** every page was checked against the 1.0 game files (RePoE 1.0.0.2.4) on Dec 12, and no page has `pendingData` any more. Prices still show the last league until poe2scout lists 1.0 prices; the 3-hourly build picks them up by itself.
 
 ## Writing content
 

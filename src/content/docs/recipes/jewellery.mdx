@@ -2,7 +2,6 @@
 title: Rings, amulets and belts
 description: Resistances, life, attributes and +skill levels, with the Catalyst trick for rings and amulets.
 checked: '1.0'
-pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
@@ -16,8 +15,8 @@ Jewellery is where most of your **resistances** and **attributes** come from. Us
 
 :::note[1.0 changes]
 - **Bigger damage mods:** tier 1 spell damage on amulets is now **39–45%** (was 27–30%). Fire, cold, lightning and chaos damage on rings is now **35–40%** (was 27–30%).
-- **Less cast speed:** tier 1 on rings and amulets is now **21–24%** (was 25–28%).
-- **Belts:** a new prefix gives your flasks up to **+0.56–0.62 charges per second**, and belt implicits now give **+1–2 charm slots** (was +1–3). You can have up to 6 charm slots in total.
+- **Less cast speed:** tier 1 is now **21–24%** on amulets (was 25–28%) and **19–20%** on rings (was 22–24%).
+- **Belts:** a new prefix gives your flasks up to **+0.57–0.62 charges per second**, and belt implicits now give **+1–2 charm slots** (was +1–3). You can have up to 6 charm slots in total.
 :::
 
 <Tabs>
@@ -49,7 +48,7 @@ Jewellery is where most of your **resistances** and **attributes** come from. Us
 </Step>
 
 :::caution[Life on rings]
-The **Greater** Essence of the Body doesn't list rings (the normal one does, at +70–84). For life on rings, either have it on the magic base or use a normal <Item id="essence-of-the-body" />.
+The **Greater** Essence of the Body doesn't list rings (the normal one does, at +80–99). For life on rings, either have it on the magic base or use a normal <Item id="essence-of-the-body" />.
 :::
 
 <Cost items={{ 'greater-essence-of-insulation': 1, 'flesh-catalyst': '5-10', 'omen-of-catalysing-exaltation': 1, 'omen-of-dextral-exaltation': 1, exalted: '3-5', 'preserved-collarbone': 1 }} />
@@ -64,7 +63,7 @@ The **Greater** Essence of the Body doesn't list rings (the normal one does, at 
 </Step>
 
 <Step n={2} title="Essence">
-	<Item id="greater-essence-of-the-body" /> (+85–99 life on amulets), or a resistance Essence if you need resistances more.
+	<Item id="greater-essence-of-the-body" /> (+100–119 life on amulets), or a resistance Essence if you need resistances more.
 </Step>
 
 <Step n={3} title="Exalt with side Omens, then desecrate the last slot">
@@ -84,7 +83,7 @@ The **Greater** Essence of the Body doesn't list rings (the normal one does, at 
 	<Item id="transmute" /> + <Item id="aug" /> until you get a resistance, or a useful prefix such as flat armour.
 </Step>
 <Step n={2} title="Life Essence">
-	<Item id="greater-essence-of-the-body" /> (+100–119 life on belts).
+	<Item id="greater-essence-of-the-body" /> (+120–139 life on belts).
 </Step>
 <Step n={3} title="Resistances">
 	<Item id="omen-of-dextral-exaltation" /> + <Item id="exalted" /> per open suffix.

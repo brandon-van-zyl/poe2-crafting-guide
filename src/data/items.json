@@ -14,7 +14,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRGV4UnVuZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3ee44be1ec/DexRune.png",
 		"description": "Place into an empty Augment Socket in any Equipment to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"All Equipment: +8 to Dexterity"
+			"All Equipment: +9 to Dexterity"
 		]
 	},
 	"alch": {
@@ -50,9 +50,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL0FtYW5hbXVzR2F6ZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9e3a9fa3f4/AmanamusGaze.png",
 		"description": "Place into an empty Augment Socket in an Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Helmets: Remove a Damaging Ailment when you use a Command Skill",
 			"Body Armours: +2 to Armour per 1 Spirit",
-			"Boots: 1% increased Movement Speed per 15 Spirit, up to a maximum of 40% Other Modifiers to Movement Speed except for Sprinting do not apply"
+			"Boots: 1% increased Movement Speed per 15 Spirit, up to a maximum of 40% Other Modifiers to Movement Speed except for Sprinting do not apply",
+			"Helmets: Remove a Damaging Ailment when you use a Command Skill"
 		]
 	},
 	"ancient-collarbone": {
@@ -264,7 +264,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmU2IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/40d09085d9/EndgameRune6.png",
 		"description": "Place into an empty Augment Socket in a  Quarterstaff to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Quarterstaves: 50% increased Immobilisation buildup"
+			"Quarterstaves: 50% increased Immobilisation Buildup"
 		]
 	},
 	"ancient-rune-of-decay": {
@@ -300,7 +300,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUyIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b6f2703d44/EndgameRune2.png",
 		"description": "Place into an empty Augment Socket in a Buckler to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Bucklers: 30% increased Parried Debuff Magnitude"
+			"Parrying Shields: 30% increased Parried Debuff Magnitude"
 		]
 	},
 	"ancient-rune-of-prowess": {
@@ -336,7 +336,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUxIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dcc58f87ca/EndgameRune1.png",
 		"description": "Place into an empty Augment Socket in a Bow to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Bows: +50% Surpassing chance to fire an additional Arrow"
+			"Bows: Bow Attacks have +50% Surpassing chance to fire an additional Projectile"
 		]
 	},
 	"ancient-rune-of-the-horde": {
@@ -354,7 +354,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7d72092c17/EndgameRune3.png",
 		"description": "Place into an empty Augment Socket in a Two Hand Mace to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Two Hand Maces: 10% chance for Slam Skills you use yourself to cause an additional Aftershock"
+			"Two Hand Maces: 10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
 		]
 	},
 	"ancient-rune-of-witchcraft": {
@@ -406,8 +406,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlRW5lcmd5U2hpZWxkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/0fada2a7ed/NewSoulCoreEnergyShield.png",
 		"description": "Place into an empty Augment Socket in a Body Armour or a Focus to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Body Armours: 30% faster start of Energy Shield Recharge",
-			"Foci: 30% faster start of Energy Shield Recharge"
+			"Body Armours: 40% increased Energy Shield from Equipped Focus",
+			"Foci: 30% increased Energy Shield from Equipped Body Armour"
 		]
 	},
 	"aug": {
@@ -443,9 +443,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/918e2ae919/LifeRune.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 2.5% of Physical Damage as Life",
-			"Wand or Staff: +30 to maximum Energy Shield",
-			"Armour: +30 to maximum Life"
+			"Martial Weapon: Leeches 6% of Physical Damage as Life",
+			"Wand or Staff: +45 to maximum Energy Shield",
+			"Armour: +60 to maximum Life"
 		]
 	},
 	"breath-of-aldur": {
@@ -531,7 +531,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlUHJvamVjdGlsZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/772b0ae099/NewSoulCoreProjectile.png",
 		"description": "Place into an empty Augment Socket in a Bow to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Bows: 20% increased Projectile Speed"
+			"Bows: Projectiles have 20% chance to Chain an additional time from terrain"
 		]
 	},
 	"citaqualotls-soul-core-of-foulness": {
@@ -594,7 +594,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEwIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/db40c6e8bb/NewRune10.png",
 		"description": "Place into an empty Augment Socket in a Body Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Body Armours: 50% increased Energy Shield Recharge Rate"
+			"Body Armours: 30% increased Energy Shield Recharge Rate"
 		]
 	},
 	"craiceanns-rune-of-warding": {
@@ -622,8 +622,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 7 to 11 Fire Damage",
-			"Wand or Staff: Gain 8% of Damage as Extra Fire Damage",
-			"Armour: +12% to Fire Resistance"
+			"Wand or Staff: Gain 14% of Damage as Extra Fire Damage",
+			"Armour: +14% to Fire Resistance"
 		]
 	},
 	"diluted-liquid-greed": {
@@ -948,8 +948,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlVGltZVNsb3ciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5d5bc33c2e/NewSoulCoreTimeSlow.png",
 		"description": "Place into an empty Augment Socket in a pair of Boots or a Helmet to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Boots: 12% increased speed of Recoup Effects",
-			"Helmets: 8% of Damage taken Recouped as Life"
+			"Boots: 15% increased speed of Recoup Effects",
+			"Helmets: 10% of Damage taken Recouped as Life"
 		]
 	},
 	"etcher": {
@@ -1059,8 +1059,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 6 to 10 Cold Damage",
-			"Wand or Staff: Gain 8% of Damage as Extra Cold Damage",
-			"Armour: +12% to Cold Resistance"
+			"Wand or Staff: Gain 14% of Damage as Extra Cold Damage",
+			"Armour: +14% to Cold Resistance"
 		]
 	},
 	"gnawed-collarbone": {
@@ -1096,7 +1096,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRGV4UnVuZVRpZXIzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/514d7f1229/DexRuneTier3.png",
 		"description": "Place into an empty Augment Socket in any Equipment to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"All Equipment: +10 to Dexterity"
+			"All Equipment: +12 to Dexterity"
 		]
 	},
 	"greater-body-rune": {
@@ -1105,9 +1105,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/195c86b385/LifeRuneTier2.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 3% of Physical Damage as Life",
-			"Wand or Staff: +35 to maximum Energy Shield",
-			"Armour: +40 to maximum Life"
+			"Martial Weapon: Leeches 7% of Physical Damage as Life",
+			"Wand or Staff: +60 to maximum Energy Shield",
+			"Armour: +75 to maximum Life"
 		]
 	},
 	"greater-chaos-orb": {
@@ -1135,8 +1135,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 13 to 16 Fire Damage",
-			"Wand or Staff: Gain 10% of Damage as Extra Fire Damage",
-			"Armour: +14% to Fire Resistance"
+			"Wand or Staff: Gain 16% of Damage as Extra Fire Damage",
+			"Armour: +18% to Fire Resistance"
 		]
 	},
 	"greater-essence-of-abrasion": {
@@ -1357,8 +1357,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 9 to 15 Cold Damage",
-			"Wand or Staff: Gain 10% of Damage as Extra Cold Damage",
-			"Armour: +14% to Cold Resistance"
+			"Wand or Staff: Gain 16% of Damage as Extra Cold Damage",
+			"Armour: +18% to Cold Resistance"
 		]
 	},
 	"greater-inspiration-rune": {
@@ -1367,8 +1367,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJlY292ZXJ5UnVuZVRpZXIyIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f58209b774/ManaRecoveryRuneTier2.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Gain 24 Mana per enemy killed",
-			"Wand or Staff: 24% increased Mana Regeneration Rate",
+			"Martial Weapon: Gain 30 Mana per enemy killed",
+			"Wand or Staff: 30% increased Mana Regeneration Rate",
 			"Armour: 18% increased Mana Regeneration Rate"
 		]
 	},
@@ -1379,7 +1379,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: 18% increased Physical Damage",
-			"Wand or Staff: 30% increased Spell Damage",
+			"Wand or Staff: 50% increased Spell Damage",
 			"Armour: 18% increased Armour, Evasion and Energy Shield"
 		]
 	},
@@ -1398,9 +1398,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJ1bmVUaWVyMiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f8eaf6fa89/ManaRuneTier2.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 2.5% of Physical Damage as Mana",
-			"Wand or Staff: +50 to maximum Mana",
-			"Armour: +35 to maximum Mana"
+			"Martial Weapon: Leeches 7% of Physical Damage as Mana",
+			"Wand or Staff: +75 to maximum Mana",
+			"Armour: +40 to maximum Mana"
 		]
 	},
 	"greater-orb-of-augmentation": {
@@ -1427,9 +1427,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJlY292ZXJ5UnVuZVRpZXIyIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ddac4fc77a/LifeRecoveryRuneTier2.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Gain 30 Life per enemy killed",
-			"Wand or Staff: 18% increased Energy Shield Recharge Rate",
-			"Armour: Regenerate 0.35% of maximum Life per second"
+			"Martial Weapon: Gain 35 Life per enemy killed",
+			"Wand or Staff: 10% increased Energy Shield Recharge Rate",
+			"Armour: Regenerate 0.45% of maximum Life per second"
 		]
 	},
 	"greater-regal-orb": {
@@ -1447,7 +1447,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvSW50UnVuZVRpZXIzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d640ddc116/IntRuneTier3.png",
 		"description": "Place into an empty Augment Socket in any Equipment to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"All Equipment: +10 to Intelligence"
+			"All Equipment: +12 to Intelligence"
 		]
 	},
 	"greater-robust-rune": {
@@ -1456,7 +1456,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvU3RyZW5ndGhSdW5lVGllcjMiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8d1c5dab7/StrengthRuneTier3.png",
 		"description": "Place into an empty Augment Socket in any Equipment to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"All Equipment: +10 to Strength"
+			"All Equipment: +12 to Strength"
 		]
 	},
 	"greater-rune-of-alacrity": {
@@ -1475,7 +1475,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVNwZWNpYWwxIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ce7ac3211c/LightningRuneSpecial1.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Minions gain 10% of their Physical Damage as Extra Lightning Damage",
+			"Martial Weapon: Minions Gain 10% of their Physical Damage as Extra Lightning Damage",
 			"Armour: Minions take 10% of Physical Damage as Lightning Damage"
 		]
 	},
@@ -1505,9 +1505,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvU3R1blJ1bmVUaWVyMiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a4fbf63edc/StunRuneTier2.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Causes 30% increased Stun Buildup",
-			"Wand or Staff: Gain additional Stun Threshold equal to 14% of maximum Energy Shield",
-			"Armour: +80 to Stun Threshold"
+			"Martial Weapon: Causes 40% increased Stun Buildup",
+			"Wand or Staff: Add 14% of maximum Energy Shield to your Stun Threshold",
+			"Armour: +110 to Stun and Ailment Threshold"
 		]
 	},
 	"greater-storm-rune": {
@@ -1517,8 +1517,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 1 to 30 Lightning Damage",
-			"Wand or Staff: Gain 10% of Damage as Extra Lightning Damage",
-			"Armour: +14% to Lightning Resistance"
+			"Wand or Staff: Gain 16% of Damage as Extra Lightning Damage",
+			"Armour: +18% to Lightning Resistance"
 		]
 	},
 	"greater-vision-rune": {
@@ -1527,9 +1527,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQWNjdXJhY3lSdW5lVGllcjIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c4e7964c3c/AccuracyRuneTier2.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: +110 to Accuracy Rating",
+			"Martial Weapon: +120 to Accuracy Rating",
 			"Wand or Staff: 24% increased Critical Hit Chance for Spells",
-			"Armour: 12% increased Life and Mana Recovery from Flasks"
+			"Armour: 16% increased Life and Mana Recovery from Flasks"
 		]
 	},
 	"greater-ward-rune": {
@@ -1592,7 +1592,8 @@
 		"description": "Place into an empty Augment Socket in a Helmet or Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in a Helmet or Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"Sceptres: When you generate a Power Charge, Allies in your Presence generate that Charge instead"
+			"Helmets: 15% chance when you gain a Power Charge to gain an additional Power Charge",
+			"Sceptres: If you would gain a Power Charge, Allies in your Presence gain that Charge instead"
 		]
 	},
 	"idol-of-eramir": {
@@ -1602,6 +1603,7 @@
 		"description": "Place into an empty Augment Socket in a Body Armour or Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in a Body Armour or Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+			"Body Armours: Skills have 10% chance to not remove Charges but still count as consuming them",
 			"Sceptres: Allies in your Presence share Charges with you"
 		]
 	},
@@ -1612,7 +1614,8 @@
 		"description": "Place into an empty Augment Socket in a Shield, a Buckler or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in a Shield, a Buckler or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"Bucklers: Gain Deflection Rating equal to 20% of Evasion Rating",
+			"Parrying Shields: Gain Deflection Rating equal to 20% of Evasion Rating",
+			"Other Shields: +25% of Armour also applies to Elemental Damage",
 			"Sceptres: Companions deal 10% more Damage for each different type of dead Companion you have"
 		]
 	},
@@ -1623,7 +1626,8 @@
 		"description": "Place into an empty Augment Socket in Gloves or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in Gloves or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"Sceptres: When you generate a Frenzy Charge, Allies in your Presence generate that Charge instead"
+			"Gloves: 15% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+			"Sceptres: If you would gain a Frenzy Charge, Allies in your Presence gain that Charge instead"
 		]
 	},
 	"idol-of-oak": {
@@ -1633,7 +1637,8 @@
 		"description": "Place into an empty Augment Socket in Boots or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in Boots or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"Sceptres: When you generate an Endurance Charge, Allies in your Presence generate that Charge instead"
+			"Boots: 15% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
+			"Sceptres: If you would gain an Endurance Charge, Allies in your Presence gain that Charge instead"
 		]
 	},
 	"idol-of-silk": {
@@ -1643,7 +1648,8 @@
 		"description": "Place into an empty Augment Socket in a Shield, Buckler or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in a Shield, Buckler or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"Sceptres: Companions in your Presence gain 1 Rage on hit"
+			"Sceptres: Companions in your Presence gain 1 Rage on hit",
+			"Shields: 15% increased Block chance while your Companion is in your Presence"
 		]
 	},
 	"idol-of-the-martyr": {
@@ -1653,11 +1659,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"25% reduced Spirit",
-			"Meta Skills gain 40% increased Energy",
-			"Sceptres:",
-			"40% reduced Presence Area of Effect",
-			"Aura Skills have 25% increased Magnitudes"
+			"Martial Weapon, Wand or Staff: Meta Skills gain 40% increased Energy, 25% reduced Spirit",
+			"Sceptres: Aura Skills have 25% increased Magnitudes, 40% reduced Presence Area of Effect"
 		]
 	},
 	"idol-of-the-pharisee": {
@@ -1667,11 +1670,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"30% reduced maximum Mana",
-			"Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana",
-			"Sceptres:",
-			"30% reduced Mana Cost Efficiency of Command Skills",
-			"Minions deal 60% increased Damage with Command Skills"
+			"Martial Weapon, Wand or Staff: Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana, 30% reduced maximum Mana",
+			"Sceptres: Minions deal 60% increased Damage with Command Skills, 30% reduced Mana Cost Efficiency of Command Skills"
 		]
 	},
 	"idol-of-the-sycophant": {
@@ -1681,11 +1681,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
-			"-20% to all Elemental Resistances",
-			"Gain 20% of Damage as Extra Damage of a random Element",
-			"Sceptres:",
-			"Companions in your Presence have -20% to all Elemental Resistances",
-			"Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element"
+			"Martial Weapon, Wand or Staff: Gain 20% of Damage as Extra Damage of a random Element, -20% to all Elemental Resistances",
+			"Sceptres: Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element, Companions in your Presence have -20% to all Elemental Resistances"
 		]
 	},
 	"idol-of-yeena": {
@@ -1695,6 +1692,7 @@
 		"description": "Place into an empty Augment Socket in Boots or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in Boots or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+			"Boots: 30% increased Skill Effect Duration for Plant Skills",
 			"Sceptres: Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time"
 		]
 	},
@@ -1704,8 +1702,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJlY292ZXJ5UnVuZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c9b34bc020/ManaRecoveryRune.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Gain 16 Mana per enemy killed",
-			"Wand or Staff: 20% increased Mana Regeneration Rate",
+			"Martial Weapon: Gain 20 Mana per enemy killed",
+			"Wand or Staff: 25% increased Mana Regeneration Rate",
 			"Armour: 15% increased Mana Regeneration Rate"
 		]
 	},
@@ -1725,7 +1723,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: 16% increased Physical Damage",
-			"Wand or Staff: 25% increased Spell Damage",
+			"Wand or Staff: 40% increased Spell Damage",
 			"Armour: 16% increased Armour, Evasion and Energy Shield"
 		]
 	},
@@ -1771,9 +1769,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL0t1cmdhbHNHYXplIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/15db6788e4/KurgalsGaze.png",
 		"description": "Place into an empty Augment Socket in an Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Helmets: Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate",
+			"Boots: 15% increased Mana Cost Efficiency if you haven't Dodge Rolled Recently",
 			"Gloves: 40% increased effect of Arcane Surge on you",
-			"Boots: 15% increased Mana Cost Efficiency if you haven't Dodge Rolled Recently"
+			"Helmets: Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate"
 		]
 	},
 	"lady-hestras-rune-of-winter": {
@@ -1782,7 +1780,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE4IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2d54aab778/NewRune18.png",
 		"description": "Place into an empty Augment Socket in a Martial Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Adds 19 to 28 Cold Damage"
+			"Martial Weapon: Adds 19 to 28 Cold Damage against Chilled Enemies"
 		]
 	},
 	"lesser-adept-rune": {
@@ -1800,9 +1798,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1efc9a5746/LifeRuneTier1.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 2% of Physical Damage as Life",
-			"Wand or Staff: +25 to maximum Energy Shield",
-			"Armour: +20 to maximum Life"
+			"Martial Weapon: Leeches 5% of Physical Damage as Life",
+			"Wand or Staff: +30 to maximum Energy Shield",
+			"Armour: +30 to maximum Life"
 		]
 	},
 	"lesser-charging-rune": {
@@ -1810,7 +1808,9 @@
 		"category": "runes",
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvV2FyZFJlZ2VuZXJhdGlvbkxlc3NlciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a766ec0a4a/WardRegenerationLesser.png",
 		"description": "",
-		"effect": []
+		"effect": [
+			"Armour: 8% increased Runic Ward Regeneration Rate"
+		]
 	},
 	"lesser-desert-rune": {
 		"name": "Lesser Desert Rune",
@@ -1819,7 +1819,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 4 to 6 Fire Damage",
-			"Wand or Staff: Gain 6% of Damage as Extra Fire Damage",
+			"Wand or Staff: Gain 12% of Damage as Extra Fire Damage",
 			"Armour: +10% to Fire Resistance"
 		]
 	},
@@ -2031,7 +2031,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 3 to 5 Cold Damage",
-			"Wand or Staff: Gain 6% of Damage as Extra Cold Damage",
+			"Wand or Staff: Gain 12% of Damage as Extra Cold Damage",
 			"Armour: +10% to Cold Resistance"
 		]
 	},
@@ -2041,8 +2041,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJlY292ZXJ5UnVuZVRpZXIxIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8702994130/ManaRecoveryRuneTier1.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Gain 8 Mana per enemy killed",
-			"Wand or Staff: 16% increased Mana Regeneration Rate",
+			"Martial Weapon: Gain 10 Mana per enemy killed",
+			"Wand or Staff: 20% increased Mana Regeneration Rate",
 			"Armour: 12% increased Mana Regeneration Rate"
 		]
 	},
@@ -2053,7 +2053,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: 14% increased Physical Damage",
-			"Wand or Staff: 20% increased Spell Damage",
+			"Wand or Staff: 25% increased Spell Damage",
 			"Armour: 14% increased Armour, Evasion and Energy Shield"
 		]
 	},
@@ -2072,9 +2072,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJ1bmVUaWVyMSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4d9378c350/ManaRuneTier1.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 1.5% of Physical Damage as Mana",
-			"Wand or Staff: +30 to maximum Mana",
-			"Armour: +15 to maximum Mana"
+			"Martial Weapon: Leeches 5% of Physical Damage as Mana",
+			"Wand or Staff: +45 to maximum Mana",
+			"Armour: +20 to maximum Mana"
 		]
 	},
 	"lesser-rebirth-rune": {
@@ -2083,9 +2083,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJlY292ZXJ5UnVuZVRpZXIxIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/77f9393734/LifeRecoveryRuneTier1.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Gain 10 Life per enemy killed",
-			"Wand or Staff: 12% increased Energy Shield Recharge Rate",
-			"Armour: Regenerate 0.25% of maximum Life per second"
+			"Martial Weapon: Gain 15 Life per enemy killed",
+			"Wand or Staff: 6% increased Energy Shield Recharge Rate",
+			"Armour: Regenerate 0.35% of maximum Life per second"
 		]
 	},
 	"lesser-resolve-rune": {
@@ -2113,8 +2113,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Causes 20% increased Stun Buildup",
-			"Wand or Staff: Gain additional Stun Threshold equal to 10% of maximum Energy Shield",
-			"Armour: +40 to Stun Threshold"
+			"Wand or Staff: Add 10% of maximum Energy Shield to your Stun Threshold",
+			"Armour: +50 to Stun and Ailment Threshold"
 		]
 	},
 	"lesser-storm-rune": {
@@ -2124,7 +2124,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 1 to 10 Lightning Damage",
-			"Wand or Staff: Gain 6% of Damage as Extra Lightning Damage",
+			"Wand or Staff: Gain 12% of Damage as Extra Lightning Damage",
 			"Armour: +10% to Lightning Resistance"
 		]
 	},
@@ -2134,7 +2134,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQWNjdXJhY3lSdW5lVGllcjEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8697cf8efd/AccuracyRuneTier1.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: +50 to Accuracy Rating",
+			"Martial Weapon: +60 to Accuracy Rating",
 			"Wand or Staff: 16% increased Critical Hit Chance for Spells",
 			"Armour: 8% increased Life and Mana Recovery from Flasks"
 		]
@@ -2208,9 +2208,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8490ee428c/ManaRune.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 2% of Physical Damage as Mana",
-			"Wand or Staff: +40 to maximum Mana",
-			"Armour: +25 to maximum Mana"
+			"Martial Weapon: Leeches 6% of Physical Damage as Mana",
+			"Wand or Staff: +60 to maximum Mana",
+			"Armour: +30 to maximum Mana"
 		]
 	},
 	"mirror": {
@@ -2598,9 +2598,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvUGVyZmVjdFJ1bmVMaWZlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ae66b9eb3e/PerfectRuneLife.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 6% of Physical Damage as Life",
-			"Wand or Staff: +60 to maximum Energy Shield",
-			"Armour: +75 to maximum Life"
+			"Martial Weapon: Leeches 8% of Physical Damage as Life",
+			"Wand or Staff: +75 to maximum Energy Shield",
+			"Armour: +90 to maximum Life"
 		]
 	},
 	"perfect-chaos-orb": {
@@ -2628,7 +2628,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 17 to 20 Fire Damage",
-			"Wand or Staff: Gain 12% of Damage as Extra Fire Damage",
+			"Wand or Staff: Gain 18% of Damage as Extra Fire Damage",
 			"Armour: +22% to Fire Resistance"
 		]
 	},
@@ -2845,7 +2845,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 16 to 20 Cold Damage",
-			"Wand or Staff: Gain 12% of Damage as Extra Cold Damage",
+			"Wand or Staff: Gain 18% of Damage as Extra Cold Damage",
 			"Armour: +22% to Cold Resistance"
 		]
 	},
@@ -2867,7 +2867,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: 20% increased Physical Damage",
-			"Wand or Staff: 35% increased Spell Damage",
+			"Wand or Staff: 60% increased Spell Damage",
 			"Armour: 20% increased Armour, Evasion and Energy Shield"
 		]
 	},
@@ -2886,7 +2886,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvUGVyZmVjdFJ1bmVNYW5hIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a9a037af28/PerfectRuneMana.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Leeches 5% of Physical Damage as Mana",
+			"Martial Weapon: Leeches 8% of Physical Damage as Mana",
 			"Wand or Staff: +90 to maximum Mana",
 			"Armour: +50 to maximum Mana"
 		]
@@ -2954,8 +2954,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Causes 50% increased Stun Buildup",
-			"Wand or Staff: Gain additional Stun Threshold equal to 16% of maximum Energy Shield",
-			"Armour: +125 to Stun Threshold"
+			"Wand or Staff: Add 16% of maximum Energy Shield to your Stun Threshold",
+			"Armour: +140 to Stun and Ailment Threshold"
 		]
 	},
 	"perfect-storm-rune": {
@@ -2965,7 +2965,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 1 to 40 Lightning Damage",
-			"Wand or Staff: Gain 12% of Damage as Extra Lightning Damage",
+			"Wand or Staff: Gain 18% of Damage as Extra Lightning Damage",
 			"Armour: +22% to Lightning Resistance"
 		]
 	},
@@ -3068,9 +3068,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlVGltZUNvb2xkb3duIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ba8f3b0e4c/NewSoulCoreTimeCooldown.png",
 		"description": "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Helmets:",
-			"8% increased Skill Effect Duration",
-			"8% increased Cooldown Recovery Rate"
+			"Helmets: 8% increased Skill Effect Duration, 8% increased Cooldown Recovery Rate"
 		]
 	},
 	"raven-touched-shard": {
@@ -3079,7 +3077,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGVsaXJpdW0vRGVsaXJpdW1FbmRnYW1lU29ja2V0YWJsZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dc72101494/DeliriumEndgameSocketable.png",
 		"description": "Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced.",
 		"effect": [
-			"Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced."
+			"Place into an empty Augment Socket in a Helmet to apply its effect to that item. Once socketed it cannot be retrieved or replaced.",
+			"Helmets: Raven-Touched"
 		]
 	},
 	"reaver-catalyst": {
@@ -3097,9 +3096,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJlY292ZXJ5UnVuZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4e4427d84f/LifeRecoveryRune.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Gain 20 Life per enemy killed",
-			"Wand or Staff: 15% increased Energy Shield Recharge Rate",
-			"Armour: Regenerate 0.3% of maximum Life per second"
+			"Martial Weapon: Gain 25 Life per enemy killed",
+			"Wand or Staff: 8% increased Energy Shield Recharge Rate",
+			"Armour: Regenerate 0.4% of maximum Life per second"
 		]
 	},
 	"refined-adaptive-catalyst": {
@@ -3241,7 +3240,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvSW50UnVuZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/400367df2b/IntRune.png",
 		"description": "Place into an empty Augment Socket in any Equipment to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"All Equipment: +8 to Intelligence"
+			"All Equipment: +9 to Intelligence"
 		]
 	},
 	"robust-rune": {
@@ -3250,7 +3249,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvU3RyZW5ndGhSdW5lIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d3d579d477/StrengthRune.png",
 		"description": "Place into an empty Augment Socket in any Equipment to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"All Equipment: +8 to Strength"
+			"All Equipment: +9 to Strength"
 		]
 	},
 	"rune-of-accumulation": {
@@ -3259,10 +3258,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lNiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b0fae6373b/EarlyMythicRune6.png",
 		"description": "Place into an empty Augment Socket in a Ranged Weapon or pair of Gloves to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Gloves:",
-			"Gain 3 Life per Enemy Hit with Attacks",
-			"Gain 1 Mana per Enemy Hit with Attacks",
-			"Crossbow, Bow or Spear: On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for 20 seconds, up to a total of 32"
+			"Crossbow, Bow or Spear: On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for 20 seconds, up to a total of 32",
+			"Gloves: Gain 3 Life per Enemy Hit with Attacks, Gain 1 Mana per Enemy Hit with Attacks"
 		]
 	},
 	"rune-of-acrobatics": {
@@ -3281,9 +3278,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lMTMiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/80cfb063a0/EarlyMythicRune13.png",
 		"description": "Place into an empty Augment Socket in a  Quarterstaff or Spear to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Quarterstaff or Spear:",
-			"Gain 4 Rage on Melee Hit",
-			"-10 to Maximum Rage"
+			"Quarterstaff or Spear: Gain 4 Rage on Melee Hit, -10 to Maximum Rage"
 		]
 	},
 	"rune-of-consistency": {
@@ -3292,10 +3287,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lMTAiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/732fcf2fcd/EarlyMythicRune10.png",
 		"description": "Place into an empty Augment Socket in a Wand, Staff or Helmet to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Helmets:",
-			"200% increased Critical Hit Chance",
-			"You have no Critical Damage Bonus",
-			"Caster Weapon: 50% increased Spell Damage while your Companion is in your Presence"
+			"Caster Weapon: 50% increased Spell Damage while your Companion is in your Presence",
+			"Helmets: 200% increased Critical Hit Chance, You have no Critical Damage Bonus"
 		]
 	},
 	"rune-of-culmination": {
@@ -3314,10 +3307,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lNyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9a5597a7b9/EarlyMythicRune7.png",
 		"description": "Place into an empty Augment Socket in a Body Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Body Armours:",
-			"+30 to Armour",
-			"+30 to Evasion Rating",
-			"+10 to maximum Energy Shield"
+			"Body Armours: +30 to Armour, +30 to Evasion Rating, +10 to maximum Energy Shield"
 		]
 	},
 	"rune-of-reach": {
@@ -3326,10 +3316,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lMTEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/49dda0415a/EarlyMythicRune11.png",
 		"description": "Place into an empty Augment Socket in a Wand, Staff or Helmet to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Helmets: Remnants you create have 15% increased effect",
-			"Wand or Staff:",
-			"Remnants you create have 25% reduced effect",
-			"Remnants can be collected from 50% further away"
+			"Wand or Staff: Remnants can be collected from 50% further away, Remnants you create have 25% reduced effect",
+			"Helmets: Remnants you create have 15% increased effect"
 		]
 	},
 	"rune-of-renown": {
@@ -3338,8 +3326,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lNSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8f6f5a7541/EarlyMythicRune5.png",
 		"description": "Place into an empty Augment Socket in a Caster Weapon or pair of Gloves to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Gloves: 50% increased Glory generation",
-			"Caster Weapon: Archon recovery period expires 30% faster"
+			"Caster Weapon: Archon recovery period expires 30% faster",
+			"Gloves: 50% increased Glory generation"
 		]
 	},
 	"rune-of-the-blossom": {
@@ -3348,9 +3336,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lOSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e30f660bbc/EarlyMythicRune9.png",
 		"description": "Place into an empty Augment Socket in a Body Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Body Armours:",
-			"+50 to Spirit",
-			"-1 to Spirit per 2 Levels"
+			"Body Armours: +50 to Spirit, -1 to Spirit per 2 Levels"
 		]
 	},
 	"rune-of-the-hunt": {
@@ -3369,9 +3355,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lOCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/40ffab4bce/EarlyMythicRune8.png",
 		"description": "Place into an empty Augment Socket in a Body Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Body Armours:",
-			"-10% to all Maximum Elemental Resistances",
-			"+20% to all Elemental Resistances"
+			"Body Armours: +20% to all Elemental Resistances, -10% to all Maximum Elemental Resistances"
 		]
 	},
 	"rune-of-vital-flame": {
@@ -3380,9 +3364,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lMTIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3ea4b60450/EarlyMythicRune12.png",
 		"description": "Place into an empty Augment Socket in a Mace or Talisman to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"One Hand Mace, Two Hand Mace or Talisman:",
-			"Adds 13 to 16 Fire Damage",
-			"15% of Skill Mana Costs Converted to Life Costs"
+			"One Hand Mace, Two Hand Mace or Talisman: Adds 13 to 16 Fire Damage, 15% of Skill Mana Costs Converted to Life Costs"
 		]
 	},
 	"rune-of-vitality": {
@@ -3392,7 +3374,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon, Shield or Buckler to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Weapon: +80 to maximum Life",
-			"Shields and Bucklers: Recover 15 Life when you Block"
+			"Shields: Recover 15 Life when you Block"
 		]
 	},
 	"saqawals-rune-of-erosion": {
@@ -3420,7 +3402,7 @@
 		"description": "Place into an empty Augment Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Gain 5% of Damage as Extra Damage of all Elements",
-			"Wand or Staff: Gain 5% of Damage as Extra Damage of all Elements"
+			"Wand or Staff: Gain 7% of Damage as Extra Damage of all Elements"
 		]
 	},
 	"scrap": {
@@ -3466,6 +3448,7 @@
 		"description": "Place into an empty Augment Socket in Gloves or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Place into an empty Augment Socket in Gloves or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
+			"Gloves: 8% increased Curse Magnitudes",
 			"Sceptres: Allies in your Presence have 10% increased Attack Speed"
 		]
 	},
@@ -3475,8 +3458,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVN0cmVuZ3RoIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2c649b09c3/GreaterSoulCoreStrength.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Convert 20% of Requirements to Strength",
-			"Armour: Convert 20% of Requirements to Strength"
+			"Martial Weapon: Convert 40% of Requirements to Strength",
+			"Armour: Convert 40% of Requirements to Strength"
 		]
 	},
 	"soul-core-of-azcapa": {
@@ -3495,8 +3478,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZURleCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5e2a70897c/GreaterSoulCoreDex.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Convert 20% of Requirements to Dexterity",
-			"Armour: Convert 20% of Requirements to Dexterity"
+			"Martial Weapon: Convert 40% of Requirements to Dexterity",
+			"Armour: Convert 40% of Requirements to Dexterity"
 		]
 	},
 	"soul-core-of-citaqualotl": {
@@ -3505,8 +3488,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUVsZW1lbnRhbFJlc2lzdCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b893b29920/GreaterSoulCoreElementalResist.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: 30% increased Elemental Damage with Attacks",
-			"Armour: +5% to all Elemental Resistances"
+			"Martial Weapon: 40% increased Elemental Damage with Attacks",
+			"Armour: +6% to all Elemental Resistances"
 		]
 	},
 	"soul-core-of-jiquani": {
@@ -3515,8 +3498,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUxpZmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f81dd5e4c8/GreaterSoulCoreLife.png",
 		"description": "Place into an empty Augment Socket in a Weapon or a Body Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Recover 2% of maximum Life on Kill",
-			"Body Armours: 3% increased maximum Life"
+			"Martial Weapon: Recover 5% of maximum Life on Kill",
+			"Body Armours: 5% increased maximum Life"
 		]
 	},
 	"soul-core-of-opiloti": {
@@ -3525,8 +3508,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVBoeXNpY2FsIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9d138b523b/GreaterSoulCorePhysical.png",
 		"description": "Place into an empty Augment Socket in a Weapon or a Helmet to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: 15% chance to cause Bleeding on Hit",
-			"Helmets: 20% increased Charm Charges gained"
+			"Martial Weapon: 40% increased Magnitude of Bleeding you inflict",
+			"Helmets: 25% increased Pin Duration"
 		]
 	},
 	"soul-core-of-puhuarte": {
@@ -3535,8 +3518,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUZpcmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d12bda01c3/GreaterSoulCoreFire.png",
 		"description": "Place into an empty Augment Socket in a Weapon or a pair of Gloves to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: 30% increased Flammability Magnitude",
-			"Gloves: +1% to Maximum Fire Resistance"
+			"Martial Weapon: 40% increased Ignite Magnitude",
+			"Gloves: +2% to Maximum Fire Resistance"
 		]
 	},
 	"soul-core-of-quipolatl": {
@@ -3555,8 +3538,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/68e567763d/GreaterSoulCoreChaos.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: 15% chance to Poison on Hit with this weapon",
-			"Armour: +11% to Chaos Resistance"
+			"Martial Weapon: 25% increased Magnitude of Poison you inflict",
+			"Armour: +13% to Chaos Resistance"
 		]
 	},
 	"soul-core-of-ticaba": {
@@ -3566,8 +3549,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon, a Body Armour or a Shield to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: +5% to Critical Damage Bonus",
-			"Body Armours: Hits against you have 20% reduced Critical Damage Bonus",
-			"Shields: Hits against you have 20% reduced Critical Damage Bonus"
+			"Body Armours: Hits against you have 50% reduced Critical Damage Bonus",
+			"Shields: Hits against you have 50% reduced Critical Damage Bonus"
 		]
 	},
 	"soul-core-of-topotante": {
@@ -3576,8 +3559,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVRyaUVsZW1lbnQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/49f7346687/GreaterSoulCoreTriElement.png",
 		"description": "Place into an empty Augment Socket in a Weapon or a pair of Boots to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Attacks with this Weapon Penetrate 15% Elemental Resistances",
-			"Boots: 25% increased Elemental Ailment Threshold"
+			"Martial Weapon: Attacks with this Weapon Penetrate 25% Elemental Resistances",
+			"Boots: 25% reduced Effect of Non-Damaging Ailments on you"
 		]
 	},
 	"soul-core-of-tzamoto": {
@@ -3586,8 +3569,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNvbGQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/725dfb48be/GreaterSoulCoreCold.png",
 		"description": "Place into an empty Augment Socket in a Weapon or a Helmet to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: 30% increased Freeze Buildup",
-			"Helmets: +1% to Maximum Cold Resistance"
+			"Martial Weapon: 60% increased Freeze Buildup",
+			"Helmets: +2% to Maximum Cold Resistance"
 		]
 	},
 	"soul-core-of-xopec": {
@@ -3596,8 +3579,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUxpZ2h0bmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/36dd338570/GreaterSoulCoreLightning.png",
 		"description": "Place into an empty Augment Socket in a Weapon or a pair of Boots to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: 30% increased chance to Shock",
-			"Boots: +1% to Maximum Lightning Resistance"
+			"Martial Weapon: 25% increased Magnitude of Shock you inflict",
+			"Boots: +2% to Maximum Lightning Resistance"
 		]
 	},
 	"soul-core-of-zalatl": {
@@ -3606,8 +3589,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZU1hbmEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/68c5217087/GreaterSoulCoreMana.png",
 		"description": "Place into an empty Augment Socket in a Weapon or a Helmet to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Recover 2% of maximum Mana on Kill",
-			"Helmets: 3% increased maximum Mana"
+			"Martial Weapon: Recover 4% of maximum Mana on Kill",
+			"Helmets: 5% increased maximum Mana"
 		]
 	},
 	"soul-core-of-zantipi": {
@@ -3616,8 +3599,8 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZWludCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5d6c15b951/GreaterSoulCoreint.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Convert 20% of Requirements to Intelligence",
-			"Armour: Convert 20% of Requirements to Intelligence"
+			"Martial Weapon: Convert 40% of Requirements to Intelligence",
+			"Armour: Convert 40% of Requirements to Intelligence"
 		]
 	},
 	"stone-rune": {
@@ -3626,9 +3609,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvU3R1blJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7e2931ea39/StunRune.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Causes 25% increased Stun Buildup",
-			"Wand or Staff: Gain additional Stun Threshold equal to 12% of maximum Energy Shield",
-			"Armour: +60 to Stun Threshold"
+			"Martial Weapon: Causes 30% increased Stun Buildup",
+			"Wand or Staff: Add 12% of maximum Energy Shield to your Stun Threshold",
+			"Armour: +80 to Stun and Ailment Threshold"
 		]
 	},
 	"storm-rune": {
@@ -3638,8 +3621,8 @@
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Martial Weapon: Adds 1 to 20 Lightning Damage",
-			"Wand or Staff: Gain 8% of Damage as Extra Lightning Damage",
-			"Armour: +12% to Lightning Resistance"
+			"Wand or Staff: Gain 14% of Damage as Extra Lightning Damage",
+			"Armour: +14% to Lightning Resistance"
 		]
 	},
 	"tacatis-soul-core-of-affliction": {
@@ -3658,8 +3641,8 @@
 		"description": "Place into an empty Augment Socket in an Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
 			"Body Armours: Regenerate 1.5% of maximum Life per second",
-			"Gloves: 25% increased Life Cost Efficiency",
-			"Boots: 10% increased Movement Speed when on Low Life"
+			"Boots: 10% increased Movement Speed when on Low Life",
+			"Gloves: 25% increased Life Cost Efficiency"
 		]
 	},
 	"thane-girts-rune-of-wildness": {
@@ -3686,7 +3669,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE5IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3a8cde2ff7/NewRune19.png",
 		"description": "Place into an empty Augment Socket in a Martial Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Adds 1 to 60 Lightning Damage"
+			"Martial Weapon: Adds 1 to 60 Lightning Damage against Shocked Enemies"
 		]
 	},
 	"thane-myrks-rune-of-summer": {
@@ -3695,7 +3678,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE3IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ca1c20cb60/NewRune17.png",
 		"description": "Place into an empty Augment Socket in a Martial Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: Adds 23 to 34 Fire Damage"
+			"Martial Weapon: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies"
 		]
 	},
 	"the-greatwolfs-rune-of-claws": {
@@ -3783,9 +3766,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL1VsYW1hbnNHYXplIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a3065a5573/UlamansGaze.png",
 		"description": "Place into an empty Augment Socket in an Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Helmets: +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet",
+			"Body Armours: Prevent +3% of Damage from Deflected Hits",
 			"Gloves: Critical Hit chance is Lucky against Parried enemies",
-			"Body Armours: Prevent +3% of Damage from Deflected Hits"
+			"Helmets: +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet"
 		]
 	},
 	"uromotis-soul-core-of-attenuation": {
@@ -3794,9 +3777,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlQ3Vyc2VzMiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4897b97181/NewSoulCoreCurses2.png",
 		"description": "Place into an empty Augment Socket in a pair of Boots to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Boots:",
-			"15% increased Curse Duration",
-			"15% increased Poison Duration"
+			"Boots: 20% increased Curse Duration, 20% increased Poison Duration"
 		]
 	},
 	"uul-netols-catalyst": {
@@ -3859,9 +3840,9 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQWNjdXJhY3lSdW5lIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/16af7b531e/AccuracyRune.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Martial Weapon: +80 to Accuracy Rating",
+			"Martial Weapon: +90 to Accuracy Rating",
 			"Wand or Staff: 20% increased Critical Hit Chance for Spells",
-			"Armour: 10% increased Life and Mana Recovery from Flasks"
+			"Armour: 12% increased Life and Mana Recovery from Flasks"
 		]
 	},
 	"voranas-carnage": {
@@ -3942,9 +3923,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUnVuaWNXYXJkMjAiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7691331deb/RunicWard20.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Caster Weapon:",
-			"40% less Mana Regeneration Rate",
-			"Mana Recovery from Regeneration is also applied to Runic Ward"
+			"Caster Weapon: Mana Recovery from Regeneration is also applied to Runic Ward, 60% less Mana Regeneration Rate"
 		]
 	},
 	"warding-rune-of-glancing": {
@@ -3971,9 +3950,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUnVuaWNXYXJkMjQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e43cacca08/RunicWard24.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Caster Weapon:",
-			"Gain 15% of maximum Life as Extra maximum Runic Ward",
-			"15% less maximum Life"
+			"Caster Weapon: 15% less maximum Life, Gain 15% of maximum Life as Extra maximum Runic Ward"
 		]
 	},
 	"warding-rune-of-nourishment": {
@@ -3991,9 +3968,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUnVuaWNXYXJkMTkiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2cc01d7d24/RunicWard19.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Wands:",
-			"All damage taken bypasses Runic Ward",
-			"Runic Ward Regeneration Rate is doubled"
+			"Wands: All damage taken bypasses Runic Ward, Runic Ward Regeneration Rate is doubled"
 		]
 	},
 	"warding-rune-of-protection": {
@@ -4029,7 +4004,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUnVuaWNXYXJkMTAiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/89396be5f0/RunicWard10.png",
 		"description": "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.",
 		"effect": [
-			"Shields and Bucklers: +4 to Stun Threshold per 10 maximum Runic Ward"
+			"Shields: +4 to Stun Threshold per 10 maximum Runic Ward"
 		]
 	},
 	"warding-rune-of-symbiosis": {

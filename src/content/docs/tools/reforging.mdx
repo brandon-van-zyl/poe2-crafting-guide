@@ -1,39 +1,42 @@
 ---
 title: Reforging and 1.0 changes
-description: The new 1.0 league crafting (Forgemarks and Bloodvials), plus every other 1.0 change that affects crafting, from the official patch notes.
+description: The new 1.0 league crafting (Forgemarks and Bloodvials), plus every other 1.0 change that affects crafting, from the official patch notes and the 1.0 game files.
 checked: '1.0'
-pendingData: true
 ---
 
 import Item from '../../../components/Item.astro';
 
-Everything here comes from the [official 1.0.0 patch notes](https://pathofexile2.com/community/post/683) (posted Dec 7), unless it's marked *datamined* or *interview*. 1.0 goes live on **Dec 11**.
+Everything here comes from the [official 1.0.0 patch notes](https://pathofexile2.com/community/post/683) and the 1.0 game files, unless it's marked *interview*. 1.0 went live on **Dec 11**.
 
 ## Reforging (Conquerors of Wraeclast league)
 
 **Official:** conquering castles opens their **treasury rooms**. Alongside gold and items, you'll often find a new crafting material that **reforges** your gear. It replaces **unwanted mods** with **random fractured mods**, which stay locked on the item through any later crafting.
 
-**Datamined item text** (from poe2db, may change at launch):
+**1.0 item text** (game files):
 
 | Material | Goes on | What it does |
 | --- | --- | --- |
-| Scarlet Hide | Rare armour or belt, **item level 64 or lower** | Replaces a mod **you choose** with a Forgemark |
-| Crimson Iron | Rare weapon or quiver, item level 64 or lower | Same |
-| Vermilion Gold | Rare ring or amulet, item level 64 or lower | Same |
-| Bloodvial of Eldra | Rare armour or belt | Replaces a **suffix you choose** with a Bloodmark (modifier level 65+) |
-| Bloodvial of Komaki | Rare weapon or quiver | Same |
-| Bloodvial of Rithva | Rare ring or amulet | Same |
+| Scarlet Hide / Incurable Hide / Undying Hide | Armour or belt | Replaces a mod **you choose** with a Forgemark / Greater Forgemark / Perfect Forgemark |
+| Crimson Iron / Sanguine Iron / Sovereign Iron | Weapon or quiver | Same |
+| Vermilion Gold / Auric Gold / Eternal Gold | Ring or amulet | Same |
+| Raw Bloodstone | Rare jewel | Replaces a mod you choose with a Forgemark |
+| Crimson Leather / Crimson Copper / Crimson Silver | Armour or belt / weapon or quiver / ring or amulet | Puts an **Upgrading Forgemark** on a mod you choose: reforging raises that mod **one tier**. Acts 1–2 only, items up to item level 35 |
+| Bloodvial of Eldra | Armour | Replaces a **suffix you choose** with a Bloodmark |
+| Bloodvial of Komaki | Weapon | Same |
+| Bloodvial of Rithva | Ring or amulet | Same |
+| Bloodvial of Sevira | Amulet or belt | Same |
 
-- A **Forgemark** is the random fractured mod from the official description. Only the item level 64 materials are datamined so far, so for now they're **levelling** tools. Developer interviews mentioned mid-game and endgame tiers too.
-- **Bloodmarks** (interview): league-only mods from **outside the normal pool**, often **triggered skills** (on attack, on crit…) that you can support with gems. Each vial has about 5 possible outcomes, and some are very build-specific.
+- **Reforging** happens at the **Forgemaster's Bench** (the item text still calls it the Reforging Bench). Each Forgemark becomes a random **fractured** mod from the item's normal mod pool. Greater Forgemarks roll modifier level 35+, Perfect ones 50+. The three grades drop from area level **30, 65 and 75**.
+- **One reforge per item:** an item can carry any number of Forgemarks, but an item that **already has a fractured mod can't be Forgemarked**. So mark every junk mod before you reforge. Fractured bases, rings or amulets with the Essence of the Breach mod, and jewels with a Potent Liquid Contempt mod can't be reforged at all.
+- **Bloodmarks** work the same way but turn into exclusive **Bloodforged** suffixes (modifier level 65) from outside the normal pool. Many grant or trigger skills (e.g. *Grants Skill: Purity of Fire* on belts, *Trigger Ice Fragments when you Hit a Frozen enemy* on spears and crossbows). Each item type has only a few possible outcomes (3 on boots, 5 on rings, 8 on belts, 9 on amulets), and an item can have only **one** Bloodmark.
+- **Omens:** no Omen in the 1.0 files mentions these materials. You already pick the mod, so you don't need one.
 - **Your own castle** makes troops and resources, not crafting currency (interview).
-- **Not confirmed yet:** whether Omens work with these materials, and whether an item can be reforged more than once (fan sites say once per item).
 
 ### How to use it
 
 1. Craft the item normally until it has **3–4 keepers** and some junk.
-2. Use the material and pick a **junk** mod (for a Bloodvial, a junk **suffix**).
-3. The new mod is **fractured**, so later Annuls, Chaos Orbs and Essences can't remove it. It also fills that slot for good, so do it as a **finishing step**.
+2. Use a material on each **junk** mod (for a Bloodvial, a junk **suffix**).
+3. Reforge it at the **Forgemaster's Bench**. Each mark becomes a **fractured** mod, so later Annuls, Chaos Orbs and Essences can't remove it. The item can't be Forgemarked again after that, so do it as a **finishing step**.
 
 It sits alongside the [Finish an item](../../recipes/finish-an-item/) methods. Unlike an Annul, **you** choose what gets removed.
 
@@ -41,50 +44,43 @@ It sits alongside the [Finish an item](../../recipes/finish-an-item/) methods. U
 
 **Benches and currency**
 
-- The **Reforging Bench** is renamed the **Forgemaster's Bench**. The notes don't mention changes to its recipes.
+- The **Reforging Bench** is renamed the **Forgemaster's Bench**, and it now also reforges items that carry Forgemarks or Bloodmarks.
 - <Item id="fracturing-orb" /> now needs **4 mods that can be fractured**, and **desecrated mods can't be fractured**.
 - **Fluxes** change **one random** resistance mod (not all of them), and can't create two mods of the same element. See [Fluxes](../other/#fluxes-fix-a-lopsided-resistance-spread).
-- <Item id="essence-of-the-breach" /> now adds **+20% maximum quality** as a fractured mod.
+- <Item id="essence-of-the-breach" /> now adds **+20% maximum quality** to a ring or amulet as a fractured mod.
+- The **Crystallisation Omens** now also work with **Alloys**, not just Perfect and Corrupted Essences.
 - The item **quality hard cap** is now **50%** (was 40%).
 - The **Hooded One** turns skill and support gems back into an **uncut gem** of the same type and level, for gold.
 - Corrupting an item no longer re-rolls values that normally can't change (bug fix).
 
 **Mods**
 
-- **Caster weapons:** +spell levels are now **prefixes** and lower, spell damage prefixes become **more** damage (values not final), and cast speed is lower. See [Weapons: caster](../../recipes/weapon-caster/).
-- **Martial weapons:** crit is now **% increased local crit chance** (tier 1 is 57–66%), flat damage on two-handers is about 9% lower, and there are **18 new weapon suffixes**. See [Weapons: attack](../../recipes/weapon-attack/).
-- **Armour:** body armour life tier 1 is now **+225–250**. Gloves lose crit damage and gain crit chance. See [Armour](../../recipes/armour/).
+- **Caster weapons:** +spell levels are now **prefixes** and lower, spell damage prefixes become **more** Spell Damage (tier 1 on wands: 52–57%), and cast speed is lower. See [Weapons: caster](../../recipes/weapon-caster/).
+- **Martial weapons:** crit is now **% increased local crit chance** (tier 1 is 57–66%), flat damage on two-handers is about 8–9% lower, and there are **18 new weapon suffixes**. See [Weapons: attack](../../recipes/weapon-attack/).
+- **Armour:** body armour life tier 1 is now **+225–250**, and life is higher on most other slots too. Gloves lose crit damage and gain crit chance. See [Armour](../../recipes/armour/).
 - **Jewellery:** more spell and elemental damage, less cast speed, and a new **flask charge** prefix on belts. See [Jewellery](../../recipes/jewellery/).
-- **Jewels:** crit chance and attack speed for one weapon type are gone, and radius jewels have a 30% smaller radius. See [Jewels](../../recipes/jewels/).
-- **Quivers:** no more added elemental damage to attacks, and lower bow damage and projectile speed.
+- **Jewels:** crit chance, attack speed for one weapon type and weapon-specific crit damage are gone, and radius jewels have a 30% smaller radius. See [Jewels](../../recipes/jewels/).
+- **Quivers:** added elemental damage to attacks now stops at the item level 65 tier, and bow damage and projectile speed are lower.
 
 **New items**
 
 - **Swords** (one- and two-handed), **Daggers** and **Traps**, with 20+ base types each, for the new Duelist and Shadow. The notes also mention "over 120 new base item types with new art in the style of Act 5 and 6".
 - **Shields** are split into **Tower Shields**, **Crest Shields** and **Targes**.
-- Crossbow implicits moved: **Construct, Bleak and Desolate** crossbows now load an extra bolt, and **Dyad, Twin and Gemini** give Rain skills an extra projectile (new drops only).
+- Crossbow implicits moved: **Bleak** crossbows now load an extra bolt, **Construct** and **Desolate** get 15–25% increased Cooldown Recovery Rate (the notes said an extra bolt; the game files disagree), and **Dyad, Twin and Gemini** give Rain skills an extra projectile (new drops only).
 
 **Endgame and leagues**
 
 - **Omen of Chaotic Rarity, Quantity, Monsters and Effectiveness can no longer be obtained**, so the Waystone Omen routines are gone. See [Waystones](../../endgame/waystones/).
 - **Abyssal Omens** drop less often, but now scale with item quantity.
-- The **Atlas passive tree** was rebuilt: 75 points to finish it, with the old bonuses merged into fewer nodes. Some node names on our endgame pages may have changed.
+- The **Atlas passive tree** was rebuilt: 75 points to finish it, with the old bonuses merged into fewer nodes. Our endgame pages use the 1.0 node names.
+- City maps get their **4th Tablet slot** from the *History of the Precursors* Atlas passive. See [Tablets](../../endgame/tablets/).
 - **Commanders** (league): give them troops and Waystones, and they clear maps for you.
 - **Headhunter** can now get a special corruption enchant that swaps one stolen mod for another. See [Corrupting uniques](../../uniques/corrupting/).
 - You can have up to **6 charm slots**.
 
 ## From interviews, not in the patch notes
 
-- **New starter currency** that only works **below level 30**: pick a mod and raise its tier.
 - **No fix for Chaos Orb spam** on Tablets and high-end gear.
 - **Base Exalted Orb drops slightly tweaked** so they hold their value.
-- The **4th Tablet slot on City maps** is reported gone. The notes only say Ancient mods no longer appear in City biomes, so treat it as unconfirmed.
 
-## After launch (Dec 11)
-
-- [ ] Confirm the new tier numbers against the 1.0 game files (pages whose badge turns orange after launch)
-- [ ] Reforging: the endgame material tiers, where exactly they drop, Omen support and limits
-- [ ] Cheat-sheet numbers for swords, daggers and traps
-- [ ] New Atlas passive names on the endgame pages
-
-Sources: [official 1.0.0 patch notes](https://pathofexile2.com/community/post/683), [poe2db: Conquerors of Wraeclast items](https://poe2db.tw/Conquerors_of_Wraeclast_items), [poe2db: 1.0.0 interview roundup](https://poe2db.tw/us/Version_1.0.0).
+Sources: [official 1.0.0 patch notes](https://pathofexile2.com/community/post/683), [poe2db: Conquerors of Wraeclast items](https://poe2db.tw/Conquerors_of_Wraeclast_items), [poe2db: Keywords](https://poe2db.tw/us/Keywords), [poe2db: 1.0.0 interview roundup](https://poe2db.tw/us/Version_1.0.0).

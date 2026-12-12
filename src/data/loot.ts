@@ -1,9 +1,7 @@
 // Content for the "Sell, flip or salvage" cheat sheet (src/components/LootSheet.astro).
 //
-// Mod numbers and item levels come from the game data (RePoE export of patch 0.5.5), updated with the values
-// in the official 1.0 patch notes. Tiers count from the top: T1 is the best roll that can exist on that item type.
-// Lines marked "1.0" or without an item level are from the notes and get confirmed once the 1.0 game files are
-// out (the page has `pendingData: true`, so its badge turns orange as a reminder when they are).
+// Mod numbers and item levels come from the 1.0 game data (RePoE export 1.0.0.2.4). Tiers count from the top:
+// T1 is the best roll that can exist on that item type.
 //
 // Mini-syntax inside a line:
 //   [[exalted]]   currency chip (icon, opens the info pop-up). Ids are in src/data/items.json.
@@ -53,7 +51,7 @@ export const cards: LootCard[] = [
 		topBases: true,
 		check: [
 			'**35%** move speed (T1, ilvl 82) with anything useful',
-			'**30%** move speed (T2) + life **100+** (T1–T2) + a resist **36%+**',
+			'**30%** move speed (T2) + life **120+** (T1–T2) + a resist **36%+**',
 			'S| **25%+** move speed + life or 2 resists',
 		],
 		flip: [
@@ -81,7 +79,7 @@ export const cards: LootCard[] = [
 		topBases: true,
 		check: [
 			'**+2 minion skills** (T1): minion builds pay well',
-			'Life **150+** (T1, ilvl 65) + 2 resists 36%+',
+			'Life **160+** (T1, ilvl 65) + 2 resists 36%+',
 			'Energy shield **92%+** (T1) + flat ES **61+** (T1) on an ilvl 80 base',
 			'Crit chance **30%+** (T1) with life or ES',
 		],
@@ -94,7 +92,7 @@ export const cards: LootCard[] = [
 		topBases: true,
 		check: [
 			'**Spirit 54+** (T1–T2): "Queen\'s" 57–61 needs ilvl 78',
-			'Life **225+** (T1 is 225–250 in 1.0) with resists',
+			'Life **225+** (T1, ilvl 80) with resists',
 			'ES / Evasion / Armour **101%+** (T1) + flat (T1) on an ilvl 80 base',
 			'S| Any life + 2 resists',
 		],
@@ -105,16 +103,21 @@ export const cards: LootCard[] = [
 		cls: ['TowerShield', 'CrestShield', 'Targe'],
 		name: 'Shield',
 		topBases: true,
-		bases: '1.0 split shields into **Tower Shields**, **Crest Shields** and **Targes** (Parry instead of Raise Shield).',
-		check: ['**+2% all max elemental res** (T1, ilvl 81)', 'Life **175+** (T1, ilvl 70) + all res **17%+** (T1, Crest Shields only)', 'Armour **101%+** (T1) + life'],
-		flip: ['Rare, life + all res, open suffix → [[exalted]]'],
+		bases: '1.0 split shields into **Tower Shields** (Armour), **Crest Shields** (Armour/ES) and **Targes** (Armour/Evasion, Parry instead of Raise Shield).',
+		check: [
+			'**+2% all max elemental res** or **+3%** to one max res (T1, ilvl 81), any shield',
+			'Life **180+** (T1, ilvl 70) + all res **17%+** (T1, ilvl 80, Crest Shields only)',
+			'Defence **101%+** (T1) + life',
+			'Tower only: **8%** additional phys damage reduction (T1, ilvl 77). Targe only: crit damage against you **48%+** reduced (T1, ilvl 81)',
+		],
+		flip: ['Rare, life + all res (Crest) or life + 2 resists, open suffix → [[exalted]]'],
 		salvage: ['No life, no resists → vendor'],
 	},
 	{
 		cls: 'Buckler',
 		name: 'Buckler',
 		topBases: true,
-		check: ['**+2% all max elemental res** (T1, ilvl 81)', 'Life **175+** (T1, ilvl 70) + 2 resists'],
+		check: ['**+2% all max elemental res** (T1, ilvl 81)', 'Life **180+** (T1, ilvl 70) + 2 resists'],
 		flip: ['Rare, life + resist, open slot → [[exalted]]'],
 		salvage: ['No life, no resists → vendor'],
 	},
@@ -123,8 +126,8 @@ export const cards: LootCard[] = [
 		name: 'Focus',
 		topBases: true,
 		check: [
-			'**+1 spell skills** (the only tier in 1.0, now a prefix) + cast speed **28%+** (T1 in 1.0)',
-			'Top-tier damage prefix + ES (1.0 damage values aren\'t final: judge by tier)',
+			'**+1 spell skills** (the only tier, a prefix) + cast speed **25%+** (T1, ilvl 70)',
+			'**20–21% more Spell Damage** (T1, ilvl 55) + ES',
 			'Spell crit chance **54%+** (T1) + crit damage **30%+** (T1)',
 		],
 		flip: ['Rare, +1 spells + damage, open suffix → [[exalted]]'],
@@ -136,20 +139,20 @@ export const cards: LootCard[] = [
 		topBases: true,
 		check: [
 			'Extra arrow chance **41–60%** (T1, ilvl 80)',
-			'Bow damage **41%+** (T1 in 1.0) + attack speed or crit',
-			'Projectile speed **36%+** (T1 in 1.0) with damage',
+			'Bow damage **41%+** (T1, ilvl 81) + attack speed or crit',
+			'Projectile speed **36%+** (T1, ilvl 82) with damage',
 		],
 		flip: ['Rare, 2 of the above, open slot → [[exalted]]'],
-		salvage: ['Only +1 projectile level (the only tier): not a money mod', 'Added elemental damage to attacks can\'t roll on quivers since 1.0'],
+		salvage: ['Only +1 projectile level (the only tier): not a money mod', 'Added fire/cold/lightning to attacks stops at the ilvl 65 tier on quivers (1.0 removed the top tier)'],
 	},
 	{
 		cls: 'Belt',
 		name: 'Belt',
 		bases: "Keep **white Heavy Belts** for [chancing](../../uniques/chancing/) (Headhunter base). Utility Belts (Mageblood) can't be chanced.",
 		check: [
-			'Life **150+** (T1, ilvl 65) + 2 resists 36%+',
+			'Life **160+** (T1, ilvl 65) + 2 resists 36%+',
 			'Armour **312+** (T1, ilvl 80) + life',
-			'Flask charges **0.56+/s** (new T1 prefix in 1.0) with life',
+			'Flask charges **0.57+/s** (T1, ilvl 75, new prefix in 1.0) with life',
 			'S| Life + any 2 resists',
 		],
 		flip: ['Rare, life + resist, open suffix → [[exalted]]'],
@@ -161,9 +164,9 @@ export const cards: LootCard[] = [
 		bases:
 			'**Biostatic** (+1% all max res) · **Vitalic** (4–6% life) · **Unset** (extra skill slot) · **Breach** (catalyst quality) · **Prismatic** (all res) · **Gold** (rarity) · **Penumbra/Dusk** (extra prefixes)',
 		check: [
-			'Life **100+** (T1, ilvl 54) + 2 resists **36%+**',
+			'Life **120+** (T1, ilvl 54) + 2 resists **36%+**',
 			'Rarity **16%+** prefix or **15%+** suffix (T1), more on a Gold Ring',
-			'Cast speed **21%+** (T1 in 1.0) or all res **15%+** (T1) with life',
+			'Cast speed **19%+** (T1, ilvl 60) or all res **15%+** (T1, ilvl 68) with life',
 			'Fire/cold/lightning/chaos damage **35%+** (T1, buffed in 1.0)',
 			'Any of the bases above with 2+ good mods',
 		],
@@ -175,7 +178,7 @@ export const cards: LootCard[] = [
 		name: 'Amulet',
 		bases: '**Solar** (Spirit) · **Stellar** (all attributes) · **Gold** (rarity) · **Bloodstone** (life) · **Penumbra/Dusk** (extra prefixes)',
 		check: [
-			'**+3 skill levels** (spell, minion, melee or projectile; T1, ilvl 75)',
+			'**+3 skill levels** (spell, minion, melee, projectile or trap; T1, ilvl 75)',
 			'**Spirit 43+** (T1–T2)',
 			'% maximum life **7–8%** (T1, ilvl 75), or crit damage/chance **35%+** (T1)',
 			'Spell damage **39%+** (T1, buffed in 1.0)',
@@ -188,12 +191,12 @@ export const cards: LootCard[] = [
 		cls: 'Crossbow',
 		name: 'Crossbow',
 		topBases: true,
-		bases: '1.0 drops: **Construct/Bleak/Desolate** load an extra bolt, **Dyad/Twin/Gemini** add a Rain projectile.',
+		bases: '**Varnished/Bleak/Engraved** load an extra bolt, **Dyad/Twin/Gemini** add a Rain projectile, **Siege/Cannonade** fire an extra grenade.',
 		check: [
-			'Phys **155%+** (T1–T2) + flat phys T1–T2 (two-handers\' flat damage is ~9% lower in 1.0)',
+			'Phys **155%+** (T1–T2) + flat phys T1–T2 (two-handers\' flat damage is ~8% lower in 1.0)',
 			'**+4/+5 projectile skills** (T1–T2)',
 			'**Loads 2 additional bolts** (T1, ilvl 82)',
-			'Grenades (Trarthan Cannon only): **+2 projectiles** or **+2 cooldown uses** (T1, ilvl 81)',
+			'Grenades: Trarthan Cannon **+2 projectiles** or **+3 cooldown uses** (T1, ilvl 81); any crossbow **+2 cooldown uses** (ilvl 72)',
 		],
 		flip: ['Rare, T1–T2 phys% + flat, open suffix → [[exalted]] for attack speed/crit/levels'],
 		salvage: ['Phys under 110% and no levels → vendor', 'Has quality → salvage for [[whetstone]]'],
@@ -255,35 +258,55 @@ export const cards: LootCard[] = [
 		cls: ['One Hand Sword', 'Two Hand Sword'],
 		name: 'Sword (new in 1.0)',
 		topBases: true,
-		check: ['**+levels** to melee skills (T1)', 'Phys% + flat phys (T1–T2)', 'Attack speed (T1) with phys', 'S| Anything decent: few swords exist in week 1'],
-		flip: ['Rare, phys% + flat, open suffix → [[exalted]]'],
-		salvage: ['No levels, low phys → vendor', 'Has quality → salvage for [[whetstone]]'],
+		bases: 'Implicits worth a look: **Molten Shortsword** (faster Ignites), **Kalguuran Shortsword** (+1 socket), **Khanda** (breaks Armour).',
+		check: [
+			'**+4 melee skills** (one-hand) or **+5** (two-hand) (T1, ilvl 81)',
+			'Phys **155%+** (T1–T2; **170%+** is T1 at ilvl 82) + flat phys (T1–T2)',
+			'Attack speed **26%+** (T1, ilvl 77) or crit chance **57%+** (T1, ilvl 73) with phys',
+			'New suffixes with damage: **2 Glory** on kill (ilvl 75), max Rage **+9–12** (two-hand **+13–18**, ilvl 75), Armour Break **76%+** (ilvl 70)',
+			'S| Anything with phys% + flat: few swords exist in week 1',
+		],
+		flip: ['Rare, phys% + flat, open suffix → [[exalted]] for levels/attack speed/crit'],
+		salvage: ['No levels, phys under 110% → vendor', 'Has quality → salvage for [[whetstone]]'],
 	},
 	{
 		cls: 'Dagger',
 		name: 'Dagger (new in 1.0)',
 		topBases: true,
-		check: ['**+levels** to skills (T1)', 'Phys% + flat phys (T1–T2)', 'Crit chance or attack speed (T1) with damage', 'S| Anything decent: few daggers exist in week 1'],
-		flip: ['Rare, 2 damage mods, open suffix → [[exalted]]'],
-		salvage: ['No levels, low damage → vendor'],
+		bases: 'Endgame daggers have 15–17.5% base crit. Implicits worth a look: **Spectral Kris** (+5–7 max Darkness), **Storm Dagger** (Electrified Impales), **Midnight Dirk** (Ambush hits Bleed).',
+		check: [
+			'**+4 melee skills** (T1, ilvl 81)',
+			'Phys **155%+** (T1–T2) + flat phys (T1–T2)',
+			'Crit chance **57%+** (T1, ilvl 73) or attack speed **26%+** (T1, ilvl 77) with phys',
+			'New suffixes: max Darkness **+7–10** (T1, ilvl 75), **+1 Shade Limit** (ilvl 55), ailment magnitude **31%+** (ilvl 70) with damage',
+			'S| Anything decent: few daggers exist in week 1',
+		],
+		flip: ['Rare, phys% + flat, open suffix → [[exalted]] for crit/levels/attack speed'],
+		salvage: ['No levels, phys under 110% → vendor'],
 	},
 	{
 		cls: 'TrapTool',
 		name: 'Trap (new in 1.0)',
 		topBases: true,
-		bases: 'Brand new item type. Mods and prices are unknown until launch, so **price-check every rare** for the first days.',
-		check: ['**+levels** or **2 top-tier mods** → price-check'],
-		flip: ['Wait until the market settles'],
-		salvage: ['Magic and junk rares → vendor'],
+		bases: 'Trap tools roll two-handed weapon values. Implicits worth a look: **Mechanised/Clockwork** (+1 trap cooldown use), **Masterwork/Refined** (+1 Trap Limit), **Lethal** (14% base crit).',
+		check: [
+			'**+5 trap skills** (T1, ilvl 81) or **+4** (T2, ilvl 55)',
+			'Phys **155%+** (T1–T2) + flat phys (T1–T2)',
+			'Trap cooldown recovery **32%+** (T1, ilvl 80) or **+2 Trap Limit** (T1, ilvl 70) with levels',
+			'Elemental attack damage **120%+** (T1, ilvl 81) or crit chance **57%+** (T1, ilvl 73) with damage',
+			'S| Brand-new item type: price-check any rare with levels or 2 top tiers',
+		],
+		flip: ['Rare, phys% + flat, open suffix → [[exalted]] for levels/cooldown/Trap Limit'],
+		salvage: ['No levels, phys under 110% → vendor'],
 	},
 	{
 		cls: 'Wand',
 		name: 'Wand',
 		topBases: true,
 		check: [
-			'**+3 all spells** or **+4 one element** (T1 in 1.0, now prefixes)',
-			'Top-tier damage prefix (1.0 "more damage" values aren\'t final: judge by tier)',
-			'Gain **28–30%** as extra fire (T1) + cast speed **28%+** (T1 in 1.0)',
+			'**+3 all spells** (T1, ilvl 60) or **+4 one element** (T1, ilvl 75), both prefixes',
+			'**52–57% more Spell Damage** (T1, ilvl 80)',
+			'Gain **28–30%** as extra fire (T1) + cast speed **28%+** (T1, ilvl 80)',
 			'S| **+2 spells** with any damage',
 		],
 		flip: ['Rare, levels + damage, open slot → [[exalted]]'],
@@ -294,9 +317,9 @@ export const cards: LootCard[] = [
 		name: 'Staff',
 		topBases: true,
 		check: [
-			'**+4 all spells** or **+5 one element** (T1 in 1.0, now prefixes)',
-			'Top-tier damage prefix (1.0 values aren\'t final: judge by tier)',
-			'Cast speed **43%+** (T1 in 1.0) with levels',
+			'**+4 all spells** or **+5 one element** (T1, ilvl 78, both prefixes)',
+			'**88–99% more Spell Damage** (T1, ilvl 80)',
+			'Cast speed **43%+** (T1, ilvl 80) with levels',
 		],
 		flip: ['Rare, levels + damage, open slot → [[exalted]]'],
 		salvage: ['No levels, no damage → vendor', 'Has quality → salvage for [[etcher]]'],
@@ -310,7 +333,7 @@ export const cards: LootCard[] = [
 			'**+4 minion skills** (T1, ilvl 78)',
 			'Allies deal **105%+** increased damage (T1, ilvl 82)',
 		],
-		flip: ['Rare, Spirit% + minion levels, open slot → [[exalted]]'],
+		flip: ['Rare, Spirit% + minion levels (both prefixes since 1.0), open prefix → [[exalted]]'],
 		salvage: ['Low Spirit, no levels → vendor', 'Has quality → salvage for [[etcher]]'],
 	},
 	{
