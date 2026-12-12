@@ -102,7 +102,7 @@ export const cards: LootCard[] = [
 		salvage: ['Low-level base, no life, no Spirit → vendor', 'Has quality → salvage for [[scrap]]'],
 	},
 	{
-		cls: ['Shield', 'Tower Shield', 'Crest Shield', 'Targe'],
+		cls: ['TowerShield', 'CrestShield', 'Targe'],
 		name: 'Shield',
 		topBases: true,
 		bases: '1.0 split shields into **Tower Shields**, **Crest Shields** and **Targes** (Parry instead of Raise Shield).',
@@ -268,7 +268,7 @@ export const cards: LootCard[] = [
 		salvage: ['No levels, low damage → vendor'],
 	},
 	{
-		cls: 'Trap',
+		cls: 'TrapTool',
 		name: 'Trap (new in 1.0)',
 		topBases: true,
 		bases: 'Brand new item type. Mods and prices are unknown until launch, so **price-check every rare** for the first days.',

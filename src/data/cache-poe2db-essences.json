@@ -1,6 +1,6 @@
 {
-	"fetchedAt": "2026-12-07T22:09:03.211Z",
-	"gameVersion": "0.5.5.10",
+	"fetchedAt": "2026-12-12T08:10:11.713Z",
+	"gameVersion": "1.0.0.2.4",
 	"data": {
 		"Lesser Essence of the Body": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -18,22 +18,22 @@
 		"Lesser Essence of Abrasion": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (4–6) to (7–11) Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (5–8) to (10–15) Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (5–8) to (9–14) Physical Damage"
 		],
 		"Lesser Essence of Flames": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (4–6) to (7–10) Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (6–9) to (10–16) Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (5–9) to (9–15) Fire Damage"
 		],
 		"Lesser Essence of Ice": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (3–5) to (6–9) Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (5–8) to (9–14) Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (5–8) to (8–13) Cold Damage"
 		],
 		"Lesser Essence of Electricity": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds 1 to (13–19) Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (1–2) to (19–27) Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (1–2) to (17–25) Lightning Damage"
 		],
 		"Lesser Essence of Ruin": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -45,13 +45,14 @@
 		],
 		"Lesser Essence of Sorcery": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (35–44)% increased Spell Damage",
-			"Staff: (69–88)% increased Spell Damage"
+			"Wand: (24–26)% more Spell Damage",
+			"Focus: (13–15)% more Spell Damage",
+			"Staff: (38–43)% more Spell Damage"
 		],
 		"Lesser Essence of Haste": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"Melee Weapon: (11–13)% increased Attack Speed",
-			"Bow or Crossbow: (8–10)% increased Attack Speed"
+			"Ranged Weapon: (8–10)% increased Attack Speed"
 		],
 		"Lesser Essence of the Infinite": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -59,8 +60,8 @@
 		],
 		"Essence of the Body": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Belt, Body Armour, Helmet or Shield: +(85–99) to maximum Life",
-			"Amulet, Boots, Gloves or Ring: +(70–84) to maximum Life"
+			"Belt, Body Armour, Helmet or Shield: +(100–119) to maximum Life",
+			"Amulet, Boots, Gloves or Ring: +(80–99) to maximum Life"
 		],
 		"Essence of the Mind": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -74,22 +75,22 @@
 		"Essence of Abrasion": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (10–15) to (18–26) Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (14–21) to (25–37) Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (13–20) to (23–34) Physical Damage"
 		],
 		"Essence of Flames": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (20–24) to (32–37) Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (30–37) to (45–56) Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (27–34) to (41–52) Fire Damage"
 		],
 		"Essence of Ice": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (17–20) to (26–32) Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (25–30) to (38–46) Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (23–28) to (35–43) Cold Damage"
 		],
 		"Essence of Electricity": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (1–3) to (55–60) Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (1–4) to (80–88) Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (1–4) to (73–81) Lightning Damage"
 		],
 		"Essence of Ruin": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -101,13 +102,14 @@
 		],
 		"Essence of Sorcery": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (55–64)% increased Spell Damage",
-			"Staff: (109–128)% increased Spell Damage"
+			"Wand: (32–36)% more Spell Damage",
+			"Focus: (16–17)% more Spell Damage",
+			"Staff: (51–57)% more Spell Damage"
 		],
 		"Essence of Haste": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"Melee Weapon: (17–19)% increased Attack Speed",
-			"Bow or Crossbow: (11–13)% increased Attack Speed"
+			"Ranged Weapon: (11–13)% increased Attack Speed"
 		],
 		"Essence of the Infinite": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -115,8 +117,8 @@
 		],
 		"Greater Essence of the Body": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Belt, Body Armour, Helmet or Shield: +(100–119) to maximum Life",
-			"Amulet, Boots or Gloves: +(85–99) to maximum Life"
+			"Belt, Body Armour, Helmet or Shield: +(120–139) to maximum Life",
+			"Amulet, Boots or Gloves: +(100–119) to maximum Life"
 		],
 		"Greater Essence of the Mind": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -130,22 +132,22 @@
 		"Greater Essence of Abrasion": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (16–24) to (28–42) Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (23–35) to (39–59) Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (21–32) to (36–54) Physical Damage"
 		],
 		"Greater Essence of Flames": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (35–44) to (56–71) Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (56–70) to (84–107) Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (51–64) to (77–98) Fire Damage"
 		],
 		"Greater Essence of Ice": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (31–38) to (47–59) Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (46–57) to (70–88) Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (42–53) to (64–81) Cold Damage"
 		],
 		"Greater Essence of Electricity": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (1–6) to (85–107) Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (1–8) to (128–162) Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (1–8) to (117–149) Lightning Damage"
 		],
 		"Greater Essence of Ruin": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -157,13 +159,14 @@
 		],
 		"Greater Essence of Sorcery": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (75–89)% increased Spell Damage",
-			"Staff: (149–188)% increased Spell Damage"
+			"Wand: (42–46)% more Spell Damage",
+			"Focus: (18–19)% more Spell Damage",
+			"Staff: (67–76)% more Spell Damage"
 		],
 		"Greater Essence of Haste": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"Melee Weapon: (23–25)% increased Attack Speed",
-			"Bow or Crossbow: (14–16)% increased Attack Speed"
+			"Ranged Weapon: (14–16)% increased Attack Speed"
 		],
 		"Greater Essence of the Infinite": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
@@ -184,22 +187,22 @@
 		"Perfect Essence of Abrasion": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Physical Damage"
 		],
 		"Perfect Essence of Flames": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Fire Damage"
 		],
 		"Perfect Essence of Ice": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Cold Damage"
 		],
 		"Perfect Essence of Electricity": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Lightning Damage"
 		],
 		"Perfect Essence of Ruin": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
@@ -208,12 +211,12 @@
 		"Perfect Essence of Battle": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: +2 to Level of all Attack Skills",
-			"Two Handed Melee Weapon or Crossbow: +3 to Level of all Attack Skills"
+			"Two Handed Melee Weapon, Trap or Crossbow: +3 to Level of all Attack Skills"
 		],
 		"Perfect Essence of Sorcery": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-			"Wand: +3 to Level of all Spell Skills",
-			"Staff: +5 to Level of all Spell Skills"
+			"Wand: +2 to Level of all Spell Skills",
+			"Staff: +3 to Level of all Spell Skills"
 		],
 		"Perfect Essence of Haste": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
@@ -225,19 +228,19 @@
 		],
 		"Lesser Essence of Seeking": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Martial Weapon: +(1.51–2.1)% to Critical Hit Chance",
+			"Martial Weapon: (17–26)% increased Critical Hit Chance",
 			"Focus or Wand: (34–39)% increased Critical Hit Chance for Spells",
 			"Staff: (50–59)% increased Critical Hit Chance for Spells"
 		],
 		"Essence of Seeking": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Martial Weapon: +(2.11–2.7)% to Critical Hit Chance",
+			"Martial Weapon: (27–36)% increased Critical Hit Chance",
 			"Focus or Wand: (40–46)% increased Critical Hit Chance for Spells",
 			"Staff: (60–69)% increased Critical Hit Chance for Spells"
 		],
 		"Greater Essence of Seeking": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Martial Weapon: +(3.11–3.8)% to Critical Hit Chance",
+			"Martial Weapon: (37–46)% increased Critical Hit Chance",
 			"Focus or Wand: (47–53)% increased Critical Hit Chance for Spells",
 			"Staff: (70–79)% increased Critical Hit Chance for Spells"
 		],
@@ -255,7 +258,7 @@
 			"Amulet: (19–21)% of Damage taken Recouped as Life",
 			"Belt: +(254–304) to Stun Threshold",
 			"Shield: (20–24)% increased Block chance",
-			"Quiver: (43–50)% increased Damage with Bow Skills",
+			"Quiver: (36–40)% increased Damage with Bow Skills",
 			"Focus: (20–23)% increased Energy Shield Recharge Rate"
 		],
 		"Essence of Delirium": [
@@ -275,7 +278,7 @@
 			"Equipment: Mark of the Abyssal Lord"
 		],
 		"Essence of the Breach": [
-			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+			"Removes a random modifier and augments a Rare item with a new guaranteed Fractured Crafted modifier",
 			"Jewellery: +20% to Maximum Quality"
 		],
 		"Lesser Essence of Insulation": [
@@ -328,18 +331,18 @@
 		],
 		"Lesser Essence of Alacrity": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (13–16)% increased Cast Speed",
-			"Staff: (20–25)% increased Cast Speed"
+			"Focus or Wand: (13–15)% increased Cast Speed",
+			"Staff: (19–23)% increased Cast Speed"
 		],
 		"Essence of Alacrity": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (17–20)% increased Cast Speed",
-			"Staff: (26–31)% increased Cast Speed"
+			"Focus or Wand: (16–18)% increased Cast Speed",
+			"Staff: (24–28)% increased Cast Speed"
 		],
 		"Greater Essence of Alacrity": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (25–28)% increased Cast Speed",
-			"Staff: (38–43)% increased Cast Speed"
+			"Focus or Wand: (22–24)% increased Cast Speed",
+			"Staff: (34–37)% increased Cast Speed"
 		],
 		"Perfect Essence of Alacrity": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",

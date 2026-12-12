@@ -1,6 +1,6 @@
 {
-	"fetchedAt": "2026-12-07T22:09:22.312Z",
-	"gameVersion": "0.5.5.10",
+	"fetchedAt": "2026-12-12T08:12:02.612Z",
+	"gameVersion": "1.0.0.2.4",
 	"data": {
 		"top": {
 			"Boots": [
@@ -107,51 +107,81 @@
 					"level": 80
 				}
 			],
-			"Shield": [
-				{
-					"name": "Tawhoan Tower Shield",
-					"level": 80
-				},
-				{
-					"name": "Golden Targe",
-					"level": 80
-				},
-				{
-					"name": "Blacksteel Crest Shield",
-					"level": 80
-				}
-			],
 			"Buckler": [
 				{
 					"name": "Desert Buckler",
 					"level": 80
+				},
+				{
+					"name": "Ancient Buckler",
+					"level": 75
+				},
+				{
+					"name": "Gutspike Buckler",
+					"level": 70
 				}
 			],
 			"Focus": [
 				{
 					"name": "Tasalian Focus",
 					"level": 80
+				},
+				{
+					"name": "Sacred Focus",
+					"level": 75
+				},
+				{
+					"name": "Leyline Focus",
+					"level": 70
 				}
 			],
 			"Quiver": [
 				{
 					"name": "Visceral Quiver",
-					"level": 65
+					"level": 61
+				},
+				{
+					"name": "Volant Quiver",
+					"level": 58
+				},
+				{
+					"name": "Penetrating Quiver",
+					"level": 54
 				}
 			],
 			"Belt": [
 				{
 					"name": "Fine Belt",
-					"level": 62
+					"level": 61
+				},
+				{
+					"name": "Loaded Belt",
+					"level": 60
+				},
+				{
+					"name": "Utility Belt",
+					"level": 54
 				}
 			],
 			"Ring": [
 				{
 					"name": "Biostatic Ring",
 					"level": 52
+				},
+				{
+					"name": "Oneiric Ring",
+					"level": 47
+				},
+				{
+					"name": "Unset Ring",
+					"level": 44
 				}
 			],
 			"Amulet": [
+				{
+					"name": "Scarlet Pendant",
+					"level": 60
+				},
 				{
 					"name": "Veridical Chain",
 					"level": 52
@@ -167,6 +197,10 @@
 					"level": 79
 				},
 				{
+					"name": "Extravagant Crossbow",
+					"level": 79
+				},
+				{
 					"name": "Gemini Crossbow",
 					"level": 78
 				},
@@ -175,11 +209,7 @@
 					"level": 78
 				},
 				{
-					"name": "Flexed Crossbow",
-					"level": 77
-				},
-				{
-					"name": "Desolate Crossbow",
+					"name": "Infernal Crossbow",
 					"level": 77
 				}
 			],
@@ -317,28 +347,44 @@
 			],
 			"Wand": [
 				{
-					"name": "Dueling Wand",
-					"level": 65
-				},
-				{
 					"name": "Twisted Wand",
 					"level": 65
 				},
 				{
 					"name": "Runic Fork",
 					"level": 65
+				},
+				{
+					"name": "Dueling Wand",
+					"level": 61
 				}
 			],
 			"Staff": [
 				{
 					"name": "Permafrost Staff",
 					"level": 75
+				},
+				{
+					"name": "Reflecting Staff",
+					"level": 70
+				},
+				{
+					"name": "Ravenous Staff",
+					"level": 65
 				}
 			],
 			"Sceptre": [
 				{
 					"name": "Hallowed Sceptre",
-					"level": 65
+					"level": 61
+				},
+				{
+					"name": "Chronal Sceptre",
+					"level": 58
+				},
+				{
+					"name": "Aromatic Sceptre",
+					"level": 54
 				}
 			],
 			"Jewel": [
@@ -366,6 +412,112 @@
 					"name": "Time-Lost Emerald",
 					"level": 20
 				}
+			],
+			"TowerShield": [
+				{
+					"name": "Tawhoan Tower Shield",
+					"level": 80
+				},
+				{
+					"name": "Vaal Tower Shield",
+					"level": 75
+				},
+				{
+					"name": "Fortress Tower Shield",
+					"level": 70
+				}
+			],
+			"CrestShield": [
+				{
+					"name": "Blacksteel Crest Shield",
+					"level": 80
+				},
+				{
+					"name": "Vaal Crest Shield",
+					"level": 75
+				},
+				{
+					"name": "Sekheman Crest Shield",
+					"level": 70
+				}
+			],
+			"Targe": [
+				{
+					"name": "Golden Targe",
+					"level": 80
+				},
+				{
+					"name": "Soaring Targe",
+					"level": 75
+				},
+				{
+					"name": "Baroque Targe",
+					"level": 70
+				}
+			],
+			"One Hand Sword": [
+				{
+					"name": "Molten Shortsword",
+					"level": 79
+				},
+				{
+					"name": "Imperial Sword",
+					"level": 78
+				},
+				{
+					"name": "Messer",
+					"level": 77
+				}
+			],
+			"Two Hand Sword": [
+				{
+					"name": "Primordial Blade",
+					"level": 90
+				},
+				{
+					"name": "Balanced Longsword",
+					"level": 79
+				},
+				{
+					"name": "Tyrant Blade",
+					"level": 78
+				}
+			],
+			"Dagger": [
+				{
+					"name": "Crescent Dagger",
+					"level": 79
+				},
+				{
+					"name": "Ritual Dagger",
+					"level": 78
+				},
+				{
+					"name": "Ornate Knife",
+					"level": 77
+				},
+				{
+					"name": "Storm Dagger",
+					"level": 77
+				}
+			],
+			"TrapTool": [
+				{
+					"name": "Mechanised Trap",
+					"level": 79
+				},
+				{
+					"name": "Voltaic Trap",
+					"level": 78
+				},
+				{
+					"name": "Masterwork Trap",
+					"level": 78
+				},
+				{
+					"name": "Heavy Trap",
+					"level": 77
+				}
 			]
 		},
 		"baseClass": {
@@ -380,11 +532,12 @@
 			"Rawhide Boots": "Boots",
 			"Laced Boots": "Boots",
 			"Embossed Boots": "Boots",
-			"Steeltoe Boots": "Boots",
+			"Studded Boots": "Boots",
 			"Lizardscale Boots": "Boots",
 			"Flared Boots": "Boots",
 			"Leatherplate Boots": "Boots",
 			"Embroidered Boots": "Boots",
+			"Featherweight Boots": "Boots",
 			"Straw Sandals": "Boots",
 			"Wrapped Sandals": "Boots",
 			"Lattice Sandals": "Boots",
@@ -420,7 +573,6 @@
 			"Carved Greaves": "Boots",
 			"Bound Boots": "Boots",
 			"Sleek Boots": "Boots",
-			"Studded Boots": "Boots",
 			"Serpentscale Boots": "Boots",
 			"Laced Sandals": "Boots",
 			"Bangled Sandals": "Boots",
@@ -466,7 +618,7 @@
 			"Moulded Mitts": "Gloves",
 			"Detailed Mitts": "Gloves",
 			"Titan Mitts": "Gloves",
-			"Grand Mitts": "Gloves",
+			"Destroyer Mitts": "Gloves",
 			"Suede Bracers": "Gloves",
 			"Firm Bracers": "Gloves",
 			"Bound Bracers": "Gloves",
@@ -572,7 +724,7 @@
 			"Leatherbound Hood": "Helmet",
 			"Velvet Cap": "Helmet",
 			"Covert Hood": "Helmet",
-			"Armoured Cap": "Helmet",
+			"Plumed Cap": "Helmet",
 			"Twig Circlet": "Helmet",
 			"Wicker Tiara": "Helmet",
 			"Beaded Circlet": "Helmet",
@@ -694,8 +846,8 @@
 			"Strider Vest": "Body Armour",
 			"Hardleather Coat": "Body Armour",
 			"Exquisite Vest": "Body Armour",
-			"Mail Coat": "Body Armour",
-			"Armoured Vest": "Body Armour",
+			"Belted Coat": "Body Armour",
+			"Adorned Coat": "Body Armour",
 			"Tattered Robe": "Body Armour",
 			"Feathered Robe": "Body Armour",
 			"Hexer's Robe": "Body Armour",
@@ -707,10 +859,10 @@
 			"Elementalist Robe": "Body Armour",
 			"Mystic Raiment": "Body Armour",
 			"Imperial Robe": "Body Armour",
-			"Plated Raiment": "Body Armour",
+			"Scholar's Raiment": "Body Armour",
 			"Havoc Raiment": "Body Armour",
-			"Enlightened Robe": "Body Armour",
 			"Arcane Raiment": "Body Armour",
+			"Enlightened Robe": "Body Armour",
 			"Chain Mail": "Body Armour",
 			"Rogue Armour": "Body Armour",
 			"Vagabond Armour": "Body Armour",
@@ -723,7 +875,7 @@
 			"Gladiator Armour": "Body Armour",
 			"Heroic Armour": "Body Armour",
 			"Tournament Mail": "Body Armour",
-			"Slayer Armour": "Body Armour",
+			"Overclad Armour": "Body Armour",
 			"Pilgrim Vestments": "Body Armour",
 			"Pelt Mantle": "Body Armour",
 			"Mail Vestments": "Body Armour",
@@ -749,8 +901,8 @@
 			"Ascetic Garb": "Body Armour",
 			"Clandestine Jacket": "Body Armour",
 			"Monastic Garb": "Body Armour",
-			"Torment Jacket": "Body Armour",
-			"Devout Garb": "Body Armour",
+			"Reckoner Jacket": "Body Armour",
+			"Umbral Garb": "Body Armour",
 			"Assassin Garb": "Body Armour",
 			"Garment": "Body Armour",
 			"Grand Regalia": "Body Armour",
@@ -809,6 +961,7 @@
 			"Shrouded Mail": "Body Armour",
 			"Death Mail": "Body Armour",
 			"Thane Mail": "Body Armour",
+			"Maji Platemail": "Body Armour",
 			"Wolfskin Mantle": "Body Armour",
 			"Conjurer Mantle": "Body Armour",
 			"Death Mantle": "Body Armour",
@@ -818,75 +971,6 @@
 			"Falconer's Jacket": "Body Armour",
 			"Austere Garb": "Body Armour",
 			"Primal Markings": "Body Armour",
-			"Splintered Tower Shield": "Shield",
-			"Painted Tower Shield": "Shield",
-			"Braced Tower Shield": "Shield",
-			"Barricade Tower Shield": "Shield",
-			"Effigial Tower Shield": "Shield",
-			"Rampart Tower Shield": "Shield",
-			"Heraldric Tower Shield": "Shield",
-			"Stone Tower Shield": "Shield",
-			"Crucible Tower Shield": "Shield",
-			"Ancestor Tower Shield": "Shield",
-			"Phalanx Tower Shield": "Shield",
-			"Defiant Tower Shield": "Shield",
-			"Blacksteel Tower Shield": "Shield",
-			"Hardwood Targe": "Shield",
-			"Pelage Targe": "Shield",
-			"Studded Targe": "Shield",
-			"Crescent Targe": "Shield",
-			"Chiseled Targe": "Shield",
-			"Feathered Targe": "Shield",
-			"Stratified Targe": "Shield",
-			"Carved Targe": "Shield",
-			"Mosaic Targe": "Shield",
-			"Aureate Targe": "Shield",
-			"Grand Targe": "Shield",
-			"Blazon Crest Shield": "Shield",
-			"Sigil Crest Shield": "Shield",
-			"Emblem Crest Shield": "Shield",
-			"Jingling Crest Shield": "Shield",
-			"Sectarian Crest Shield": "Shield",
-			"Omen Crest Shield": "Shield",
-			"Wayward Crest Shield": "Shield",
-			"Seer Crest Shield": "Shield",
-			"Stoic Crest Shield": "Shield",
-			"Empyreal Crest Shield": "Shield",
-			"Deified Crest Shield": "Shield",
-			"Golden Shield": "Shield",
-			"Aged Tower Shield": "Shield",
-			"Metalworked Tower Shield": "Shield",
-			"Cultist Tower Shield": "Shield",
-			"Bulwark Tower Shield": "Shield",
-			"Noble Tower Shield": "Shield",
-			"Goldworked Tower Shield": "Shield",
-			"Ironwood Targe": "Shield",
-			"Fur-lined Targe": "Shield",
-			"Mercenary Targe": "Shield",
-			"Polished Targe": "Shield",
-			"Stone Targe": "Shield",
-			"Avian Targe": "Shield",
-			"Painted Crest Shield": "Shield",
-			"Engraved Crest Shield": "Shield",
-			"Descry Crest Shield": "Shield",
-			"Dekharan Crest Shield": "Shield",
-			"Quartered Crest Shield": "Shield",
-			"Glowering Crest Shield": "Shield",
-			"Royal Tower Shield": "Shield",
-			"Fortress Tower Shield": "Shield",
-			"Vaal Tower Shield": "Shield",
-			"Tawhoan Tower Shield": "Shield",
-			"Glacial Fortress": "Shield",
-			"Mammoth Targe": "Shield",
-			"Baroque Targe": "Shield",
-			"Soaring Targe": "Shield",
-			"Golden Targe": "Shield",
-			"Venerable Defender": "Shield",
-			"Intricate Crest Shield": "Shield",
-			"Sekheman Crest Shield": "Shield",
-			"Vaal Crest Shield": "Shield",
-			"Blacksteel Crest Shield": "Shield",
-			"[DNT] Venerable Defender": "Shield",
 			"Leather Buckler": "Buckler",
 			"Wooden Buckler": "Buckler",
 			"Plated Buckler": "Buckler",
@@ -919,9 +1003,9 @@
 			"Plumed Focus": "Focus",
 			"Runed Focus": "Focus",
 			"Whorl Focus": "Focus",
-			"Elegant Focus": "Focus",
 			"Attuned Focus": "Focus",
-			"Magus Focus": "Focus",
+			"Radiant Focus": "Focus",
+			"Oracular Focus": "Focus",
 			"Wreath Focus": "Focus",
 			"Staghorn Focus": "Focus",
 			"Jingling Focus": "Focus",
@@ -954,6 +1038,7 @@
 			"Heavy Belt": "Belt",
 			"Utility Belt": "Belt",
 			"Fine Belt": "Belt",
+			"Loaded Belt": "Belt",
 			"Stalking Belt": "Belt",
 			"Invoking Belt": "Belt",
 			"Sinew Belt": "Belt",
@@ -996,6 +1081,7 @@
 			"Gold Amulet": "Amulet",
 			"Pearlescent Amulet": "Amulet",
 			"Veridical Chain": "Amulet",
+			"Scarlet Pendant": "Amulet",
 			"Lament Amulet": "Amulet",
 			"Portent Amulet": "Amulet",
 			"Absent Amulet": "Amulet",
@@ -1029,10 +1115,14 @@
 			"Engraved Crossbow": "Crossbow",
 			"Flexed Crossbow": "Crossbow",
 			"Gemini Crossbow": "Crossbow",
+			"Intricate Crossbow": "Crossbow",
 			"Siege Crossbow": "Crossbow",
 			"Desolate Crossbow": "Crossbow",
+			"Infernal Crossbow": "Crossbow",
 			"Elegant Crossbow": "Crossbow",
+			"Extravagant Crossbow": "Crossbow",
 			"Trarthan Cannon": "Crossbow",
+			"Conscripted Instrument": "Crossbow",
 			"Crude Bow": "Bow",
 			"Shortbow": "Bow",
 			"Warden Bow": "Bow",
@@ -1043,8 +1133,8 @@
 			"Zealot Bow": "Bow",
 			"Artillery Bow": "Bow",
 			"Tribal Bow": "Bow",
-			"Greatbow": "Bow",
 			"Double Limb Bow": "Bow",
+			"Greatbow": "Bow",
 			"Heavy Bow": "Bow",
 			"Snakewood Shortbow": "Bow",
 			"Protector Bow": "Bow",
@@ -1059,6 +1149,8 @@
 			"Fanatic Bow": "Bow",
 			"Warmonger Bow": "Bow",
 			"Obliterator Bow": "Bow",
+			"Chieftain Bow": "Bow",
+			"Warbow": "Bow",
 			"Heartwood Shortbow": "Bow",
 			"Hardwood Spear": "Spear",
 			"Ironhead Spear": "Spear",
@@ -1070,7 +1162,7 @@
 			"Broad Spear": "Spear",
 			"Crossblade Spear": "Spear",
 			"Seaglass Spear": "Spear",
-			"Sword Spear": "Spear",
+			"Bladed Spear": "Spear",
 			"Striking Spear": "Spear",
 			"Helix Spear": "Spear",
 			"Steelhead Spear": "Spear",
@@ -1088,6 +1180,7 @@
 			"Spiked Spear": "Spear",
 			"Guardian Spear": "Spear",
 			"Akoyan Spear": "Spear",
+			"Temple Spear": "Spear",
 			"Wrapped Quarterstaff": "Warstaff",
 			"Long Quarterstaff": "Warstaff",
 			"Gothic Quarterstaff": "Warstaff",
@@ -1100,7 +1193,7 @@
 			"Smooth Quarterstaff": "Warstaff",
 			"Anima Quarterstaff": "Warstaff",
 			"Graceful Quarterstaff": "Warstaff",
-			"Wyrm Quarterstaff": "Warstaff",
+			"Aeonic Quarterstaff": "Warstaff",
 			"Reaching Quarterstaff": "Warstaff",
 			"Barbarous Quarterstaff": "Warstaff",
 			"Arcing Quarterstaff": "Warstaff",
@@ -1115,6 +1208,7 @@
 			"Razor Quarterstaff": "Warstaff",
 			"Skullcrusher Quarterstaff": "Warstaff",
 			"Dreaming Quarterstaff": "Warstaff",
+			"Pious Quarterstaff": "Warstaff",
 			"Warding Quarterstaff": "Warstaff",
 			"Wooden Club": "One Hand Mace",
 			"Smithing Hammer": "One Hand Mace",
@@ -1204,6 +1298,7 @@
 			"Acrid Wand": "Wand",
 			"Offering Wand": "Wand",
 			"Frigid Wand": "Wand",
+			"Searing Wand": "Wand",
 			"Torture Wand": "Wand",
 			"Critical Wand": "Wand",
 			"Primordial Wand": "Wand",
@@ -1213,7 +1308,7 @@
 			"Ashen Staff": "Staff",
 			"Gelid Staff": "Staff",
 			"Voltaic Staff": "Staff",
-			"Spriggan Staff": "Staff",
+			"Druidic Staff": "Staff",
 			"Pyrophyte Staff": "Staff",
 			"Chiming Staff": "Staff",
 			"Rending Staff": "Staff",
@@ -1225,10 +1320,10 @@
 			"Dark Staff": "Staff",
 			"Ravenous Staff": "Staff",
 			"Permafrost Staff": "Staff",
-			"[DNT] Cragbreaker Staff": "Staff",
+			"[DNT-UNUSED] Unused Staff": "Staff",
 			"Reflecting Staff": "Staff",
 			"Perching Staff": "Staff",
-			"[DNT] Driftwood Oar": "Staff",
+			"Rotwood Oar": "Staff",
 			"Rattling Sceptre": "Sceptre",
 			"Stoic Sceptre": "Sceptre",
 			"Lupine Sceptre": "Sceptre",
@@ -1240,7 +1335,7 @@
 			"Devotional Sceptre": "Sceptre",
 			"Wrath Sceptre": "Sceptre",
 			"Aromatic Sceptre": "Sceptre",
-			"Pious Sceptre": "Sceptre",
+			"Chronal Sceptre": "Sceptre",
 			"Hallowed Sceptre": "Sceptre",
 			"Ruby": "Jewel",
 			"Emerald": "Jewel",
@@ -1249,7 +1344,176 @@
 			"Time-Lost Ruby": "Jewel",
 			"Time-Lost Emerald": "Jewel",
 			"Time-Lost Sapphire": "Jewel",
-			"Time-Lost Diamond": "Jewel"
+			"Time-Lost Diamond": "Jewel",
+			"Splintered Tower Shield": "TowerShield",
+			"Painted Tower Shield": "TowerShield",
+			"Braced Tower Shield": "TowerShield",
+			"Barricade Tower Shield": "TowerShield",
+			"Effigial Tower Shield": "TowerShield",
+			"Rampart Tower Shield": "TowerShield",
+			"Heraldric Tower Shield": "TowerShield",
+			"Stone Tower Shield": "TowerShield",
+			"Crucible Tower Shield": "TowerShield",
+			"Ancestor Tower Shield": "TowerShield",
+			"Phalanx Tower Shield": "TowerShield",
+			"Defiant Tower Shield": "TowerShield",
+			"Blacksteel Tower Shield": "TowerShield",
+			"Golden Shield": "TowerShield",
+			"Aged Tower Shield": "TowerShield",
+			"Metalworked Tower Shield": "TowerShield",
+			"Cultist Tower Shield": "TowerShield",
+			"Bulwark Tower Shield": "TowerShield",
+			"Noble Tower Shield": "TowerShield",
+			"Goldworked Tower Shield": "TowerShield",
+			"Royal Tower Shield": "TowerShield",
+			"Fortress Tower Shield": "TowerShield",
+			"Vaal Tower Shield": "TowerShield",
+			"Tawhoan Tower Shield": "TowerShield",
+			"Glacial Fortress": "TowerShield",
+			"Blazon Crest Shield": "CrestShield",
+			"Sigil Crest Shield": "CrestShield",
+			"Emblem Crest Shield": "CrestShield",
+			"Jingling Crest Shield": "CrestShield",
+			"Sectarian Crest Shield": "CrestShield",
+			"Omen Crest Shield": "CrestShield",
+			"Wayward Crest Shield": "CrestShield",
+			"Seer Crest Shield": "CrestShield",
+			"Stoic Crest Shield": "CrestShield",
+			"Empyreal Crest Shield": "CrestShield",
+			"Deified Crest Shield": "CrestShield",
+			"Painted Crest Shield": "CrestShield",
+			"Engraved Crest Shield": "CrestShield",
+			"Descry Crest Shield": "CrestShield",
+			"Dekharan Crest Shield": "CrestShield",
+			"Quartered Crest Shield": "CrestShield",
+			"Glowering Crest Shield": "CrestShield",
+			"Intricate Crest Shield": "CrestShield",
+			"Sekheman Crest Shield": "CrestShield",
+			"Vaal Crest Shield": "CrestShield",
+			"Blacksteel Crest Shield": "CrestShield",
+			"Hardwood Targe": "Targe",
+			"Pelage Targe": "Targe",
+			"Studded Targe": "Targe",
+			"Crescent Targe": "Targe",
+			"Chiseled Targe": "Targe",
+			"Feathered Targe": "Targe",
+			"Stratified Targe": "Targe",
+			"Carved Targe": "Targe",
+			"Mosaic Targe": "Targe",
+			"Aureate Targe": "Targe",
+			"Grand Targe": "Targe",
+			"Ironwood Targe": "Targe",
+			"Fur-lined Targe": "Targe",
+			"Mercenary Targe": "Targe",
+			"Polished Targe": "Targe",
+			"Stone Targe": "Targe",
+			"Avian Targe": "Targe",
+			"Mammoth Targe": "Targe",
+			"Baroque Targe": "Targe",
+			"Soaring Targe": "Targe",
+			"Golden Targe": "Targe",
+			"Venerable Defender": "Targe",
+			"[DNT-UNUSED] Venerable Defender": "Targe",
+			"Golden Blade": "One Hand Sword",
+			"Energy Blade": "Two Hand Sword",
+			"Shortsword": "One Hand Sword",
+			"Broadsword": "One Hand Sword",
+			"Sanctuary Sword": "One Hand Sword",
+			"Scimitar": "One Hand Sword",
+			"Charred Shortsword": "One Hand Sword",
+			"Sickle Sword": "One Hand Sword",
+			"Slaughter Blade": "One Hand Sword",
+			"Treasured Blade": "One Hand Sword",
+			"Cutlass": "One Hand Sword",
+			"Runic Shortsword": "One Hand Sword",
+			"Kopis": "One Hand Sword",
+			"Commander Sword": "One Hand Sword",
+			"Falchion": "One Hand Sword",
+			"Gothic Sword": "One Hand Sword",
+			"Dark Blade": "One Hand Sword",
+			"Mortuary Sword": "One Hand Sword",
+			"Sabre": "One Hand Sword",
+			"Molten Shortsword": "One Hand Sword",
+			"Messer": "One Hand Sword",
+			"Machete": "One Hand Sword",
+			"Kalguuran Shortsword": "One Hand Sword",
+			"Imperial Sword": "One Hand Sword",
+			"Vampiric Sword": "One Hand Sword",
+			"Temporal Blade": "One Hand Sword",
+			"Corroded Longsword": "Two Hand Sword",
+			"Bastard Sword": "Two Hand Sword",
+			"Vampiric Longsword": "Two Hand Sword",
+			"Rippled Longsword": "Two Hand Sword",
+			"Ritual Sword": "Two Hand Sword",
+			"Arced Blade": "Two Hand Sword",
+			"Flourished Longsword": "Two Hand Sword",
+			"Saw Blade": "Two Hand Sword",
+			"Arming Longsword": "Two Hand Sword",
+			"Chieftain Sword": "Two Hand Sword",
+			"Claymore": "Two Hand Sword",
+			"Twilight Longsword": "Two Hand Sword",
+			"Montante": "Two Hand Sword",
+			"Regalia Longsword": "Two Hand Sword",
+			"Dread Longsword": "Two Hand Sword",
+			"Greatsword": "Two Hand Sword",
+			"Khanda": "Two Hand Sword",
+			"Flamberge": "Two Hand Sword",
+			"Hungering Longsword": "Two Hand Sword",
+			"Lithe Blade": "Two Hand Sword",
+			"Balanced Longsword": "Two Hand Sword",
+			"Ancestral Sword": "Two Hand Sword",
+			"Ornate Longsword": "Two Hand Sword",
+			"Holy Longsword": "Two Hand Sword",
+			"Tyrant Blade": "Two Hand Sword",
+			"Covetous Blade": "Two Hand Sword",
+			"Cursed Blade": "Two Hand Sword",
+			"Primordial Blade": "Two Hand Sword",
+			"Ethereal Blade": "Dagger",
+			"Glass Shank": "Dagger",
+			"Crone Knife": "Dagger",
+			"Simple Dagger": "Dagger",
+			"Skinning Knife": "Dagger",
+			"Moon Dagger": "Dagger",
+			"Engraved Knife": "Dagger",
+			"Obsidian Dagger": "Dagger",
+			"Bloodletting Dagger": "Dagger",
+			"Mail Breaker": "Dagger",
+			"Phantom Kris": "Dagger",
+			"Parrying Dagger": "Dagger",
+			"Charged Dirk": "Dagger",
+			"Cinquedea": "Dagger",
+			"Hexed Blade": "Dagger",
+			"Honed Dagger": "Dagger",
+			"Crescent Dagger": "Dagger",
+			"Ornate Knife": "Dagger",
+			"Midnight Dirk": "Dagger",
+			"Ritual Dagger": "Dagger",
+			"Plate Piercer": "Dagger",
+			"Spectral Kris": "Dagger",
+			"Storm Dagger": "Dagger",
+			"Winged Dagger": "Dagger",
+			"Basket Trap": "TrapTool",
+			"Clay Trap": "TrapTool",
+			"Clamping Trap": "TrapTool",
+			"Urn Trap": "TrapTool",
+			"Brazier Trap": "TrapTool",
+			"Bladed Trap": "TrapTool",
+			"Spike Trap": "TrapTool",
+			"Conduit Trap": "TrapTool",
+			"Snare Trap": "TrapTool",
+			"Lead Trap": "TrapTool",
+			"Medallion Trap": "TrapTool",
+			"Clockwork Trap": "TrapTool",
+			"Refined Trap": "TrapTool",
+			"Jaw Trap": "TrapTool",
+			"Amphora Trap": "TrapTool",
+			"Arsonist's Trap": "TrapTool",
+			"Lethal Trap": "TrapTool",
+			"Voltaic Trap": "TrapTool",
+			"Hook Trap": "TrapTool",
+			"Heavy Trap": "TrapTool",
+			"Mechanised Trap": "TrapTool",
+			"Masterwork Trap": "TrapTool"
 		}
 	}
 }

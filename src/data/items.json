@@ -679,7 +679,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (10–15) to (18–26) Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (14–21) to (25–37) Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (13–20) to (23–34) Physical Damage"
 		]
 	},
 	"essence-of-alacrity": {
@@ -689,8 +689,8 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (17–20)% increased Cast Speed",
-			"Staff: (26–31)% increased Cast Speed"
+			"Focus or Wand: (16–18)% increased Cast Speed",
+			"Staff: (24–28)% increased Cast Speed"
 		]
 	},
 	"essence-of-battle": {
@@ -731,7 +731,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (1–3) to (55–60) Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (1–4) to (80–88) Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (1–4) to (73–81) Lightning Damage"
 		]
 	},
 	"essence-of-enhancement": {
@@ -752,7 +752,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (20–24) to (32–37) Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (30–37) to (45–56) Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (27–34) to (41–52) Fire Damage"
 		]
 	},
 	"essence-of-grounding": {
@@ -773,7 +773,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"Melee Weapon: (17–19)% increased Attack Speed",
-			"Bow or Crossbow: (11–13)% increased Attack Speed"
+			"Ranged Weapon: (11–13)% increased Attack Speed"
 		]
 	},
 	"essence-of-horror": {
@@ -801,7 +801,7 @@
 			"Amulet: (19–21)% of Damage taken Recouped as Life",
 			"Belt: +(254–304) to Stun Threshold",
 			"Shield: (20–24)% increased Block chance",
-			"Quiver: (43–50)% increased Damage with Bow Skills",
+			"Quiver: (36–40)% increased Damage with Bow Skills",
 			"Focus: (20–23)% increased Energy Shield Recharge Rate"
 		]
 	},
@@ -813,7 +813,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (17–20) to (26–32) Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (25–30) to (38–46) Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (23–28) to (35–43) Cold Damage"
 		]
 	},
 	"essence-of-insanity": {
@@ -863,7 +863,7 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Martial Weapon: +(2.11–2.7)% to Critical Hit Chance",
+			"Martial Weapon: (27–36)% increased Critical Hit Chance",
 			"Focus or Wand: (40–46)% increased Critical Hit Chance for Spells",
 			"Staff: (60–69)% increased Critical Hit Chance for Spells"
 		]
@@ -875,8 +875,9 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (55–64)% increased Spell Damage",
-			"Staff: (109–128)% increased Spell Damage"
+			"Wand: (32–36)% more Spell Damage",
+			"Focus: (16–17)% more Spell Damage",
+			"Staff: (51–57)% more Spell Damage"
 		]
 	},
 	"essence-of-thawing": {
@@ -906,8 +907,8 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Belt, Body Armour, Helmet or Shield: +(85–99) to maximum Life",
-			"Amulet, Boots, Gloves or Ring: +(70–84) to maximum Life"
+			"Belt, Body Armour, Helmet or Shield: +(100–119) to maximum Life",
+			"Amulet, Boots, Gloves or Ring: +(80–99) to maximum Life"
 		]
 	},
 	"essence-of-the-breach": {
@@ -916,7 +917,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9CcmVhY2hFc3NlbmNlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/39b3d3a9bd/BreachEssence.png",
 		"description": "Right click this item then left click a Rare item to apply it.",
 		"effect": [
-			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+			"Removes a random modifier and augments a Rare item with a new guaranteed Fractured Crafted modifier",
 			"Jewellery: +20% to Maximum Quality"
 		]
 	},
@@ -1039,7 +1040,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRnJhY3R1cmluZ09yYiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c88bcda072/FracturingOrb.png",
 		"description": "Right click this item then left click a rare item to apply it. Cannot be used on Fractured items.",
 		"effect": [
-			"Fracture a random modifier on a rare item with at least 4 modifiers, locking it in place."
+			"Fracture a random modifier on a rare item with at least 4 Fracturable modifiers, locking it in place."
 		]
 	},
 	"gcp": {
@@ -1146,7 +1147,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (16–24) to (28–42) Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (23–35) to (39–59) Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (21–32) to (36–54) Physical Damage"
 		]
 	},
 	"greater-essence-of-alacrity": {
@@ -1156,8 +1157,8 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (25–28)% increased Cast Speed",
-			"Staff: (38–43)% increased Cast Speed"
+			"Focus or Wand: (22–24)% increased Cast Speed",
+			"Staff: (34–37)% increased Cast Speed"
 		]
 	},
 	"greater-essence-of-battle": {
@@ -1188,7 +1189,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (1–6) to (85–107) Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (1–8) to (128–162) Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (1–8) to (117–149) Lightning Damage"
 		]
 	},
 	"greater-essence-of-enhancement": {
@@ -1209,7 +1210,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (35–44) to (56–71) Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (56–70) to (84–107) Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (51–64) to (77–98) Fire Damage"
 		]
 	},
 	"greater-essence-of-grounding": {
@@ -1230,7 +1231,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"Melee Weapon: (23–25)% increased Attack Speed",
-			"Bow or Crossbow: (14–16)% increased Attack Speed"
+			"Ranged Weapon: (14–16)% increased Attack Speed"
 		]
 	},
 	"greater-essence-of-ice": {
@@ -1241,7 +1242,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (31–38) to (47–59) Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (46–57) to (70–88) Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (42–53) to (64–81) Cold Damage"
 		]
 	},
 	"greater-essence-of-insulation": {
@@ -1281,7 +1282,7 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Martial Weapon: +(3.11–3.8)% to Critical Hit Chance",
+			"Martial Weapon: (37–46)% increased Critical Hit Chance",
 			"Focus or Wand: (47–53)% increased Critical Hit Chance for Spells",
 			"Staff: (70–79)% increased Critical Hit Chance for Spells"
 		]
@@ -1293,8 +1294,9 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (75–89)% increased Spell Damage",
-			"Staff: (149–188)% increased Spell Damage"
+			"Wand: (42–46)% more Spell Damage",
+			"Focus: (18–19)% more Spell Damage",
+			"Staff: (67–76)% more Spell Damage"
 		]
 	},
 	"greater-essence-of-thawing": {
@@ -1314,8 +1316,8 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Belt, Body Armour, Helmet or Shield: +(100–119) to maximum Life",
-			"Amulet, Boots or Gloves: +(85–99) to maximum Life"
+			"Belt, Body Armour, Helmet or Shield: +(120–139) to maximum Life",
+			"Amulet, Boots or Gloves: +(100–119) to maximum Life"
 		]
 	},
 	"greater-essence-of-the-infinite": {
@@ -1829,7 +1831,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (4–6) to (7–11) Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (5–8) to (10–15) Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (5–8) to (9–14) Physical Damage"
 		]
 	},
 	"lesser-essence-of-alacrity": {
@@ -1839,8 +1841,8 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (13–16)% increased Cast Speed",
-			"Staff: (20–25)% increased Cast Speed"
+			"Focus or Wand: (13–15)% increased Cast Speed",
+			"Staff: (19–23)% increased Cast Speed"
 		]
 	},
 	"lesser-essence-of-battle": {
@@ -1871,7 +1873,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds 1 to (13–19) Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (1–2) to (19–27) Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (1–2) to (17–25) Lightning Damage"
 		]
 	},
 	"lesser-essence-of-enhancement": {
@@ -1892,7 +1894,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (4–6) to (7–10) Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (6–9) to (10–16) Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (5–9) to (9–15) Fire Damage"
 		]
 	},
 	"lesser-essence-of-grounding": {
@@ -1913,7 +1915,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"Melee Weapon: (11–13)% increased Attack Speed",
-			"Bow or Crossbow: (8–10)% increased Attack Speed"
+			"Ranged Weapon: (8–10)% increased Attack Speed"
 		]
 	},
 	"lesser-essence-of-ice": {
@@ -1924,7 +1926,7 @@
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Adds (3–5) to (6–9) Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Adds (5–8) to (9–14) Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Adds (5–8) to (8–13) Cold Damage"
 		]
 	},
 	"lesser-essence-of-insulation": {
@@ -1964,7 +1966,7 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Martial Weapon: +(1.51–2.1)% to Critical Hit Chance",
+			"Martial Weapon: (17–26)% increased Critical Hit Chance",
 			"Focus or Wand: (34–39)% increased Critical Hit Chance for Spells",
 			"Staff: (50–59)% increased Critical Hit Chance for Spells"
 		]
@@ -1976,8 +1978,9 @@
 		"description": "Right click this item then left click a Magic item to apply it.",
 		"effect": [
 			"Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-			"Focus or Wand: (35–44)% increased Spell Damage",
-			"Staff: (69–88)% increased Spell Damage"
+			"Wand: (24–26)% more Spell Damage",
+			"Focus: (13–15)% more Spell Damage",
+			"Staff: (38–43)% more Spell Damage"
 		]
 	},
 	"lesser-essence-of-thawing": {
@@ -2252,7 +2255,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzQmx1ZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/881b227986/VoodooOmens3Blue.png",
 		"description": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance.",
 		"effect": [
-			"While this item is active in your inventory will prevent 75% of Experience loss when you die"
+			"While this item is active in your inventory prevent 75% of Experience loss when you die"
 		]
 	},
 	"omen-of-answered-prayers": {
@@ -2342,7 +2345,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uUGVyZmVjdEVzc2VuY2VTdWZmaXgiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2045857884/OmenOnPerfectEssenceSuffix.png",
 		"description": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
 		"effect": [
-			"While this item is active in your inventory your next Perfect or Corrupted Essence will remove only Suffix modifiers"
+			"While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Suffix modifiers"
 		]
 	},
 	"omen-of-dextral-erasure": {
@@ -2414,7 +2417,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxQmx1ZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b8ad5d21ee/VoodooOmens1Blue.png",
 		"description": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance.",
 		"effect": [
-			"While this item is active in your inventory will fully recover your flask and charm charges when you reach Low Life"
+			"While this item is active in your inventory fully recover your flask and charm charges when you reach Low Life"
 		]
 	},
 	"omen-of-reinforcements": {
@@ -2468,7 +2471,7 @@
 		"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uUGVyZmVjdEVzc2VuY2VQcmVmaXgiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1ed199e55f/OmenOnPerfectEssencePrefix.png",
 		"description": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
 		"effect": [
-			"While this item is active in your inventory your next Perfect or Corrupted Essence will remove only Prefix modifiers"
+			"While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Prefix modifiers"
 		]
 	},
 	"omen-of-sinistral-erasure": {
@@ -2637,7 +2640,7 @@
 		"effect": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Physical Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Physical Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Physical Damage"
 		]
 	},
 	"perfect-essence-of-alacrity": {
@@ -2659,7 +2662,7 @@
 		"effect": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: +2 to Level of all Attack Skills",
-			"Two Handed Melee Weapon or Crossbow: +3 to Level of all Attack Skills"
+			"Two Handed Melee Weapon, Trap or Crossbow: +3 to Level of all Attack Skills"
 		]
 	},
 	"perfect-essence-of-command": {
@@ -2680,7 +2683,7 @@
 		"effect": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Lightning Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Lightning Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Lightning Damage"
 		]
 	},
 	"perfect-essence-of-enhancement": {
@@ -2701,7 +2704,7 @@
 		"effect": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Fire Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Fire Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Fire Damage"
 		]
 	},
 	"perfect-essence-of-grounding": {
@@ -2732,7 +2735,7 @@
 		"effect": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
 			"One Handed Melee Weapon or Bow: Gain (15–20)% of Damage as Extra Cold Damage",
-			"Two Handed Melee Weapon or Crossbow: Gain (25–33)% of Damage as Extra Cold Damage"
+			"Two Handed Melee Weapon, Trap or Crossbow: Gain (25–33)% of Damage as Extra Cold Damage"
 		]
 	},
 	"perfect-essence-of-insulation": {
@@ -2782,8 +2785,8 @@
 		"description": "Right click this item then left click a Rare item to apply it.",
 		"effect": [
 			"Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-			"Wand: +3 to Level of all Spell Skills",
-			"Staff: +5 to Level of all Spell Skills"
+			"Wand: +2 to Level of all Spell Skills",
+			"Staff: +3 to Level of all Spell Skills"
 		]
 	},
 	"perfect-essence-of-thawing": {

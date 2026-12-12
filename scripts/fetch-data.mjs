@@ -96,10 +96,10 @@ async function fetchRepoeDescriptions() {
 
 // Item classes that get a card on the "Sell, flip or salvage" page (RePoE item_class names).
 const CARD_CLASSES = [
-	'Boots', 'Gloves', 'Helmet', 'Body Armour', 'Shield', 'Buckler', 'Focus', 'Quiver', 'Belt', 'Ring', 'Amulet',
+	'Boots', 'Gloves', 'Helmet', 'Body Armour', 'Buckler', 'Focus', 'Quiver', 'Belt', 'Ring', 'Amulet',
 	'Crossbow', 'Bow', 'Spear', 'Warstaff', 'One Hand Mace', 'Two Hand Mace', 'Talisman', 'Wand', 'Staff', 'Sceptre', 'Jewel',
-	// New in 1.0. Class names are guesses until the 1.0 game data is out; the build log lists any that come back empty.
-	'Tower Shield', 'Crest Shield', 'Targe', 'One Hand Sword', 'Two Hand Sword', 'Dagger', 'Trap',
+	// Split out of "Shield" / new in 1.0 (no spaces in the shield and trap class names).
+	'TowerShield', 'CrestShield', 'Targe', 'One Hand Sword', 'Two Hand Sword', 'Dagger', 'TrapTool',
 ];
 
 /**
@@ -125,13 +125,14 @@ async function fetchRepoeClasses() {
 				!/^Rune(mastered|forged) /.test(b.name),
 		);
 		for (const b of bases) baseClass[b.name] = cls;
-		// "Top" = within 2 levels of the highest base, highest first (armour has one per defence type at the top).
+		// "Top" = within 2 levels of the highest base, highest first (armour has one per defence type at the top),
+		// and always at least 3, so one outlier (e.g. 1.0's level-90 Primordial Blade) doesn't hide the rest.
 		const best = Math.max(...bases.map((b) => b.drop_level));
 		const seen = new Set();
 		top[cls] = bases
-			.filter((b) => b.drop_level >= best - 2)
 			.sort((a, b) => b.drop_level - a.drop_level)
 			.filter((b) => !seen.has(b.name) && seen.add(b.name))
+			.filter((b, i) => b.drop_level >= best - 2 || i < 3)
 			.slice(0, 6)
 			.map((b) => ({ name: b.name, level: b.drop_level }));
 	}
@@ -215,6 +216,14 @@ async function main() {
 	const repoe = await cached('repoe-descriptions', 20, fetchRepoeDescriptions, gameVersion);
 	const essences = await cached('poe2db-essences', 20, fetchPoe2dbEssences, gameVersion);
 
+	// Bases come from the game files, so update them even when poe2scout has no prices yet
+	// (e.g. the first days of a new league).
+	try {
+		await writeBases(await cached('repoe-classes', 20, fetchRepoeClasses, gameVersion));
+	} catch (err) {
+		console.warn(`[fetch-data] bases skipped, keeping old file: ${err.message}`);
+	}
+
 	const items = {};
 	const prices = {};
 	for (const category of CATEGORIES) {
@@ -241,10 +250,25 @@ async function main() {
 		}
 	}
 
-	if (Object.keys(items).length < 20) throw new Error('too few items returned, keeping old data');
+	const itemsPath = new URL('items.json', OUT_DIR);
+	if (Object.keys(items).length < 20) {
+		// New league, no prices yet: keep the old items and prices, but bring their text up to the current patch.
+		if (!existsSync(itemsPath)) throw new Error('too few items returned and no old data');
+		const old = JSON.parse(await readFile(itemsPath, 'utf8'));
+		let updated = 0;
+		for (const v of Object.values(old)) {
+			const effect = essences[v.name] ?? (TEXT_CATEGORIES.has(v.category) && repoe[v.name] ? [repoe[v.name], ...v.effect.slice(1)] : null);
+			if (effect && JSON.stringify(effect) !== JSON.stringify(v.effect)) {
+				v.effect = effect;
+				updated++;
+			}
+		}
+		await writeFile(itemsPath, JSON.stringify(old, null, '\t') + '\n');
+		console.warn(`[fetch-data] poe2scout has no prices for ${league.Value} yet: kept old prices, updated the text of ${updated} items`);
+		return;
+	}
 
 	// Keep any items from the old file that the API no longer returns (e.g. between leagues).
-	const itemsPath = new URL('items.json', OUT_DIR);
 	if (existsSync(itemsPath)) {
 		const old = JSON.parse(await readFile(itemsPath, 'utf8'));
 		for (const [k, v] of Object.entries(old)) items[k] ??= v;
@@ -274,12 +298,6 @@ async function main() {
 		await writeUniques(league.Value);
 	} catch (err) {
 		console.warn(`[fetch-data] uniques skipped, keeping old file: ${err.message}`);
-	}
-
-	try {
-		await writeBases(await cached('repoe-classes', 20, fetchRepoeClasses, gameVersion));
-	} catch (err) {
-		console.warn(`[fetch-data] bases skipped, keeping old file: ${err.message}`);
 	}
 }
 
